@@ -15,7 +15,7 @@ window.AGENX_CONFIG = {
   "fromBlock": 0,
   "campaign": {
     "account": "agenxbnb",
-    "post": "",
+    "post": "2127107884303753219",
     "reward": 2500,
     "cap": 1000,
     "ends": "13 Dec 2026, 16:00 UTC"
