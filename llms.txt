@@ -88,7 +88,7 @@ then `release(dropId)` whenever more has vested.
 
 - Site: https://agenx.app
 - X: https://x.com/agenxbnb
-- Telegram: none yet
+- Telegram: https://t.me/agenxbnb
 - No other account, group or site is official. Admins never message first and never ask for a key or seed phrase.
 
 ## Risks

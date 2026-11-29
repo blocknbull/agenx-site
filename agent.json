@@ -129,7 +129,7 @@
   "official": {
     "site": "https://agenx.app",
     "x": "https://x.com/agenxbnb",
-    "telegram": null,
+    "telegram": "https://t.me/agenxbnb",
     "note": "No other account, group or site is official. Admins never message first and never ask for a key."
   },
   "warnings": [

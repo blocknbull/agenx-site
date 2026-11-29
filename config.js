@@ -13,7 +13,7 @@ window.AGENX_CONFIG = {
   "drop": "0x0000000000000000000000000000000000000000",
   "registry": "0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F",
   "fromBlock": 0,
-  "telegram": "",
+  "telegram": "https://t.me/agenxbnb",
   "campaign": {
     "account": "agenxbnb",
     "post": "2127107884303753219",
