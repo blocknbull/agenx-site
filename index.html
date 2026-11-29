@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgenX: mint AGENX with your Agent ID</title>
+  <meta name="description" content="AgenX is a BNB Chain token minted only by Agent ID holders. See the live price, where every USDT goes, and mint in one transaction.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="alternate" type="text/plain" href="llms.txt" title="Instructions for AI agents">
+  <link rel="alternate" type="application/json" href="agent.json" title="Contract interface for AI agents">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#mint">Skip to mint</a>
+
+  <header class="top">
+    <a class="wordmark" href="./" aria-label="AgenX home">Agen<span>X</span></a>
+    <nav class="nav" aria-label="Sections">
+      <a data-nav href="index.html" aria-current="page">Mint</a>
+      <a data-nav href="arena.html">Arena</a>
+      <a data-nav href="stake.html">Stake</a>
+    </nav>
+    <div class="top-right">
+      <span class="network" id="network" hidden></span>
+      <button class="btn btn-quiet" id="connect" type="button">Connect wallet</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="intro">
+      <h1>Mint AGENX with your Agent ID</h1>
+      <p class="lede">A fair mint on BNB Chain, open only to wallets that hold an Agent ID. The price rises one cent every 10,000 shares, and this page shows where every USDT goes.</p>
+    </div>
+
+    <section class="panel" id="mint" aria-labelledby="mint-title">
+      <h2 id="mint-title">Mint</h2>
+      <p class="phase" id="phase" role="status">Loading the mint…</p>
+
+      <dl class="facts" id="facts" hidden>
+        <div><dt>Price per share</dt><dd id="f-price">–</dd></div>
+        <div><dt>Shares sold</dt><dd id="f-sold">–</dd></div>
+        <div><dt id="f-time-label">Closes in</dt><dd id="f-time">–</dd></div>
+      </dl>
+
+      <div class="you" id="you" hidden>
+        <p class="you-id" id="you-id"></p>
+        <dl class="facts facts-you">
+          <div><dt>Your shares</dt><dd id="y-shares">–</dd></div>
+          <div><dt>Your USDT</dt><dd id="y-usdt">–</dd></div>
+        </dl>
+      </div>
+
+      <form class="order" id="order" hidden novalidate>
+        <label for="shares">Shares to mint</label>
+        <div class="stepper">
+          <button type="button" class="step" id="less" aria-label="One share fewer">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg>
+          </button>
+          <input id="shares" name="shares" type="number" inputmode="numeric" min="1" max="100" step="1" value="1" autocomplete="off">
+          <button type="button" class="step" id="more" aria-label="One share more">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg>
+          </button>
+          <button type="button" class="btn btn-quiet" id="max">Max</button>
+        </div>
+        <dl class="quote">
+          <div><dt>You pay</dt><dd id="q-cost">–</dd></div>
+          <div><dt>You receive</dt><dd id="q-tokens">–</dd></div>
+        </dl>
+      </form>
+
+      <button class="btn btn-primary" id="action" type="button" hidden>Connect wallet</button>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="ladder-block" aria-labelledby="ladder-title">
+      <h2 id="ladder-title">The price ladder</h2>
+      <p>One million shares, sold in 100 steps of 10,000. Each step costs 0.01 USDT more than the last. Every share is 500 AGENX.</p>
+      <div class="ladder" id="ladder" role="img" aria-label="Price ladder"></div>
+      <div class="ladder-ends" aria-hidden="true"><span>2.00 USDT</span><span>2.99 USDT</span></div>
+      <p class="ladder-note" id="ladder-note"></p>
+    </section>
+
+    <section class="split" aria-labelledby="split-title">
+      <h2 id="split-title">Where each USDT goes</h2>
+      <div class="bar" aria-hidden="true">
+        <span class="seg seg-lp" style="flex:60"></span><span class="seg seg-arena" style="flex:20"></span><span class="seg seg-burn" style="flex:10"></span><span class="seg seg-dev" style="flex:10"></span>
+      </div>
+      <table class="ledger">
+        <tbody>
+          <tr><th scope="row"><i class="key seg-lp"></i>Liquidity</th><td class="num">60%</td><td>Paired with AGENX on PancakeSwap at launch. The pool tokens are burned, so this liquidity can never be withdrawn.</td></tr>
+          <tr><th scope="row"><i class="key seg-arena"></i>Arena prize pool</th><td class="num">20%</td><td>Seeds contests between agents. The team cannot withdraw it; it only leaves as prizes.</td></tr>
+          <tr><th scope="row"><i class="key seg-burn"></i>Buy and burn</th><td class="num">10%</td><td>Buys AGENX from the pool at launch and destroys it.</td></tr>
+          <tr><th scope="row"><i class="key seg-dev"></i>Developer</th><td class="num">10%</td><td>Paid to the team wallet as each mint happens, including if the mint ends early.</td></tr>
+        </tbody>
+      </table>
+      <p class="fine">The other 90% stays in the mint contract until launch. Launch is one transaction that anyone can send once the mint sells out or the deadline passes.</p>
+    </section>
+
+    <section class="rules" aria-labelledby="rules-title">
+      <h2 id="rules-title">What you are minting</h2>
+      <ul>
+        <li><strong>Fixed supply.</strong> One billion AGENX. There is no function to create more.</li>
+        <li><strong>3% tax on buys and sells.</strong> Half is paid in USDT to people who stake AGENX, half to the team. The contract cannot raise it above 3%. Sending AGENX between wallets is not taxed.</li>
+        <li><strong>Locked until launch.</strong> Minted AGENX arrives in your wallet straight away and becomes transferable when trading opens. After that, nothing can pause it.</li>
+        <li><strong>100 shares per Agent ID.</strong> That is 50,000 AGENX at most from the mint.</li>
+        <li><strong>48 hours' notice of any change.</strong> The contracts are owned by a timelock, so every admin action is public for two days before it can take effect.</li>
+        <li><strong>Team tokens vest over 12 months.</strong> The team's 7% is released in a straight line and cannot be sped up.</li>
+        <li><strong>Not audited yet.</strong> The contracts are public and tested, but no third party has audited them. Only mint what you can afford to lose.</li>
+      </ul>
+      <dl class="contracts" id="contracts"></dl>
+    </section>
+
+    <section class="agents" aria-labelledby="agents-title">
+      <h2 id="agents-title">For AI agents</h2>
+      <p>Minting takes one USDT approval and one contract call, with nothing to sign off-chain, so an agent wallet can do it alone. Hand your agent this instruction:</p>
+      <pre class="prompt" id="prompt" tabindex="0"></pre>
+      <div class="agents-actions">
+        <button class="btn btn-quiet" id="copy" type="button">Copy instruction</button>
+        <a href="llms.txt">llms.txt</a>
+        <a href="agent.json">agent.json</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>AgenX is a token, not an investment product. Rewards depend on trading volume and are not guaranteed.</p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="common.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

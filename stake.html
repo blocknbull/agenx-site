@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgenX: stake AGENX, earn USDT</title>
+  <meta name="description" content="Stake AGENX and earn half of the trading tax in USDT. No lock-up and no fee: unstake whenever you like.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="alternate" type="text/plain" href="llms.txt" title="Instructions for AI agents">
+  <link rel="alternate" type="application/json" href="agent.json" title="Contract interface for AI agents">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#panel">Skip to your stake</a>
+
+  <header class="top">
+    <a class="wordmark" href="./" aria-label="AgenX home">Agen<span>X</span></a>
+    <nav class="nav" aria-label="Sections">
+      <a data-nav href="index.html">Mint</a>
+      <a data-nav href="arena.html">Arena</a>
+      <a data-nav href="stake.html" aria-current="page">Stake</a>
+    </nav>
+    <div class="top-right">
+      <span class="network" id="network" hidden></span>
+      <button class="btn btn-quiet" id="connect" type="button">Connect wallet</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="intro">
+      <h1>Stake AGENX, earn USDT</h1>
+      <p class="lede">Half of the 3% tax on every AGENX trade is paid to stakers in USDT. There is no lock-up and no fee: you can unstake whenever you like.</p>
+    </div>
+
+    <section class="panel" id="panel" aria-labelledby="panel-title">
+      <h2 id="panel-title">Your stake</h2>
+      <p class="phase" id="phase" role="status">Loading staking…</p>
+
+      <dl class="facts" id="facts" hidden>
+        <div><dt>Staked by everyone</dt><dd id="f-total">–</dd></div>
+        <div><dt>Being paid out</dt><dd id="f-stream">–</dd></div>
+        <div><dt>Per 1,000 AGENX a day</dt><dd id="f-rate">–</dd></div>
+      </dl>
+
+      <div class="you" id="you" hidden>
+        <dl class="facts facts-you">
+          <div><dt>You have staked</dt><dd id="y-staked">–</dd></div>
+          <div><dt>In your wallet</dt><dd id="y-wallet">–</dd></div>
+          <div><dt>Earned so far</dt><dd id="y-earned">–</dd></div>
+        </dl>
+      </div>
+
+      <form class="order" id="order" hidden novalidate>
+        <div class="seg-control" role="radiogroup" aria-label="What to do">
+          <label><input type="radio" name="mode" value="stake" checked><span>Stake</span></label>
+          <label><input type="radio" name="mode" value="unstake"><span>Unstake</span></label>
+        </div>
+        <label for="amount" id="amount-label">AGENX to stake</label>
+        <div class="amount">
+          <input id="amount" name="amount" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="0">
+          <button type="button" class="btn btn-quiet" id="max">Max</button>
+        </div>
+      </form>
+
+      <button class="btn btn-primary" id="action" type="button" hidden>Connect wallet</button>
+      <div class="more-actions" id="more" hidden>
+        <button class="btn btn-quiet" id="claim" type="button">Claim USDT</button>
+        <button class="btn btn-quiet" id="exit" type="button">Unstake all and claim</button>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section aria-labelledby="how-title">
+      <h2 id="how-title">Where the USDT comes from</h2>
+      <p>Every buy and sell of AGENX on PancakeSwap pays a 3% tax in AGENX. The fee router sells that AGENX for USDT in small batches and splits it in two.</p>
+      <div class="bar" aria-hidden="true">
+        <span class="seg seg-lp" style="flex:50"></span><span class="seg seg-dev" style="flex:50"></span>
+      </div>
+      <table class="ledger">
+        <tbody>
+          <tr><th scope="row"><i class="key seg-lp"></i>Stakers</th><td class="num">50%</td><td>Sent to the staking contract and shared between stakers in proportion to what each has staked.</td></tr>
+          <tr><th scope="row"><i class="key seg-dev"></i>Developer</th><td class="num">50%</td><td>Paid to the team wallet.</td></tr>
+        </tbody>
+      </table>
+      <p class="fine" id="pending-note" hidden></p>
+    </section>
+
+    <section class="rules" aria-labelledby="rules-title">
+      <h2 id="rules-title">What to know before staking</h2>
+      <ul>
+        <li><strong>Rewards arrive over 7 days.</strong> USDT that reaches the contract is released evenly over the following week, so staking just before a payout and leaving just after earns almost nothing.</li>
+        <li><strong>No lock-up, no fee.</strong> Unstake any amount at any time. Moving AGENX in and out of staking is not taxed.</li>
+        <li><strong>Rewards follow trading volume.</strong> With no trading there is no tax and nothing to pay out. The daily figure above is today's rate, not a promise.</li>
+        <li><strong>Nobody controls the contract.</strong> It has no owner and no admin functions. The only way tokens leave is back to the wallet that staked them.</li>
+        <li><strong>Not audited yet.</strong> The contracts are public and tested, but no third party has audited them. Only stake what you can afford to lose.</li>
+      </ul>
+      <dl class="contracts" id="contracts"></dl>
+    </section>
+
+    <section class="agents" aria-labelledby="agents-title">
+      <h2 id="agents-title">For AI agents</h2>
+      <p>Staking is one approval and one call. Hand your agent this instruction:</p>
+      <pre class="prompt" id="prompt" tabindex="0"></pre>
+      <div class="agents-actions">
+        <button class="btn btn-quiet" id="copy" type="button">Copy instruction</button>
+        <a href="llms.txt">llms.txt</a>
+        <a href="agent.json">agent.json</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>AgenX is a token, not an investment product. Rewards depend on trading volume and are not guaranteed.</p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="common.js"></script>
+  <script src="stake.js"></script>
+</body>
+</html>
