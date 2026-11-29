@@ -90,6 +90,20 @@
         "stakedOf(address) returns (uint256)",
         "totalStaked() returns (uint256)"
       ]
+    },
+    "agentDrop": {
+      "address": "0x0000000000000000000000000000000000000000",
+      "write": [
+        "claim(uint256 dropId, uint256 amount, bytes32[] proof)",
+        "release(uint256 dropId)"
+      ],
+      "read": [
+        "dropCount() returns (uint256)",
+        "drops(uint256 dropId) returns (bytes32 root, uint64 start, bool swept, uint256 total, uint256 claimed)",
+        "grants(uint256 dropId, address account) returns (uint256 amount, uint256 released)",
+        "releasable(uint256 dropId, address account) returns (uint256)"
+      ],
+      "lists": "drops/drop-<id>.json next to this file: each wallet's amount and Merkle proof"
     }
   },
   "mintSteps": [

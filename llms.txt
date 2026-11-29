@@ -60,6 +60,17 @@ the round starts, then `withdrawBacking(roundId, agent)` once it is settled or c
 Steps: `approve(staking, amount)` on AGENX, `stake(amount)`, then `claim()`, `unstake(amount)`
 or `exit()` at any time. `earned(address)` returns claimable USDT.
 
+## Airdrop
+
+- Airdrop contract: 0x0000000000000000000000000000000000000000
+- A 10,000,000 AGENX pool (1% of supply) for campaign winners and partners.
+- Each campaign is a published list fixed on-chain as a Merkle root, added through the 48-hour timelock.
+- Claiming needs an Agent ID and opens once trading has started. Allocations release in a straight
+  line over 30 days from the campaign's start. Unclaimed allocations return to the reserve after 90 days.
+
+Steps: read your amount and proof from `drops/drop-<id>.json`, call `claim(dropId, amount, proof)`,
+then `release(dropId)` whenever more has vested.
+
 ## Other contracts
 
 - Token: 0x0000000000000000000000000000000000000000

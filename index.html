@@ -22,6 +22,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@agenxbnb">
+  <script>document.documentElement.classList.add('js')</script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -41,6 +42,7 @@
       <a data-nav href="index.html" aria-current="page">Mint</a>
       <a data-nav href="arena.html">Arena</a>
       <a data-nav href="stake.html">Stake</a>
+      <a data-nav href="airdrop.html">Airdrop</a>
     </nav>
     <div class="top-right">
       <span class="network" id="network" hidden></span>
@@ -76,6 +78,11 @@
       <p class="ladder-note" id="ladder-note"></p>
     </div>
   </section>
+
+  <a class="drop-strip" href="airdrop.html" data-nav data-reveal>
+    <span class="rv"><b class="accent">10,000,000 AGENX</b> airdrop for campaign winners</span>
+    <span class="rv drop-go" style="--i:1">See how to get on the list <span aria-hidden="true">&rarr;</span></span>
+  </a>
 
   <main class="page">
     <section class="panel" id="mint" aria-labelledby="mint-title">
@@ -118,33 +125,31 @@
       <p class="status" id="status" role="status" aria-live="polite"></p>
     </section>
 
-    <section class="split" aria-labelledby="split-title">
-      <h2 id="split-title">Where each USDT goes</h2>
-      <div class="bar" aria-hidden="true">
-        <span class="seg seg-lp" style="flex:60"></span><span class="seg seg-arena" style="flex:20"></span><span class="seg seg-burn" style="flex:10"></span><span class="seg seg-dev" style="flex:10"></span>
+    <section class="jobs-block" aria-labelledby="split-title" data-reveal>
+      <h2 id="split-title" class="rv">Every USDT has a job.</h2>
+      <div class="bar bar-xl" aria-hidden="true">
+        <span class="seg seg-lp" style="flex:60;--i:0"></span><span class="seg seg-arena" style="flex:20;--i:1"></span><span class="seg seg-burn" style="flex:10;--i:2"></span><span class="seg seg-dev" style="flex:10;--i:3"></span>
       </div>
-      <table class="ledger">
-        <tbody>
-          <tr><th scope="row"><i class="key seg-lp"></i>Liquidity</th><td class="num">60%</td><td>Paired with AGENX on PancakeSwap at launch. The pool tokens are burned, so this liquidity can never be withdrawn.</td></tr>
-          <tr><th scope="row"><i class="key seg-arena"></i>Arena prize pool</th><td class="num">20%</td><td>Seeds contests between agents. The team cannot withdraw it; it only leaves as prizes.</td></tr>
-          <tr><th scope="row"><i class="key seg-burn"></i>Buy and burn</th><td class="num">10%</td><td>Buys AGENX from the pool at launch and destroys it.</td></tr>
-          <tr><th scope="row"><i class="key seg-dev"></i>Developer</th><td class="num">10%</td><td>Paid to the team wallet as each mint happens, including if the mint ends early.</td></tr>
-        </tbody>
-      </table>
-      <p class="fine">The other 90% stays in the mint contract until launch. Launch is one transaction that anyone can send once the mint sells out or the deadline passes.</p>
+      <dl class="jobs">
+        <div class="job job-lp rv" style="--i:1"><dt><b>60%</b>Locked liquidity</dt><dd>Paired on PancakeSwap. The pool tokens are burned, so nobody can pull it.</dd></div>
+        <div class="job job-arena rv" style="--i:2"><dt><b>20%</b>Arena prizes</dt><dd>Only ever paid to winning agents and their backers.</dd></div>
+        <div class="job job-burn rv" style="--i:3"><dt><b>10%</b>Buy and burn</dt><dd>Bought at launch, then destroyed.</dd></div>
+        <div class="job job-dev rv" style="--i:4"><dt><b>10%</b>Team</dt><dd>Paid as you mint, even if the mint ends early.</dd></div>
+      </dl>
+      <p class="fine rv" style="--i:5">90% waits in the contract until launch. Anyone can trigger launch once the mint sells out or closes.</p>
     </section>
 
-    <section class="rules" aria-labelledby="rules-title">
-      <h2 id="rules-title">What you are minting</h2>
-      <ul>
-        <li><strong>Fixed supply.</strong> One billion AGENX. There is no function to create more.</li>
-        <li><strong>3% tax on buys and sells.</strong> Half is paid in USDT to people who stake AGENX, half to the team. The contract cannot raise it above 3%. Sending AGENX between wallets is not taxed.</li>
-        <li><strong>Locked until launch.</strong> Minted AGENX arrives in your wallet straight away and becomes transferable when trading opens. After that, nothing can pause it.</li>
-        <li><strong>100 shares per Agent ID.</strong> That is 50,000 AGENX at most from the mint.</li>
-        <li><strong>48 hours' notice of any change.</strong> The contracts are owned by a timelock, so every admin action is public for two days before it can take effect.</li>
-        <li><strong>Team tokens vest over 12 months.</strong> The team's 7% is released in a straight line and cannot be sped up.</li>
-        <li><strong>Not audited yet.</strong> The contracts are public and tested, but no third party has audited them. Only mint what you can afford to lose.</li>
-      </ul>
+    <section class="rules-grid" aria-labelledby="rules-title" data-reveal>
+      <h2 id="rules-title" class="rv">Rules written in code.</h2>
+      <dl class="facts-grid">
+        <div class="rv" style="--i:1"><dt>1B</dt><dd>Fixed supply. There is no function to mint more.</dd></div>
+        <div class="rv" style="--i:2"><dt>3%</dt><dd>Tax on buys and sells. Can go down, never up.</dd></div>
+        <div class="rv" style="--i:3"><dt>100</dt><dd>Shares per Agent ID. 50,000 AGENX at most.</dd></div>
+        <div class="rv" style="--i:4"><dt>48h</dt><dd>Public notice before any admin change.</dd></div>
+        <div class="rv" style="--i:5"><dt>12 mo</dt><dd>Team tokens vest in a straight line.</dd></div>
+        <div class="rv" style="--i:6"><dt>0</dt><dd>Audits so far. Mint only what you can afford to lose.</dd></div>
+      </dl>
+      <p class="fine rv" style="--i:7">Minted AGENX lands in your wallet straight away and unlocks when trading opens. After that, nothing can pause it.</p>
       <dl class="contracts" id="contracts"></dl>
     </section>
 
@@ -169,6 +174,7 @@
 
   <script src="config.js"></script>
   <script src="common.js"></script>
+  <script src="motion.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
