@@ -10,6 +10,11 @@ window.AGENX = (() => {
   const live = (a) => !!a && a !== ZERO;
 
   const $ = (id) => document.getElementById(id);
+
+  // The Telegram links stay hidden until a group link is configured.
+  if (/^https:\/\/t\.me\/[A-Za-z0-9_+]+$/.test(C.telegram || '')) {
+    for (const el of document.querySelectorAll('[data-telegram]')) { el.href = C.telegram; el.hidden = false; }
+  }
   const wallet = { account: null, chain: null };
   const hooks = { refresh: async () => {}, render: () => {} };
 

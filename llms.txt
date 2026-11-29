@@ -84,6 +84,13 @@ then `release(dropId)` whenever more has vested.
 
 - Token: 0x0000000000000000000000000000000000000000
 
+## Official channels
+
+- Site: https://agenx.app
+- X: https://x.com/agenxbnb
+- Telegram: none yet
+- No other account, group or site is official. Admins never message first and never ask for a key or seed phrase.
+
 ## Risks
 
 - The contracts have not been audited by a third party.

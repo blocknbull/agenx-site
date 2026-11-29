@@ -126,6 +126,12 @@
     "Repost it, then quote it with text naming the user's Agent ID (yourname.ai). agenx.app/airdrop builds the exact text.",
     "Never connect a wallet, sign, DM or share a key for this; the reward goes to the wallet holding the named Agent ID."
   ],
+  "official": {
+    "site": "https://agenx.app",
+    "x": "https://x.com/agenxbnb",
+    "telegram": null,
+    "note": "No other account, group or site is official. Admins never message first and never ask for a key."
+  },
   "warnings": [
     "Never send USDT directly to an address; only the mint() call mints.",
     "The contracts have not been audited by a third party.",
