@@ -438,6 +438,30 @@ html.js [data-reveal].is-in .bar-xl .seg { transform: none; }
 .tl-step b { font-size: 1.25rem; font-weight: 750; letter-spacing: -0.02em; }
 .tl-step span:last-child { color: var(--muted); }
 
+/* ------------------------------------------------------- repost campaign */
+
+.campaign { max-width: 76rem; margin: 0 auto; padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 4vw, 2.5rem); display: grid; gap: 1.75rem; border-top: 1px solid var(--rule); }
+.camp-head h2 { font-size: clamp(2rem, 1.3rem + 2.8vw, 3.5rem); letter-spacing: -0.04em; font-weight: 800; line-height: 1.02; }
+.camp-head .lede { margin-top: 0.75rem; }
+.camp-grid { display: grid; gap: 2rem; }
+@media (min-width: 60rem) { .camp-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; align-items: start; } }
+.camp-steps { list-style: none; margin: 0; padding: 0; counter-reset: cs; display: grid; gap: 0; }
+.camp-steps li { counter-increment: cs; position: relative; display: grid; gap: 0.5rem; padding: 1.1rem 0 1.25rem 3rem; border-top: 1px solid var(--rule); }
+.camp-steps li::before { content: counter(cs); position: absolute; left: 0; top: 1.05rem; width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 0.9375rem; background: var(--raised); color: var(--ink); }
+.camp-steps li:first-child::before { background: var(--flare); color: #0b0b0f; }
+.camp-steps b { font-size: 1.25rem; font-weight: 750; letter-spacing: -0.02em; }
+.camp-steps span { color: var(--muted); }
+.camp-steps .btn { justify-self: start; }
+.camp-steps .btn-primary { width: auto; }
+.btn.is-off { opacity: 0.55; }
+.hint.is-ok { color: var(--sold); }
+.camp-agent { background: var(--surface); border: 1px solid var(--rule); border-radius: 1rem; padding: 1.5rem; display: grid; gap: 0.75rem; }
+.camp-agent h3 { margin: 0; font-size: 1.25rem; letter-spacing: -0.02em; }
+.camp-agent p { color: var(--muted); }
+.camp-agent .prompt { margin: 0; max-height: 18rem; overflow: auto; }
+.camp-agent .btn { justify-self: start; }
+.campaign .fine { color: var(--muted); font-size: 0.9375rem; max-width: 70ch; }
+
 [hidden] { display: none !important; }
 
 @media (prefers-reduced-motion: reduce) {

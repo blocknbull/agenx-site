@@ -12,5 +12,12 @@ window.AGENX_CONFIG = {
   "staking": "0x0000000000000000000000000000000000000000",
   "drop": "0x0000000000000000000000000000000000000000",
   "registry": "0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F",
-  "fromBlock": 0
+  "fromBlock": 0,
+  "campaign": {
+    "account": "agenxbnb",
+    "post": "",
+    "reward": 2500,
+    "cap": 1000,
+    "ends": "13 Dec 2026, 16:00 UTC"
+  }
 };

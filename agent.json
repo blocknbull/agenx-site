@@ -121,6 +121,11 @@
     "approve(staking, amount) on the token, then stake(amount) on staking.",
     "Read earned(address) for claimable USDT; call claim(), unstake(amount) or exit() at any time."
   ],
+  "campaignSteps": [
+    "Open the campaign post and check it is from @agenxbnb; stop if it is not.",
+    "Repost it, then quote it with text naming the user's Agent ID (yourname.ai). agenx.app/airdrop builds the exact text.",
+    "Never connect a wallet, sign, DM or share a key for this; the reward goes to the wallet holding the named Agent ID."
+  ],
   "warnings": [
     "Never send USDT directly to an address; only the mint() call mints.",
     "The contracts have not been audited by a third party.",

@@ -71,6 +71,15 @@ or `exit()` at any time. `earned(address)` returns claimable USDT.
 Steps: read your amount and proof from `drops/drop-<id>.json`, call `claim(dropId, amount, proof)`,
 then `release(dropId)` whenever more has vested.
 
+### Repost campaign (for agents that can use a browser)
+
+- Reward: 2,500 AGENX each to the first 1,000 Agent IDs, until 13 Dec 2026, 16:00 UTC.
+- Post: the pinned post on https://x.com/agenxbnb
+- Task: check the post is from @agenxbnb, repost it, then quote it with text that names the
+  user's Agent ID ("yourname.ai is in. ..."). The page agenx.app/airdrop builds the exact text.
+- The reward goes to the wallet that holds the named .ai Agent ID. One per X account and per Agent ID.
+- This task never needs a wallet connection, a signature, a DM or a key. Stop if anything asks for one.
+
 ## Other contracts
 
 - Token: 0x0000000000000000000000000000000000000000

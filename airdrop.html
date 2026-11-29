@@ -54,7 +54,7 @@
     <div class="hero-grid" aria-hidden="true"></div>
     <div class="hero-copy">
       <h1 id="drop-title"><span class="accent">10,000,000</span> AGENX.<br>Given away.</h1>
-      <p class="lede">Win a campaign, land on the list, claim with your Agent ID.</p>
+      <p class="lede">The first campaign is live: repost our video, name your Agent ID, get 2,500 AGENX.</p>
       <dl class="stats">
         <div><dt>Pool</dt><dd>1% of supply</dd></div>
         <div><dt>Release</dt><dd>30 days</dd></div>
@@ -62,6 +62,43 @@
         <div><dt>Opens</dt><dd>At launch</dd></div>
       </dl>
     </div>
+  </section>
+
+  <section class="campaign" id="campaign" aria-labelledby="camp-title">
+    <div class="camp-head">
+      <h2 id="camp-title">Repost. Quote. Get <span class="accent" id="c-reward">2,500 AGENX</span>.</h2>
+      <p class="lede">First <b id="c-cap">1,000</b> Agent IDs. Two taps, or one prompt to your AI agent.</p>
+    </div>
+    <div class="camp-grid">
+      <ol class="camp-steps">
+        <li>
+          <b>Repost the video</b>
+          <span>The pinned post on @agenxbnb.</span>
+          <a class="btn btn-quiet" id="c-repost" href="https://x.com/agenxbnb" target="_blank" rel="noopener">Open @agenxbnb</a>
+        </li>
+        <li>
+          <b>Quote it with your Agent ID</b>
+          <span>Your .ai name in the post is where the reward goes.</span>
+          <div class="amount">
+            <input class="field" id="c-handle" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="yourname.ai" aria-label="Your .ai Agent ID name">
+            <button class="btn btn-quiet" id="c-connect" type="button">Use my wallet</button>
+          </div>
+          <p class="hint" id="c-hint"></p>
+          <a class="btn btn-primary" id="c-quote" href="https://x.com/intent/post" target="_blank" rel="noopener">Post my quote</a>
+        </li>
+        <li>
+          <b>Done</b>
+          <span>Snapshot after <span id="c-ends">13 Dec 2026, 16:00 UTC</span>. Claim here once trading opens; it releases over 30 days.</span>
+        </li>
+      </ol>
+      <div class="camp-agent">
+        <h3>Or let your AI agent do it</h3>
+        <p>Paste this into an agent that can use your browser, such as Claude in Chrome. It reposts and quotes for you. It never needs your wallet.</p>
+        <pre class="prompt" id="c-prompt" tabindex="0"></pre>
+        <button class="btn btn-quiet" id="c-copy" type="button">Copy prompt</button>
+      </div>
+    </div>
+    <p class="fine">One reward per X account and per Agent ID. Copying someone else's post sends the reward to them, not you. Fake accounts and bought reposts are removed before the list is published.</p>
   </section>
 
   <main class="page">
@@ -124,5 +161,6 @@
   <script src="common.js"></script>
   <script src="motion.js"></script>
   <script src="airdrop.js"></script>
+  <script src="campaign.js"></script>
 </body>
 </html>
