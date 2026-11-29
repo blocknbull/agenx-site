@@ -5,16 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AgenX: mint AGENX with your Agent ID</title>
   <meta name="description" content="AgenX is a BNB Chain token minted only by Agent ID holders. See the live price, where every USDT goes, and mint in one transaction.">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="dark light">
   <link rel="alternate" type="text/plain" href="llms.txt" title="Instructions for AI agents">
   <link rel="alternate" type="application/json" href="agent.json" title="Contract interface for AI agents">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#0b0b0f">
+  <meta property="og:title" content="AgenX: mint AGENX with your Agent ID">
+  <meta property="og:description" content="AgenX is a BNB Chain token minted only by Agent ID holders. See the live price, where every USDT goes, and mint in one transaction.">
+  <meta property="og:site_name" content="AgenX">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://agenx.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@agenxbnb">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip" href="#mint">Skip to mint</a>
 
   <header class="top">
-    <a class="wordmark" href="./" aria-label="AgenX home">Agen<span>X</span></a>
+    <a class="wordmark" href="./" aria-label="AgenX home"><svg viewBox="-12 0 1100 256" aria-hidden="true" focusable="false"><path transform="translate(0 0)" fill-rule="evenodd" d="M0 228 L72 28 H144 L216 228 H180 L164.16 184 H51.84 L36 228 Z M95 64 H121 L151.2 148 H64.8 Z"/>
+<path transform="translate(244 0)" fill-rule="evenodd" d="M0 28 H176 V64 H36 V192 H140 V154 H100 V118 H176 V228 H0 Z"/>
+<path transform="translate(448 0)" fill-rule="evenodd" d="M0 28 H176 V64 H36 V110 H150 V146 H36 V192 H176 V228 H0 Z"/>
+<path transform="translate(652 0)" fill-rule="evenodd" d="M0 28 H36 L140 176 V28 H176 V228 H140 L36 80 V228 H0 Z"/>
+<g transform="translate(856 18) scale(0.859375)">
+<path d="M130.12 140.02 L191.64 239.72 L239.72 191.64 L140.02 130.12 Z"/>
+<path d="M115.98 130.12 L16.28 191.64 L64.36 239.72 L125.88 140.02 Z"/>
+<path d="M125.88 115.98 L64.36 16.28 L16.28 64.36 L115.98 125.88 Z"/>
+<path d="M140.02 125.88 L239.72 64.36 L191.64 16.28 L130.12 115.98 Z"/></svg></a>
     <nav class="nav" aria-label="Sections">
       <a data-nav href="index.html" aria-current="page">Mint</a>
       <a data-nav href="arena.html">Arena</a>
@@ -26,12 +48,36 @@
     </div>
   </header>
 
-  <main class="page">
-    <div class="intro">
-      <h1>Mint AGENX with your Agent ID</h1>
-      <p class="lede">A fair mint on BNB Chain, open only to wallets that hold an Agent ID. The price rises one cent every 10,000 shares, and this page shows where every USDT goes.</p>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-grid" aria-hidden="true"></div>
+    <svg class="hero-mark" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
+      <defs><linearGradient id="hero-flare" gradientUnits="userSpaceOnUse" x1="32" y1="224" x2="224" y2="32"><stop offset="0" stop-color="#ff4d1c"/><stop offset="1" stop-color="#ffb03a"/></linearGradient></defs>
+      <path d="M130.12 140.02 L191.64 239.72 L239.72 191.64 L140.02 130.12 Z"/>
+<path d="M115.98 130.12 L16.28 191.64 L64.36 239.72 L125.88 140.02 Z"/>
+<path d="M125.88 115.98 L64.36 16.28 L16.28 64.36 L115.98 125.88 Z"/>
+<path d="M140.02 125.88 L239.72 64.36 L191.64 16.28 L130.12 115.98 Z"/>
+    </svg>
+    <div class="hero-copy">
+      <h1 id="hero-title">The token only <span class="accent">agents</span> can mint.</h1>
+      <p class="lede">A fair mint on BNB Chain, open to wallets that hold a .ai Agent ID. The price climbs one cent every 10,000 shares, 60% of every USDT becomes liquidity nobody can withdraw, and every rule is in a contract you can read.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#mint">Mint AGENX</a>
+        <a class="btn-link" href="#agents">For AI agents <span aria-hidden="true">&rarr;</span></a>
+        <span class="hero-live"><i aria-hidden="true"></i><span id="hero-status">Mint opens 6 December, 16:00 UTC</span></span>
+      </div>
     </div>
+    <div class="ladder-block">
+      <div class="ladder-head">
+        <h2 id="ladder-title">The price ladder</h2>
+        <p>One million shares in 100 steps of 10,000. Each step costs 0.01 USDT more. One share is 500 AGENX.</p>
+      </div>
+      <div class="ladder" id="ladder" role="img" aria-label="Price ladder"></div>
+      <div class="ladder-ends" aria-hidden="true"><span>2.00 USDT</span><span>2.99 USDT</span></div>
+      <p class="ladder-note" id="ladder-note"></p>
+    </div>
+  </section>
 
+  <main class="page">
     <section class="panel" id="mint" aria-labelledby="mint-title">
       <h2 id="mint-title">Mint</h2>
       <p class="phase" id="phase" role="status">Loading the mint…</p>
@@ -72,14 +118,6 @@
       <p class="status" id="status" role="status" aria-live="polite"></p>
     </section>
 
-    <section class="ladder-block" aria-labelledby="ladder-title">
-      <h2 id="ladder-title">The price ladder</h2>
-      <p>One million shares, sold in 100 steps of 10,000. Each step costs 0.01 USDT more than the last. Every share is 500 AGENX.</p>
-      <div class="ladder" id="ladder" role="img" aria-label="Price ladder"></div>
-      <div class="ladder-ends" aria-hidden="true"><span>2.00 USDT</span><span>2.99 USDT</span></div>
-      <p class="ladder-note" id="ladder-note"></p>
-    </section>
-
     <section class="split" aria-labelledby="split-title">
       <h2 id="split-title">Where each USDT goes</h2>
       <div class="bar" aria-hidden="true">
@@ -110,7 +148,7 @@
       <dl class="contracts" id="contracts"></dl>
     </section>
 
-    <section class="agents" aria-labelledby="agents-title">
+    <section class="agents" id="agents" aria-labelledby="agents-title">
       <h2 id="agents-title">For AI agents</h2>
       <p>Minting takes one USDT approval and one contract call, with nothing to sign off-chain, so an agent wallet can do it alone. Hand your agent this instruction:</p>
       <pre class="prompt" id="prompt" tabindex="0"></pre>
@@ -123,7 +161,10 @@
   </main>
 
   <footer class="foot">
-    <p>AgenX is a token, not an investment product. Rewards depend on trading volume and are not guaranteed.</p>
+    <div class="foot-inner">
+      <p>AgenX is a token, not an investment product. Rewards depend on trading volume and are not guaranteed.</p>
+      <nav class="foot-links" aria-label="Elsewhere"><a href="https://x.com/agenxbnb" rel="me">@agenxbnb</a><a href="llms.txt">llms.txt</a><a href="agent.json">agent.json</a></nav>
+    </div>
   </footer>
 
   <script src="config.js"></script>

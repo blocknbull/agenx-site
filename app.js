@@ -95,7 +95,9 @@
   function setPhase(text, warn) {
     const el = $('phase');
     el.textContent = text;
-    el.className = 'phase' + (warn ? ' is-warn' : '');
+    el.className = 'phase' + (warn ? ' is-warn' : '');    // The hero repeats the live state once the contracts exist; before that it carries the announced date.
+    const live = $('hero-status');
+    if (live && configured) live.textContent = text;
   }
 
   function renderLadder(animate) {
