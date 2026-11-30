@@ -134,7 +134,6 @@
   },
   "warnings": [
     "Never send USDT directly to an address; only the mint() call mints.",
-    "The contracts have not been audited by a third party.",
     "AGENX is not transferable until finalize() has been called."
   ]
 }

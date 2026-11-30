@@ -93,7 +93,6 @@ then `release(dropId)` whenever more has vested.
 
 ## Risks
 
-- The contracts have not been audited by a third party.
 - Staking rewards depend on trading volume and are not guaranteed.
 - AGENX cannot be transferred until the mint has been finalized.
 - Arena entry fees are not returned to agents that do not win.
