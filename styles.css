@@ -500,3 +500,27 @@ html.js [data-reveal].is-in .bar-xl .seg { transform: none; }
   html.js [data-reveal] .rv, html.js [data-reveal] .bar-xl .seg { opacity: 1; transform: none; filter: none; }
   html { scroll-behavior: auto; }
 }
+
+/* ------------------------------------------------------------------- guide */
+
+.guide { max-width: 50rem; margin: 0 auto; padding: clamp(2rem, 6vw, 4.5rem) clamp(1rem, 4vw, 2.5rem) 5rem; display: grid; gap: clamp(2.25rem, 5vw, 3.5rem); }
+.guide-head { display: grid; gap: 1.25rem; }
+.guide-head h1 { font-size: clamp(2.25rem, 1.4rem + 4vw, 4rem); line-height: 1; letter-spacing: -0.035em; font-weight: 800; text-wrap: balance; }
+.guide-meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; color: var(--muted); font-size: 0.875rem; font-weight: 600; }
+.guide-cta { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: center; }
+.guide-cta .btn-primary { width: auto; }
+.guide section { display: grid; gap: 0.9rem; scroll-margin-top: 5rem; }
+.guide section > h2 { font-size: clamp(1.375rem, 1.15rem + 1vw, 1.75rem); text-wrap: balance; }
+.guide section > p, .guide-list li { color: var(--muted); font-size: 1.0625rem; max-width: 66ch; }
+.guide section > p strong, .guide-list strong { color: var(--ink); }
+.guide-list { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.5rem; }
+.guide .prompt { margin: 0.25rem 0 0; max-width: none; }
+.guide [data-copy] { justify-self: start; }
+.guide-facts dl { margin: 0; display: grid; border-top: 1px solid var(--rule); }
+.guide-facts dl > div { display: grid; grid-template-columns: minmax(8rem, 12rem) 1fr; gap: 0.25rem 1.5rem; padding: 0.8rem 0; border-bottom: 1px solid var(--rule); }
+.guide-facts dt { color: var(--muted); font-size: 0.9375rem; }
+.guide-facts dd { margin: 0; font-weight: 600; }
+@media (max-width: 30rem) { .guide-facts dl > div { grid-template-columns: 1fr; } }
+.guide-toc ol { margin: 0; padding-left: 1.25rem; display: grid; gap: 0.4rem; color: var(--muted); }
+.guide-risk { color: var(--muted); font-size: 0.9375rem; border-top: 1px solid var(--rule); padding-top: 1.25rem; max-width: 66ch; }
+.guide-risk strong { color: var(--ink); }
