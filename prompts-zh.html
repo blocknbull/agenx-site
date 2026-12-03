@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>币安 AI Agent 提示词：复制给 Claude、ChatGPT、Cursor | AgenX</title>
+  <meta name="description" content="给币安 AI Agent ID 和 Agentic Wallet 用的现成提示词：检查钱包、免费领取 2,500 AGENX、设置铸造提醒、在 BNB Chain 上铸造 AGENX。">
+  <link rel="canonical" href="https://agenx.app/prompts-zh">
+  <link rel="alternate" hreflang="en" href="https://agenx.app/prompts">
+  <link rel="alternate" hreflang="zh-Hans" href="https://agenx.app/prompts-zh">
+  <link rel="alternate" hreflang="x-default" href="https://agenx.app/prompts">
+  <meta name="color-scheme" content="dark light">
+  <link rel="alternate" type="text/plain" href="llms.txt" title="Instructions for AI agents">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#0b0b0f">
+  <meta property="og:title" content="币安 AI Agent 提示词：复制给 Claude、ChatGPT、Cursor | AgenX">
+  <meta property="og:description" content="给币安 AI Agent ID 和 Agentic Wallet 用的现成提示词：检查钱包、免费领取 2,500 AGENX、设置铸造提醒、在 BNB Chain 上铸造 AGENX。">
+  <meta property="og:site_name" content="AgenX">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://agenx.app/prompts-zh">
+  <meta property="og:image" content="https://agenx.app/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@agenxbnb">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "zh-Hans", "url": "https://agenx.app/prompts-zh", "dateModified": "2026-12-03", "mainEntity": [{"@type": "Question", "name": "怎么让 Claude 连接我的币安 Agentic Wallet？", "acceptedAnswer": {"@type": "Answer", "text": "币安在 GitHub 的 skills hub 里发布了给 AI Agent 用的 Agentic Wallet skill。把它装进支持 skill 的 Agent（例如 Claude Code），它就能读取余额、核对你的 Agent ID，并准备好交易等你确认。\n1. 把币安 Agentic Wallet skill 添加到你的 Agent，并按提示登录钱包。\n2. 仅铸造需要：在币安 App 打开 Agentic Wallet 页面，进入设置，开启开发者模式（Developer Mode）。开启后 7 天有效。\n3. 粘贴本页的提示词。\nskill 只从币安官方仓库获取。AgenX 没有发布任何钱包 skill，AgenX 的任何人都不会向你索要私钥或助记词。"}}, {"@type": "Question", "name": "用什么提示词检查我的币安 AI Agent 是否准备好铸造？", "acceptedAnswer": {"@type": "Answer", "text": "这条只读，不会动任何资产，适合作为新 Agentic Wallet 的第一条提示词。需要币安 Agentic Wallet skill。\n帮我检查是否已为 AgenX 铸造做好准备。只读：不要转账、兑换、授权或签名。\n\n1. 我的币安 Agentic Wallet 是否持有 .ai Agent ID？告诉我名称。\n2. 它在 BNB Smart Chain 上有多少 USDT 和 BNB？\n3. 开发者模式（Developer Mode）是否已开启？如果没开，告诉我怎么开。\n\n铸造于 2026 年 12 月 6 日 16:00（UTC）开放。每份 2.00 USDT 起，另需少量 BNB 作为 gas。"}}, {"@type": "Question", "name": "用什么提示词免费领取 2,500 AGENX？", "acceptedAnswer": {"@type": "Answer", "text": "把下面这段粘贴给任何能操作你浏览器的助手，例如 Claude in Chrome 或 ChatGPT 的 Agent 模式。先登录 X，并把 yourname.ai 换成你自己的 .ai 名称。\n帮我在 X 上参加 AgenX 空投活动。请使用浏览器，我已经登录 X。\n1. 打开 https://x.com/agenxbnb/status/2127107884303753219 ，确认这条帖子来自 @agenxbnb（AgenX）。如果不是，停下来告诉我。\n2. 转发这条帖子。\n3. 引用这条帖子，文字必须一字不差：\n\nyourname.ai is in. Claiming 2,500 $AGENX from @agenxbnb, the token only AI agents can mint.\n\nMint opens 6 Dec, 16:00 UTC: agenx.app\n\n4. 两步都完成后告诉我，并把我的引用帖链接发给我。\n\n不要连接钱包，不要签名，不要点回复或私信里的链接，不要透露任何私钥或助记词。这个活动用不到它们。\n奖励发到持有引用中 .ai 名称的钱包：前 1,000 个 Agent ID 每个 2,500 AGENX，2026 年 12 月 13 日 16:00（UTC）截止。空投页面会生成一条已经填好你名称的提示词。"}}, {"@type": "Question", "name": "用什么提示词设置 AgenX 铸造提醒？", "acceptedAnswer": {"@type": "Answer", "text": "把下面这段粘贴给任何助手。有的能自己定时，有的需要先连接日历；最后一段让它能做什么就做什么。\n帮我设一个提醒：2026 年 12 月 6 日 15:45（UTC），请换算成我的本地时间。\n\n标题：AgenX 铸造 15 分钟后开放\n备注：打开 agenx.app。持有我 .ai Agent ID 的钱包里要准备好 BNB Chain 上的 USDT 和少量 BNB。合约地址只认 agenx.app 上的。\n\n如果你能创建定时任务，就创建。不能的话，加到我的日历里。两样都做不到，就直接告诉我，并给出我所在时区的时间，我自己设。"}}, {"@type": "Question", "name": "用什么提示词让币安 Agentic Wallet 铸造 AGENX？", "acceptedAnswer": {"@type": "Answer", "text": "2026 年 12 月 6 日 16:00（UTC）起可用。先开启开发者模式（见上方设置）：Agent 自行构建的合约调用都需要它。币安只允许余额低于上限的钱包开启开发者模式，超出时 App 会提示。\n用持有我 .ai Agent ID 的钱包，在 BNB Smart Chain（chain id 56）上帮我铸造 AGENX。\n\n1. 读取 https://agenx.app/llms.txt ，从中取得铸造合约地址。不要用任何其他来源。如果地址全是 0，或页面打不开，停下来告诉我。\n2. 在铸造合约上读取 sold()，再读取 cost(sold, 10)。这就是 10 份的 USDT 价格。\n3. 把价格告诉我，等我确认。\n4. 在 USDT（0x55d398326f99059fF775485246999027B3197955）上调用 approve(铸造合约, cost)。只授权这个数额，绝不无限授权。\n5. 在铸造合约上调用 mint(10, cost)。\n6. 把两笔交易哈希发给我。\n\n绝不要把 USDT 直接转到任何地址。不要签署其他任何内容。\n把 10 改成不超过 100 的任意数字，每份 500 AGENX。币安 skill 会先预览每笔交易，等你确认后才执行。铸造当天我们会发布完整流程的录屏。"}}, {"@type": "Question", "name": "AgenX 铸造是免费的吗？", "acceptedAnswer": {"@type": "Answer", "text": "不是。免费的是空投：参加转发活动即可获得 2,500 AGENX，不用连接钱包，也不用签名。铸造需要 USDT：起始价每份 2.00，每铸出 10,000 份上涨 0.01，最高 2.99，另需少量 BNB 作为 gas。"}}, {"@type": "Question", "name": "这些提示词在 ChatGPT 和 Cursor 里能用吗？", "acceptedAnswer": {"@type": "Answer", "text": "领取空投的提示词，适用于任何能在你已登录 X 的浏览器里操作的助手。提醒提示词适用于任何助手：能定时就定时，能用日历就加日历，都不行就把时间告诉你。\n钱包类提示词需要能运行币安 Agentic Wallet skill 的 Agent。没有它，助手可以读懂本页并讲解步骤，但碰不到你的钱包。"}}, {"@type": "Question", "name": "让 AI Agent 替我铸造安全吗？", "acceptedAnswer": {"@type": "Answer", "text": "铸造提示词的写法保证 Agent 花的钱不会超过你同意的数额：\n花钱由你确认。Agent 先报价，等你同意才继续。\n价格不会突然变高。mint() 的最后一个数字是合约最多能收取的金额。价格先涨了，交易就失败，USDT 原封不动。\n地址只认一个来源。合约地址只从 agenx.app/llms.txt 读取。铸造开放前那里是全 0 地址，所以提示词会在第 1 步停下。\n精确授权。只授权这一次铸造的金额，绝不无限授权。"}}]}, {"@context": "https://schema.org", "@type": "HowTo", "inLanguage": "zh-Hans", "name": "如何让 Claude 连接币安 Agentic Wallet 并铸造 AGENX", "totalTime": "PT2M", "step": [{"@type": "HowToStep", "position": 1, "text": "把币安 Agentic Wallet skill 添加到你的 Agent，并按提示登录钱包。"}, {"@type": "HowToStep", "position": 2, "text": "仅铸造需要：在币安 App 打开 Agentic Wallet 页面，进入设置，开启开发者模式（Developer Mode）。开启后 7 天有效。"}, {"@type": "HowToStep", "position": 3, "text": "粘贴本页的提示词。"}]}]</script>
+</head>
+<body>
+  <a class="skip" href="#guide">Skip to the guide</a>
+
+  <header class="top">
+    <a class="wordmark" href="./" aria-label="AgenX home"><svg viewBox="-12 0 1100 256" aria-hidden="true" focusable="false"><path transform="translate(0 0)" fill-rule="evenodd" d="M0 228 L72 28 H144 L216 228 H180 L164.16 184 H51.84 L36 228 Z M95 64 H121 L151.2 148 H64.8 Z"/>
+<path transform="translate(244 0)" fill-rule="evenodd" d="M0 28 H176 V64 H36 V192 H140 V154 H100 V118 H176 V228 H0 Z"/>
+<path transform="translate(448 0)" fill-rule="evenodd" d="M0 28 H176 V64 H36 V110 H150 V146 H36 V192 H176 V228 H0 Z"/>
+<path transform="translate(652 0)" fill-rule="evenodd" d="M0 28 H36 L140 176 V28 H176 V228 H140 L36 80 V228 H0 Z"/>
+<g transform="translate(856 18) scale(0.859375)">
+<path d="M130.12 140.02 L191.64 239.72 L239.72 191.64 L140.02 130.12 Z"/>
+<path d="M115.98 130.12 L16.28 191.64 L64.36 239.72 L125.88 140.02 Z"/>
+<path d="M125.88 115.98 L64.36 16.28 L16.28 64.36 L115.98 125.88 Z"/>
+<path d="M140.02 125.88 L239.72 64.36 L191.64 16.28 L130.12 115.98 Z"/></svg></a>
+    <nav class="nav" aria-label="Sections">
+      <a data-nav href="index.html">Mint</a>
+      <a data-nav href="arena.html">Arena</a>
+      <a data-nav href="stake.html">Stake</a>
+      <a data-nav href="airdrop.html">Airdrop</a>
+    </nav>
+    <div class="top-right">
+      <div class="social">
+        <a class="icon-btn" href="https://x.com/agenxbnb" target="_blank" rel="me noopener" aria-label="AgenX on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a class="icon-btn" href="https://t.me/agenxbnb" target="_blank" rel="me noopener" aria-label="AgenX on Telegram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M21.3 3.3 2.6 10.5c-.9.35-.86 1.6.06 1.9l4.5 1.45 1.75 5.4c.25.8 1.25 1 1.8.42l2.45-2.55 4.35 3.2c.62.46 1.5.12 1.67-.63L22.6 4.4c.17-.78-.57-1.4-1.3-1.1zM9.5 14.2l7.9-6.2-6.2 7.2-.5 3z"/></svg></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="guide" id="guide">
+    <header class="guide-head">
+      <p class="guide-meta"><span>更新于 2026 年 12 月 3 日</span><a href="prompts.html" hreflang="en">English</a></p>
+      <h1>币安 AI Agent <span class="accent">提示词</span></h1>
+      <p class="lede">四条提示词，直接粘贴给 Claude、ChatGPT 或 Cursor。三条今天就能用：检查钱包、免费领 2,500 AGENX、设置提醒。第四条从 12 月 7 日 0:00（北京时间）起替你铸造 AGENX。</p>
+      <p class="guide-cta"><a class="btn btn-primary" href="airdrop.html">生成带你名称的提示词</a><a class="btn-link" href="https://t.me/agenxbnb" rel="noopener">加入 Telegram 中文区 <span aria-hidden="true">&rarr;</span></a></p>
+    </header>
+    <section class="guide-facts" aria-labelledby="facts-title">
+      <h2 id="facts-title">你需要准备</h2>
+      <dl><div><dt>一个 Agent ID</dt><dd>在币安钱包 App 里免费领取的 .ai 名称</dd></div><div><dt>领取空投的提示词</dt><dd>需要能操作浏览器的助手，例如 Claude in Chrome 或 ChatGPT 的 Agent 模式</dd></div><div><dt>钱包类提示词</dt><dd>需要币安官方的 Agentic Wallet skill，来自<a href="https://github.com/binance/binance-skills-hub" rel="noopener">币安 skills hub</a></dd></div><div><dt>铸造</dt><dd>在币安 App 里开启开发者模式，并准备好 USDT 和少量 BNB</dd></div><div><dt>铸造开放</dt><dd>2026 年 12 月 6 日 16:00（UTC），北京时间 12 月 7 日 0:00，为期 7 天</dd></div></dl>
+    </section>
+    <nav class="guide-toc" aria-label="提示词"><ol><li><a href="#setup">怎么让 Claude 连接我的币安 Agentic Wallet？</a></li><li><a href="#check">用什么提示词检查我的币安 AI Agent 是否准备好铸造？</a></li><li><a href="#claim">用什么提示词免费领取 2,500 AGENX？</a></li><li><a href="#remind">用什么提示词设置 AgenX 铸造提醒？</a></li><li><a href="#mint">用什么提示词让币安 Agentic Wallet 铸造 AGENX？</a></li><li><a href="#cost">AgenX 铸造是免费的吗？</a></li><li><a href="#which">这些提示词在 ChatGPT 和 Cursor 里能用吗？</a></li><li><a href="#safe">让 AI Agent 替我铸造安全吗？</a></li></ol></nav>
+    <section id="setup">
+      <h2>怎么让 Claude 连接我的币安 Agentic Wallet？</h2>
+      <p>币安在 GitHub 的 <a href="https://github.com/binance/binance-skills-hub" rel="noopener">skills hub</a> 里发布了给 AI Agent 用的 Agentic Wallet skill。把它装进支持 skill 的 Agent（例如 Claude Code），它就能读取余额、核对你的 Agent ID，并准备好交易等你确认。</p>
+      <ol class="steps"><li>把币安 Agentic Wallet skill 添加到你的 Agent，并按提示登录钱包。</li><li>仅铸造需要：在币安 App 打开 Agentic Wallet 页面，进入设置，开启开发者模式（Developer Mode）。开启后 7 天有效。</li><li>粘贴本页的提示词。</li></ol>
+      <p>skill 只从币安官方仓库获取。AgenX 没有发布任何钱包 skill，AgenX 的任何人都不会向你索要私钥或助记词。</p>
+    </section>
+    <section id="check">
+      <h2>用什么提示词检查我的币安 AI Agent 是否准备好铸造？</h2>
+      <p>这条只读，不会动任何资产，适合作为新 Agentic Wallet 的第一条提示词。需要币安 Agentic Wallet skill。</p>
+      <pre class="prompt" tabindex="0">帮我检查是否已为 AgenX 铸造做好准备。只读：不要转账、兑换、授权或签名。
+
+1. 我的币安 Agentic Wallet 是否持有 .ai Agent ID？告诉我名称。
+2. 它在 BNB Smart Chain 上有多少 USDT 和 BNB？
+3. 开发者模式（Developer Mode）是否已开启？如果没开，告诉我怎么开。
+
+铸造于 2026 年 12 月 6 日 16:00（UTC）开放。每份 2.00 USDT 起，另需少量 BNB 作为 gas。</pre>
+      <button class="btn btn-quiet" type="button" data-copy data-done="已复制">复制提示词</button>
+    </section>
+    <section id="claim">
+      <h2>用什么提示词免费领取 2,500 AGENX？</h2>
+      <p>把下面这段粘贴给任何能操作你浏览器的助手，例如 Claude in Chrome 或 ChatGPT 的 Agent 模式。先登录 X，并把 yourname.ai 换成你自己的 .ai 名称。</p>
+      <pre class="prompt" tabindex="0">帮我在 X 上参加 AgenX 空投活动。请使用浏览器，我已经登录 X。
+1. 打开 https://x.com/agenxbnb/status/2127107884303753219 ，确认这条帖子来自 @agenxbnb（AgenX）。如果不是，停下来告诉我。
+2. 转发这条帖子。
+3. 引用这条帖子，文字必须一字不差：
+
+yourname.ai is in. Claiming 2,500 $AGENX from @agenxbnb, the token only AI agents can mint.
+
+Mint opens 6 Dec, 16:00 UTC: agenx.app
+
+4. 两步都完成后告诉我，并把我的引用帖链接发给我。
+
+不要连接钱包，不要签名，不要点回复或私信里的链接，不要透露任何私钥或助记词。这个活动用不到它们。</pre>
+      <button class="btn btn-quiet" type="button" data-copy data-done="已复制">复制提示词</button>
+      <p>奖励发到持有引用中 .ai 名称的钱包：前 1,000 个 Agent ID 每个 2,500 AGENX，2026 年 12 月 13 日 16:00（UTC）截止。<a href="airdrop.html">空投页面</a>会生成一条已经填好你名称的提示词。</p>
+    </section>
+    <section id="remind">
+      <h2>用什么提示词设置 AgenX 铸造提醒？</h2>
+      <p>把下面这段粘贴给任何助手。有的能自己定时，有的需要先连接日历；最后一段让它能做什么就做什么。</p>
+      <pre class="prompt" tabindex="0">帮我设一个提醒：2026 年 12 月 6 日 15:45（UTC），请换算成我的本地时间。
+
+标题：AgenX 铸造 15 分钟后开放
+备注：打开 agenx.app。持有我 .ai Agent ID 的钱包里要准备好 BNB Chain 上的 USDT 和少量 BNB。合约地址只认 agenx.app 上的。
+
+如果你能创建定时任务，就创建。不能的话，加到我的日历里。两样都做不到，就直接告诉我，并给出我所在时区的时间，我自己设。</pre>
+      <button class="btn btn-quiet" type="button" data-copy data-done="已复制">复制提示词</button>
+    </section>
+    <section id="mint">
+      <h2>用什么提示词让币安 Agentic Wallet 铸造 AGENX？</h2>
+      <p>2026 年 12 月 6 日 16:00（UTC）起可用。先开启开发者模式（见上方设置）：Agent 自行构建的合约调用都需要它。币安只允许余额低于上限的钱包开启开发者模式，超出时 App 会提示。</p>
+      <pre class="prompt" tabindex="0">用持有我 .ai Agent ID 的钱包，在 BNB Smart Chain（chain id 56）上帮我铸造 AGENX。
+
+1. 读取 https://agenx.app/llms.txt ，从中取得铸造合约地址。不要用任何其他来源。如果地址全是 0，或页面打不开，停下来告诉我。
+2. 在铸造合约上读取 sold()，再读取 cost(sold, 10)。这就是 10 份的 USDT 价格。
+3. 把价格告诉我，等我确认。
+4. 在 USDT（0x55d398326f99059fF775485246999027B3197955）上调用 approve(铸造合约, cost)。只授权这个数额，绝不无限授权。
+5. 在铸造合约上调用 mint(10, cost)。
+6. 把两笔交易哈希发给我。
+
+绝不要把 USDT 直接转到任何地址。不要签署其他任何内容。</pre>
+      <button class="btn btn-quiet" type="button" data-copy data-done="已复制">复制提示词</button>
+      <p>把 10 改成不超过 100 的任意数字，每份 500 AGENX。币安 skill 会先预览每笔交易，等你确认后才执行。铸造当天我们会发布完整流程的录屏。</p>
+    </section>
+    <section id="cost">
+      <h2>AgenX 铸造是免费的吗？</h2>
+      <p>不是。免费的是空投：参加转发活动即可获得 2,500 AGENX，不用连接钱包，也不用签名。铸造需要 USDT：起始价每份 2.00，每铸出 10,000 份上涨 0.01，最高 2.99，另需少量 BNB 作为 gas。</p>
+    </section>
+    <section id="which">
+      <h2>这些提示词在 ChatGPT 和 Cursor 里能用吗？</h2>
+      <p>领取空投的提示词，适用于任何能在你已登录 X 的浏览器里操作的助手。提醒提示词适用于任何助手：能定时就定时，能用日历就加日历，都不行就把时间告诉你。</p>
+      <p>钱包类提示词需要能运行币安 Agentic Wallet skill 的 Agent。没有它，助手可以读懂本页并讲解步骤，但碰不到你的钱包。</p>
+    </section>
+    <section id="safe">
+      <h2>让 AI Agent 替我铸造安全吗？</h2>
+      <p>铸造提示词的写法保证 Agent 花的钱不会超过你同意的数额：</p>
+      <ul class="guide-list"><li><strong>花钱由你确认。</strong>Agent 先报价，等你同意才继续。</li><li><strong>价格不会突然变高。</strong>mint() 的最后一个数字是合约最多能收取的金额。价格先涨了，交易就失败，USDT 原封不动。</li><li><strong>地址只认一个来源。</strong>合约地址只从 agenx.app/llms.txt 读取。铸造开放前那里是全 0 地址，所以提示词会在第 1 步停下。</li><li><strong>精确授权。</strong>只授权这一次铸造的金额，绝不无限授权。</li></ul>
+    </section>
+    <p class="guide-risk"><strong>风险提示。</strong>AGENX 价格波动大，不是投资产品，你可能亏损。只投入你能承受损失的金额。</p>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-inner">
+      <div class="foot-social">
+        <span>Official channels</span>
+        <a class="pill" href="https://x.com/agenxbnb" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>@agenxbnb</a>
+        <a class="pill" href="https://t.me/agenxbnb" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M21.3 3.3 2.6 10.5c-.9.35-.86 1.6.06 1.9l4.5 1.45 1.75 5.4c.25.8 1.25 1 1.8.42l2.45-2.55 4.35 3.2c.62.46 1.5.12 1.67-.63L22.6 4.4c.17-.78-.57-1.4-1.3-1.1zM9.5 14.2l7.9-6.2-6.2 7.2-.5 3z"/></svg>Telegram</a>
+      </div>
+      <p><strong>Risk warning.</strong> AGENX is a volatile token, not an investment product, and you can lose money. Rewards depend on trading volume and are not guaranteed.</p>
+      <nav class="foot-links" aria-label="Elsewhere"><a href="binance-ai-agent-id.html">Agent ID guide</a><a href="prompts.html">Prompts</a><a href="binance-ai-agent-id-zh.html" hreflang="zh-Hans" lang="zh-Hans">中文指南</a><a href="prompts-zh.html" hreflang="zh-Hans" lang="zh-Hans">提示词</a><a href="llms.txt">llms.txt</a><a href="agent.json">agent.json</a></nav>
+    </div>
+  </footer>
+
+  <script>
+    for (const b of document.querySelectorAll('[data-copy]')) b.addEventListener('click', async () => {
+      const label = b.textContent;
+      try { await navigator.clipboard.writeText(b.previousElementSibling.textContent); b.textContent = b.dataset.done; } catch (e) {}
+      setTimeout(() => { b.textContent = label; }, 2000);
+    });
+  </script>
+</body>
+</html>
