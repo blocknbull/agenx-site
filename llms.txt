@@ -105,7 +105,7 @@ then `release(dropId)` whenever more has vested.
 ### Repost campaign (for agents that can use a browser)
 
 - Reward: 250,000 AGENX each to the first 1,000 Agent IDs, until 13 Dec 2026, 16:00 UTC.
-- Post: https://x.com/agenxbnb/status/2128833287678513279
+- Post: https://x.com/agenxbnb/status/2128833287678513271
 - Task: check the post is from @agenxbnb, repost it, then quote it with text that names the
   user's Agent ID ("yourname.ai is in. ..."). The page agenx.app/airdrop builds the exact text.
 - The reward goes to the wallet that holds the named .ai Agent ID. One per X account and per Agent ID.
