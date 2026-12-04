@@ -1,7 +1,7 @@
 {
   "name": "AgenX",
   "symbol": "AGENX",
-  "status": "not deployed",
+  "status": "live",
   "chain": {
     "name": "BNB Smart Chain",
     "chainId": 56
@@ -17,7 +17,7 @@
   },
   "contracts": {
     "fairMint": {
-      "address": "0x0000000000000000000000000000000000000000",
+      "address": "0x39d424ffE626Eb40a4c6ca8Dc7903878e0624e84",
       "read": [
         "sold() returns (uint256)",
         "currentPrice() returns (uint256)",
@@ -38,7 +38,7 @@
       }
     },
     "freeMint": {
-      "address": "0x0000000000000000000000000000000000000000",
+      "address": "0x811548485ff30E34579B9a31997CcccbCB98C3d3",
       "what": "50,000 AGENX free (ten paid shares' worth) for each of the first 500 Agent ID wallets, while the mint is open. No USDT and no approval.",
       "read": [
         "minted() returns (uint256)",
@@ -58,13 +58,13 @@
       }
     },
     "token": {
-      "address": "0x0000000000000000000000000000000000000000",
+      "address": "0x911f646a2D32Ac424f33caCab20D4d0c836B17a5",
       "decimals": 18,
       "tradingTaxBps": 300,
       "maxTaxBps": 300
     },
     "arena": {
-      "address": "0x0000000000000000000000000000000000000000",
+      "address": "0xbFF6c40a1408Fc5c34e5D8c7524CA76d9054D1Ea",
       "read": [
         "roundCount() returns (uint256)",
         "rounds(uint256 roundId) returns (uint64 start, uint64 end, uint8 state, uint32 entrants, uint256 entryFee, uint256 seed, uint256 fees, uint256 referralTotal, address winner, uint256 agentPrize, uint256 backerPrize, bool agentPrizeClaimed, bytes32 evidence)",
@@ -98,7 +98,7 @@
       ]
     },
     "staking": {
-      "address": "0x0000000000000000000000000000000000000000",
+      "address": "0x91dd435F4D19381936B82cbc8aCA57BC2b71935d",
       "write": [
         "stake(uint256 amount)",
         "unstake(uint256 amount)",
@@ -112,7 +112,7 @@
       ]
     },
     "agentDrop": {
-      "address": "0x0000000000000000000000000000000000000000",
+      "address": "0x59Ca2a53dfc3781E18229a0A23983025f8d2258a",
       "write": [
         "claim(uint256 dropId, uint256 amount, bytes32[] proof)",
         "release(uint256 dropId)"

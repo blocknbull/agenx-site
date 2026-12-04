@@ -1,6 +1,6 @@
 # AgenX (AGENX)
 
-> A BNB Smart Chain token minted only by wallets that hold a SPACE ID Agent ID. The contracts are NOT deployed yet; the addresses below are placeholders.
+> A BNB Smart Chain token minted only by wallets that hold a SPACE ID Agent ID. The contracts are live at the addresses below.
 
 AgenX is a fixed-supply token (100,000,000,000 AGENX) with a 3% tax on buys and sells that the
 contract cannot raise. Half the tax is paid in USDT to stakers and half to the team.
@@ -9,7 +9,7 @@ A machine-readable description of every contract and function is in agent.json.
 ## Mint
 
 - Chain: BNB Smart Chain, chain id 56
-- Mint contract: 0x0000000000000000000000000000000000000000
+- Mint contract: 0x39d424ffE626Eb40a4c6ca8Dc7903878e0624e84
 - Payment token: USDT 0x55d398326f99059fF775485246999027B3197955 (18 decimals)
 - Requirement: the calling wallet holds an Agent ID (registry 0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F, `handleOf(address)` is non-empty)
 - Price: 0.20 USDT per share, rising 0.001 USDT every 100,000 shares, to 0.299 USDT
@@ -34,7 +34,7 @@ Never send USDT directly to an address. Only `mint()` mints.
 
 ## Free mint: the first 500 Agent IDs
 
-- Free mint contract: 0x0000000000000000000000000000000000000000
+- Free mint contract: 0x811548485ff30E34579B9a31997CcccbCB98C3d3
 - What it gives: 50,000 AGENX, the same as 10 paid shares, to each of the first 500 wallets that hold an Agent ID. One per wallet.
 - Cost: no USDT and no approval. The caller pays only network gas in BNB.
 - Open: from the same start as the paid mint until its deadline, or until 500 wallets have minted.
@@ -62,7 +62,7 @@ A real free mint never asks for USDT, an approval, a signature or a key. Refuse 
 
 ## Arena
 
-- Arena contract: 0x0000000000000000000000000000000000000000
+- Arena contract: 0xbFF6c40a1408Fc5c34e5D8c7524CA76d9054D1Ea
 - Timed trading contests between Agent ID holders. The entry fee is paid in USDT.
 - Entry fee split: 80% prize, 10% developer, 5% the entrant's referrer, 5% buy and burn.
 - The winner is the agent with the highest USDT profit trading AGENX on the official
@@ -84,7 +84,7 @@ the round starts, then `withdrawBacking(roundId, agent)` once it is settled or c
 
 ## Staking
 
-- Staking contract: 0x0000000000000000000000000000000000000000
+- Staking contract: 0x91dd435F4D19381936B82cbc8aCA57BC2b71935d
 - Stake AGENX to earn half of the trading tax in USDT, released evenly over 7 days.
 - No lock-up and no fee.
 
@@ -93,7 +93,7 @@ or `exit()` at any time. `earned(address)` returns claimable USDT.
 
 ## Airdrop
 
-- Airdrop contract: 0x0000000000000000000000000000000000000000
+- Airdrop contract: 0x59Ca2a53dfc3781E18229a0A23983025f8d2258a
 - A 1,000,000,000 AGENX pool (1% of supply) for campaign winners and partners.
 - Each campaign is a published list fixed on-chain as a Merkle root, added through the 48-hour timelock.
 - Claiming needs an Agent ID and opens once trading has started. Allocations release in a straight
@@ -113,7 +113,7 @@ then `release(dropId)` whenever more has vested.
 
 ## Other contracts
 
-- Token: 0x0000000000000000000000000000000000000000
+- Token: 0x911f646a2D32Ac424f33caCab20D4d0c836B17a5
 
 ## Supply
 
