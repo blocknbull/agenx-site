@@ -14,14 +14,18 @@
   const PRICE_STEP = E18 / 100n;
   const STEP_SIZE = 10_000n;
   const STEPS = 100;
+  // Free mint constants, mirrored from FreeMint.sol.
+  const FREE_AGENTS = 500n;
 
   const SEL = {
     sold: '0x02c7e7af', raised: '0xf0ea4bfc', finalized: '0xb3f05b97', startTime: '0x78e97925',
     deadline: '0x29dcb0cf', sharesOf: '0xf5eb42dc', mint: '0x1b2ef1ca', finalize: '0x4bb278f3',
     balanceOf: '0x70a08231', allowance: '0xdd62ed3e', approve: '0x095ea7b3', handleOf: '0xc50a1514',
+    freeMint: '0x1249c58b', freeMinted: '0x4f02c420', hasMinted: '0x38e21cce',
   };
 
   const configured = X.live(C.fairMint);
+  const freeConfigured = configured && X.live(C.freeMint);
 
   const state = { chain: null, you: null, busy: false };
 
@@ -54,14 +58,22 @@
         ethCall(C.gate, SEL.handleOf + addr(W.account)),
       );
     }
+    // The free mint's calls go last so the indexes above never move.
+    const freeAt = calls.length;
+    if (freeConfigured) {
+      calls.push(ethCall(C.freeMint, SEL.freeMinted));
+      if (W.account) calls.push(ethCall(C.freeMint, SEL.hasMinted + addr(W.account)));
+    }
     const r = await rpcBatch(calls);
     state.chain = {
       sold: toBig(r[0]), raised: toBig(r[1]), finalized: toBig(r[2]) === 1n,
       start: Number(toBig(r[3])), deadline: Number(toBig(r[4])),
       now: Number(toBig(r[5].timestamp)), fetchedAt: Date.now(),
+      freeMinted: freeConfigured ? toBig(r[freeAt]) : 0n,
     };
     state.you = W.account
-      ? { shares: toBig(r[6]), usdt: toBig(r[7]), allowance: toBig(r[8]), handle: decodeString(r[9]) }
+      ? { shares: toBig(r[6]), usdt: toBig(r[7]), allowance: toBig(r[8]), handle: decodeString(r[9]),
+          freeTaken: freeConfigured && toBig(r[freeAt + 1]) === 1n }
       : null;
   }
 
@@ -127,10 +139,44 @@
   }
 
   function renderContracts() {
-    X.contractList($('contracts'), [['Mint', C.fairMint], ['AGENX token', C.token], ['Arena', C.arena], ['Staking', C.staking], ['Agent ID gate', C.gate]]);
+    X.contractList($('contracts'), [['Mint', C.fairMint], ['Free mint', C.freeMint], ['AGENX token', C.token], ['Arena', C.arena], ['Staking', C.staking], ['Agent ID gate', C.gate]]);
     $('prompt').textContent = configured
-      ? `Mint AGENX on BNB Smart Chain (chain 56). You need an Agent ID and USDT.\n1. Read cost(sold(), N) on the mint contract ${C.fairMint} to get the USDT price of N shares (N is 1 to 100).\n2. Approve that amount of USDT (${C.usdt}) to the mint contract.\n3. Call mint(N, maxCost) on the mint contract, with maxCost set to the price you read.\nEach share gives 500 AGENX. Do not send USDT directly to any address.`
+      ? `Mint AGENX on BNB Smart Chain (chain 56). You need an Agent ID and USDT.\n1. Read cost(sold(), N) on the mint contract ${C.fairMint} to get the USDT price of N shares (N is 1 to 100).\n2. Approve that amount of USDT (${C.usdt}) to the mint contract.\n3. Call mint(N, maxCost) on the mint contract, with maxCost set to the price you read.\nEach share gives 500 AGENX. Do not send USDT directly to any address.${freeConfigured ? `\nFree share: the first 500 Agent IDs can also call mint() with no arguments on the free mint contract ${C.freeMint}. It sends 500 AGENX, takes no USDT and needs no approval. Read minted() first; it stops at 500.` : ''}`
       : 'The mint contracts are not deployed yet. This instruction will appear here with the real contract address.';
+  }
+
+  // The free share: one for each of the first 500 Agent ID wallets, while the mint is open.
+  function renderFree(p, account, wrongChain) {
+    const box = $('free'), left = $('free-left'), note = $('free-note'), btn = $('free-action');
+    if (!configured) {
+      // Announced before deployment, so the offer is visible from day one.
+      box.hidden = false; btn.hidden = true;
+      left.textContent = '500 left';
+      note.textContent = 'One share, 500 AGENX, for no USDT. Opens with the mint. One per Agent ID; you pay only network gas.';
+      return;
+    }
+    if (!freeConfigured || !state.chain) { box.hidden = true; return; }
+    const y = state.you;
+    const remaining = FREE_AGENTS - state.chain.freeMinted;
+    box.hidden = false;
+    left.textContent = remaining > 0n ? `${count(remaining)} left` : 'All taken';
+    btn.hidden = true; btn.disabled = state.busy;
+
+    if (y && y.freeTaken) {
+      note.textContent = 'You have your free share: 500 AGENX is in your wallet. It unlocks when trading opens.';
+    } else if (remaining <= 0n) {
+      note.textContent = 'All 500 free shares are taken. The paid mint is below.';
+    } else if (p === 'soon') {
+      note.textContent = 'One share, 500 AGENX, for no USDT. Opens with the mint. One per Agent ID; you pay only network gas.';
+    } else if (p !== 'open') {
+      note.textContent = 'The free mint has closed. Shares nobody took are burned.';
+    } else {
+      note.textContent = 'One share, 500 AGENX, for no USDT. One per Agent ID; you pay only network gas.';
+      if (!account || wrongChain) return;           // the main button already says what to do first
+      if (!y.handle) return;                        // the Agent ID line above explains why not
+      btn.hidden = false;
+      btn.textContent = 'Mint my free share';
+    }
   }
 
   function render() {
@@ -139,6 +185,7 @@
     if (!configured) {
       setPhase('The mint is not live yet. Contract addresses will appear here once they are deployed.');
       renderLadder(false);
+      renderFree();
       connectBtn.hidden = true;
       return;
     }
@@ -223,10 +270,25 @@
         }
       }
     }
+    renderFree(p, account, wrongChain);
     renderLadder(true);
   }
 
   // ------------------------------------------------------------ actions
+
+  async function actFree() {
+    if (state.busy || !freeConfigured) return;
+    state.busy = true; render();
+    try {
+      await send(C.freeMint, SEL.freeMint, 'Waiting for your free share to confirm…');
+      setStatus('Your free share is minted: 500 AGENX is in your wallet.', 'ok');
+    } catch (err) {
+      setStatus(explain(err), 'error');
+    } finally {
+      state.busy = false;
+      await refresh();
+    }
+  }
 
   async function act() {
     const what = $('action').dataset.do;
@@ -293,6 +355,7 @@
   // ------------------------------------------------------------ wiring
 
   $('action').addEventListener('click', act);
+  $('free-action').addEventListener('click', actFree);
   $('less').addEventListener('click', () => bump(-1n));
   $('more').addEventListener('click', () => bump(1n));
   $('max').addEventListener('click', () => { $('shares').value = remainingForYou().toString(); render(); });

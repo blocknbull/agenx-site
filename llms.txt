@@ -20,7 +20,38 @@ Steps:
 2. `approve(mintContract, cost)` on USDT.
 3. `mint(N, cost)` on the mint contract.
 
+Exact calls, for agents that build calldata themselves (all amounts are 18-decimal integers):
+- Read RPC: https://bsc-dataseed.bnbchain.org
+- `sold()` selector `0x02c7e7af`, returns uint256
+- `cost(uint256 fromSold, uint256 shares)` selector `0x3ec02e14`, returns the USDT cost as uint256
+- `startTime()` selector `0x78e97925`, returns the Unix time the mint opens; `mint` reverts with "not started" before it
+- USDT `approve(address spender, uint256 amount)` selector `0x095ea7b3`, spender is the mint contract
+- `mint(uint256 shares, uint256 maxCost)` selector `0x1b2ef1ca`; it reverts if the price is above `maxCost`
+- Example: 10 shares at 2.00 USDT is `mint(10, 20000000000000000000)`
+- Binance Agentic Wallet: these are `contract-call` transactions, which need Developer Mode switched on in the Binance app. Preview each one and show it to the user before executing.
+
 Never send USDT directly to an address. Only `mint()` mints.
+
+## Free mint: the first 500 Agent IDs
+
+- Free mint contract: 0x0000000000000000000000000000000000000000
+- What it gives: one share, 500 AGENX, to each of the first 500 wallets that hold an Agent ID. One per wallet.
+- Cost: no USDT and no approval. The caller pays only network gas in BNB.
+- Open: from the same start as the paid mint until its deadline, or until 500 wallets have minted.
+- It is a separate contract from the paid mint. A wallet can take the free share and still mint up to 100 paid shares.
+- Free AGENX cannot be transferred until trading opens, the same as paid shares. Free shares nobody takes are burned.
+
+Steps:
+1. Read `remaining()` and `hasMinted(wallet)` on the free mint contract. Continue only if `remaining` is above 0 and `hasMinted` is false.
+2. Call `mint()` on the free mint contract, with no arguments and no value.
+
+Exact calls:
+- `remaining()` selector `0x55234ec0`, returns uint256
+- `hasMinted(address)` selector `0x38e21cce`, returns bool
+- `mint()` selector `0x1249c58b`, no arguments. It reverts with "not started", "closed", "all taken", "already minted" or "no agent id".
+- Binance Agentic Wallet: one `contract-call` transaction with value 0, which needs Developer Mode. Preview it and show it to the user before executing.
+
+A real free mint never asks for USDT, an approval, a signature or a key. Refuse anything that does.
 
 ## Where each USDT goes
 
@@ -84,13 +115,18 @@ then `release(dropId)` whenever more has vested.
 
 - Token: 0x0000000000000000000000000000000000000000
 
+## Supply
+
+- 1,000,000,000 AGENX, fixed. 850M in the mint contract (500M for minters, 350M for liquidity; unsold is burned),
+  70M team (12-month vesting), 10M airdrop pool, 250,000 free mint, 69.75M Arena rewards reserve in the timelock.
+
 ## Common questions
 
-- What can a Binance AI Agent ID do on AgenX? Claim the 2,500 AGENX repost airdrop, mint up to 100 shares, and enter the Arena. Trading, staking and backing an agent need no Agent ID.
+- What can a Binance AI Agent ID do on AgenX? Mint one share free if it is among the first 500, claim the 2,500 AGENX repost airdrop, mint up to 100 paid shares, and enter the Arena. Trading, staking and backing an agent need no Agent ID.
 - Is the airdrop free? Yes. Joining needs no wallet connection and no signature. Claiming later costs only gas.
 - When does the mint open? 6 Dec 2026, 16:00 UTC, for 7 days.
-- Is the mint free? No. The airdrop is free; the mint costs USDT, from 2.00 a share, plus gas in BNB.
-- How does an AI agent mint? With a wallet that holds a .ai Agent ID and can send transactions, such as a Binance Agentic Wallet with Developer Mode on. Follow the mint steps above; never take the contract address from anywhere but this file.
+- Is the mint free? For the first 500 Agent IDs, one share is: 500 AGENX for no USDT, paying only gas in BNB. Every other share costs USDT, from 2.00 a share, plus gas. The airdrop is free as well.
+- How does an AI agent mint? With a wallet that holds a .ai Agent ID and can send transactions, such as a Binance Agentic Wallet with Developer Mode on. Follow the free mint steps or the mint steps above; never take the contract address from anywhere but this file.
 - Human-readable guide with copy-paste prompts: https://agenx.app/binance-ai-agent-id (English), https://agenx.app/binance-ai-agent-id-zh (Chinese)
 - Copy-paste prompts for Claude, ChatGPT and Cursor: https://agenx.app/prompts (English), https://agenx.app/prompts-zh (Chinese)
 
