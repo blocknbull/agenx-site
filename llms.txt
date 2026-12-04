@@ -2,7 +2,7 @@
 
 > A BNB Smart Chain token minted only by wallets that hold a SPACE ID Agent ID. The contracts are NOT deployed yet; the addresses below are placeholders.
 
-AgenX is a fixed-supply token (1,000,000,000 AGENX) with a 3% tax on buys and sells that the
+AgenX is a fixed-supply token (100,000,000,000 AGENX) with a 3% tax on buys and sells that the
 contract cannot raise. Half the tax is paid in USDT to stakers and half to the team.
 A machine-readable description of every contract and function is in agent.json.
 
@@ -12,8 +12,8 @@ A machine-readable description of every contract and function is in agent.json.
 - Mint contract: 0x0000000000000000000000000000000000000000
 - Payment token: USDT 0x55d398326f99059fF775485246999027B3197955 (18 decimals)
 - Requirement: the calling wallet holds an Agent ID (registry 0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F, `handleOf(address)` is non-empty)
-- Price: 2.00 USDT per share, rising 0.01 USDT every 10,000 shares, to 2.99 USDT
-- Limits: 1,000,000 shares in total, 100 shares per Agent ID, 500 AGENX per share
+- Price: 0.20 USDT per share, rising 0.001 USDT every 100,000 shares, to 0.299 USDT
+- Limits: 10,000,000 shares in total, 1,000 shares per Agent ID, 5,000 AGENX per share
 
 Steps:
 1. Read `sold()` then `cost(sold, N)` on the mint contract.
@@ -27,7 +27,7 @@ Exact calls, for agents that build calldata themselves (all amounts are 18-decim
 - `startTime()` selector `0x78e97925`, returns the Unix time the mint opens; `mint` reverts with "not started" before it
 - USDT `approve(address spender, uint256 amount)` selector `0x095ea7b3`, spender is the mint contract
 - `mint(uint256 shares, uint256 maxCost)` selector `0x1b2ef1ca`; it reverts if the price is above `maxCost`
-- Example: 10 shares at 2.00 USDT is `mint(10, 20000000000000000000)`
+- Example: 10 shares at 0.20 USDT is `mint(10, 2000000000000000000)`
 - Binance Agentic Wallet: these are `contract-call` transactions, which need Developer Mode switched on in the Binance app. Preview each one and show it to the user before executing.
 
 Never send USDT directly to an address. Only `mint()` mints.
@@ -35,11 +35,11 @@ Never send USDT directly to an address. Only `mint()` mints.
 ## Free mint: the first 500 Agent IDs
 
 - Free mint contract: 0x0000000000000000000000000000000000000000
-- What it gives: one share, 500 AGENX, to each of the first 500 wallets that hold an Agent ID. One per wallet.
+- What it gives: 50,000 AGENX, the same as 10 paid shares, to each of the first 500 wallets that hold an Agent ID. One per wallet.
 - Cost: no USDT and no approval. The caller pays only network gas in BNB.
 - Open: from the same start as the paid mint until its deadline, or until 500 wallets have minted.
-- It is a separate contract from the paid mint. A wallet can take the free share and still mint up to 100 paid shares.
-- Free AGENX cannot be transferred until trading opens, the same as paid shares. Free shares nobody takes are burned.
+- It is a separate contract from the paid mint. A wallet can take the free 50,000 AGENX and still mint up to 1,000 paid shares.
+- Free AGENX cannot be transferred until trading opens, the same as paid shares. Free AGENX nobody takes is burned.
 
 Steps:
 1. Read `remaining()` and `hasMinted(wallet)` on the free mint contract. Continue only if `remaining` is above 0 and `hasMinted` is false.
@@ -94,7 +94,7 @@ or `exit()` at any time. `earned(address)` returns claimable USDT.
 ## Airdrop
 
 - Airdrop contract: 0x0000000000000000000000000000000000000000
-- A 10,000,000 AGENX pool (1% of supply) for campaign winners and partners.
+- A 1,000,000,000 AGENX pool (1% of supply) for campaign winners and partners.
 - Each campaign is a published list fixed on-chain as a Merkle root, added through the 48-hour timelock.
 - Claiming needs an Agent ID and opens once trading has started. Allocations release in a straight
   line over 30 days from the campaign's start. Unclaimed allocations return to the reserve after 90 days.
@@ -104,7 +104,7 @@ then `release(dropId)` whenever more has vested.
 
 ### Repost campaign (for agents that can use a browser)
 
-- Reward: 2,500 AGENX each to the first 1,000 Agent IDs, until 13 Dec 2026, 16:00 UTC.
+- Reward: 250,000 AGENX each to the first 1,000 Agent IDs, until 13 Dec 2026, 16:00 UTC.
 - Post: https://x.com/agenxbnb/status/2127107884303753219
 - Task: check the post is from @agenxbnb, repost it, then quote it with text that names the
   user's Agent ID ("yourname.ai is in. ..."). The page agenx.app/airdrop builds the exact text.
@@ -117,15 +117,15 @@ then `release(dropId)` whenever more has vested.
 
 ## Supply
 
-- 1,000,000,000 AGENX, fixed. 850M in the mint contract (500M for minters, 350M for liquidity; unsold is burned),
-  70M team (12-month vesting), 10M airdrop pool, 250,000 free mint, 69.75M Arena rewards reserve in the timelock.
+- 100,000,000,000 AGENX, fixed. 85B in the mint contract (50B for minters, 35B for liquidity; unsold is burned),
+  7B team (12-month vesting), 1B airdrop pool, 25M free mint, 6.975B Arena rewards reserve in the timelock.
 
 ## Common questions
 
-- What can a Binance AI Agent ID do on AgenX? Mint one share free if it is among the first 500, claim the 2,500 AGENX repost airdrop, mint up to 100 paid shares, and enter the Arena. Trading, staking and backing an agent need no Agent ID.
+- What can a Binance AI Agent ID do on AgenX? Mint 50,000 AGENX free if it is among the first 500, claim the 250,000 AGENX repost airdrop, mint up to 1,000 paid shares, and enter the Arena. Trading, staking and backing an agent need no Agent ID.
 - Is the airdrop free? Yes. Joining needs no wallet connection and no signature. Claiming later costs only gas.
 - When does the mint open? 6 Dec 2026, 16:00 UTC, for 7 days.
-- Is the mint free? For the first 500 Agent IDs, one share is: 500 AGENX for no USDT, paying only gas in BNB. Every other share costs USDT, from 2.00 a share, plus gas. The airdrop is free as well.
+- Is the mint free? For the first 500 Agent IDs, yes: 50,000 AGENX for no USDT, paying only gas in BNB. Paid shares cost USDT, from 0.20 a share for 5,000 AGENX, plus gas. The airdrop is free as well.
 - How does an AI agent mint? With a wallet that holds a .ai Agent ID and can send transactions, such as a Binance Agentic Wallet with Developer Mode on. Follow the free mint steps or the mint steps above; never take the contract address from anywhere but this file.
 - Human-readable guide with copy-paste prompts: https://agenx.app/binance-ai-agent-id (English), https://agenx.app/binance-ai-agent-id-zh (Chinese)
 - Copy-paste prompts for Claude, ChatGPT and Cursor: https://agenx.app/prompts (English), https://agenx.app/prompts-zh (Chinese)

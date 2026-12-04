@@ -8,7 +8,7 @@
   const { C, $, wallet: W, addr, encodeString, decodeString, toAddr, ZERO, rpcBatch, ethCall } = X;
   const K = C.campaign || {};
   const SEL = { handleOf: '0xc50a1514', ownerOfHandle: '0x1da94fb4' };
-  const REWARD = (K.reward || 2500).toLocaleString('en-US');
+  const REWARD = (K.reward || 250000).toLocaleString('en-US');
   const CAP = (K.cap || 1000).toLocaleString('en-US');
   const ACCOUNT = K.account || 'agenxbnb';
   const POST = K.post ? `https://x.com/${ACCOUNT}/status/${K.post}` : '';

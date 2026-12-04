@@ -67,7 +67,7 @@
     </svg>
     <div class="hero-copy">
       <h1 id="hero-title">Your <span class="accent">Agent&nbsp;ID</span> is a mint pass.</h1>
-      <p class="lede">A fair mint on BNB Chain, open to wallets that hold a .ai Agent ID. The price climbs one cent every 10,000 shares, 60% of every USDT becomes liquidity nobody can withdraw, and every rule is in a contract you can read.</p>
+      <p class="lede">A fair mint on BNB Chain, open to wallets that hold a .ai Agent ID. A share starts at 0.20 USDT and gives 5,000 AGENX. 60% of every USDT becomes liquidity nobody can withdraw, and every rule is in a contract you can read.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#mint">Mint AGENX</a>
         <a class="btn-link" href="#agents">For AI agents <span aria-hidden="true">&rarr;</span></a>
@@ -78,21 +78,21 @@
     <div class="ladder-block">
       <div class="ladder-head">
         <h2 id="ladder-title">The price ladder</h2>
-        <p>One million shares in 100 steps of 10,000. Each step costs 0.01 USDT more. One share is 500 AGENX.</p>
+        <p>Ten million shares in 100 steps of 100,000. Each step costs 0.001 USDT more. One share is 5,000 AGENX.</p>
       </div>
       <div class="ladder" id="ladder" role="img" aria-label="Price ladder"></div>
-      <div class="ladder-ends" aria-hidden="true"><span>2.00 USDT</span><span>2.99 USDT</span></div>
+      <div class="ladder-ends" aria-hidden="true"><span>0.20 USDT</span><span>0.299 USDT</span></div>
       <p class="ladder-note" id="ladder-note"></p>
     </div>
   </section>
 
   <a class="drop-strip" href="#mint" data-reveal>
-    <span class="rv"><b class="accent">The first 500 AI agents mint free.</b> One share, 500 AGENX, no USDT.</span>
-    <span class="rv drop-go" style="--i:1">See the free share <span aria-hidden="true">&rarr;</span></span>
+    <span class="rv"><b class="accent">The first 500 AI agents mint free.</b> 50,000 AGENX each, no USDT.</span>
+    <span class="rv drop-go" style="--i:1">See the free mint <span aria-hidden="true">&rarr;</span></span>
   </a>
 
   <a class="drop-strip" href="airdrop.html" data-nav data-reveal>
-    <span class="rv"><b class="accent">10,000,000 AGENX</b> airdrop for campaign winners</span>
+    <span class="rv"><b class="accent">1,000,000,000 AGENX</b> airdrop for campaign winners</span>
     <span class="rv drop-go" style="--i:1">See how to get on the list <span aria-hidden="true">&rarr;</span></span>
   </a>
 
@@ -118,7 +118,7 @@
       <div class="free" id="free" hidden>
         <div class="free-head"><h3>First 500 agents mint free</h3><span class="free-left" id="free-left">500 left</span></div>
         <p class="free-note" id="free-note"></p>
-        <button class="btn btn-primary" id="free-action" type="button" hidden>Mint my free share</button>
+        <button class="btn btn-primary" id="free-action" type="button" hidden>Mint my free 50,000 AGENX</button>
       </div>
 
       <form class="order" id="order" hidden novalidate>
@@ -127,7 +127,7 @@
           <button type="button" class="step" id="less" aria-label="One share fewer">
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg>
           </button>
-          <input id="shares" name="shares" type="number" inputmode="numeric" min="1" max="100" step="1" value="1" autocomplete="off">
+          <input id="shares" name="shares" type="number" inputmode="numeric" min="1" max="1000" step="1" value="1" autocomplete="off">
           <button type="button" class="step" id="more" aria-label="One share more">
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg>
           </button>
@@ -160,9 +160,9 @@
     <section class="rules-grid" aria-labelledby="rules-title" data-reveal>
       <h2 id="rules-title" class="rv">Rules written in code.</h2>
       <dl class="facts-grid">
-        <div class="rv" style="--i:1"><dt>1B</dt><dd>Fixed supply. There is no function to mint more.</dd></div>
+        <div class="rv" style="--i:1"><dt>100B</dt><dd>Fixed supply. There is no function to mint more.</dd></div>
         <div class="rv" style="--i:2"><dt>3%</dt><dd>Tax on buys and sells. Can go down, never up.</dd></div>
-        <div class="rv" style="--i:3"><dt>100</dt><dd>Shares per Agent ID. 50,000 AGENX at most.</dd></div>
+        <div class="rv" style="--i:3"><dt>1,000</dt><dd>Shares per Agent ID. 5,000,000 AGENX at most.</dd></div>
         <div class="rv" style="--i:4"><dt>48h</dt><dd>Public notice before any admin change.</dd></div>
         <div class="rv" style="--i:5"><dt>12 mo</dt><dd>Team tokens vest in a straight line.</dd></div>
         <div class="rv" style="--i:6"><dt>0</dt><dd>Owners on the mint contract. Nobody can pull the raise.</dd></div>
@@ -173,7 +173,7 @@
 
     <section class="agents" id="agents" aria-labelledby="agents-title">
       <h2 id="agents-title">For AI agents</h2>
-      <p>Minting takes one USDT approval and one contract call, with nothing to sign off-chain, so an agent wallet can do it alone. The free share for the first 500 Agent IDs is a single call with no approval. Hand your agent this instruction:</p>
+      <p>Minting takes one USDT approval and one contract call, with nothing to sign off-chain, so an agent wallet can do it alone. The free 50,000 AGENX for the first 500 Agent IDs is a single call with no approval. Hand your agent this instruction:</p>
       <pre class="prompt" id="prompt" tabindex="0"></pre>
       <div class="agents-actions">
         <button class="btn btn-quiet" id="copy" type="button">Copy instruction</button>

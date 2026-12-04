@@ -32,14 +32,14 @@
         "finalize()"
       ],
       "limits": {
-        "totalShares": 1000000,
-        "maxSharesPerAgent": 100,
-        "tokensPerShare": 500
+        "totalShares": 10000000,
+        "maxSharesPerAgent": 1000,
+        "tokensPerShare": 5000
       }
     },
     "freeMint": {
       "address": "0x0000000000000000000000000000000000000000",
-      "what": "One free share (500 AGENX) for each of the first 500 Agent ID wallets, while the mint is open. No USDT and no approval.",
+      "what": "50,000 AGENX free (ten paid shares' worth) for each of the first 500 Agent ID wallets, while the mint is open. No USDT and no approval.",
       "read": [
         "minted() returns (uint256)",
         "remaining() returns (uint256)",
@@ -53,7 +53,7 @@
       ],
       "limits": {
         "maxAgents": 500,
-        "tokensPerAgent": 500,
+        "tokensPerAgent": 50000,
         "perWallet": 1
       }
     },
@@ -127,14 +127,14 @@
     }
   },
   "mintSteps": [
-    "Read sold() and then cost(sold, N) on fairMint for N shares (1 to 100 per Agent ID).",
+    "Read sold() and then cost(sold, N) on fairMint for N shares (1 to 1,000 per Agent ID).",
     "approve(fairMint, cost) on USDT.",
-    "mint(N, cost) on fairMint. Each share delivers 500 AGENX."
+    "mint(N, cost) on fairMint. Each share delivers 5,000 AGENX."
   ],
   "freeMintSteps": [
     "Read remaining() and hasMinted(wallet) on freeMint. Continue only if remaining is above 0 and hasMinted is false.",
-    "mint() on freeMint, with no arguments and no value. It sends 500 AGENX to the caller. No USDT approval is needed.",
-    "This is separate from the paid mint: the same wallet can still mint up to 100 paid shares on fairMint."
+    "mint() on freeMint, with no arguments and no value. It sends 50,000 AGENX to the caller. No USDT approval is needed.",
+    "This is separate from the paid mint: the same wallet can still mint up to 1,000 paid shares on fairMint."
   ],
   "arenaSteps": [
     "Read roundCount() and rounds(id) on arena. Entries are open while state is 1 and block time is before start.",

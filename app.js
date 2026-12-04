@@ -7,15 +7,18 @@
     rpcBatch, ethCall, connect, switchChain, send, explain, setStatus } = X;
 
   // Mint constants, mirrored from FairMint.sol.
-  const TOTAL_SHARES = 1_000_000n;
-  const MAX_PER_AGENT = 100n;
-  const TOKENS_PER_SHARE = 500n;
-  const START_PRICE = 2n * E18;
-  const PRICE_STEP = E18 / 100n;
-  const STEP_SIZE = 10_000n;
+  const TOTAL_SHARES = 10_000_000n;
+  const MAX_PER_AGENT = 1_000n;
+  const TOKENS_PER_SHARE = 5_000n;
+  const START_PRICE = E18 / 5n;          // 0.20 USDT
+  const PRICE_STEP = E18 / 1000n;       // 0.001 USDT
+  const STEP_SIZE = 100_000n;
   const STEPS = 100;
   // Free mint constants, mirrored from FreeMint.sol.
   const FREE_AGENTS = 500n;
+  const FREE_TOKENS = 50_000n;
+  // Share prices move in tenths of a cent: show the third decimal only when it is needed.
+  const usd = (wei) => units(wei, wei % (E18 / 100n) === 0n ? 2 : 3);
 
   const SEL = {
     sold: '0x02c7e7af', raised: '0xf0ea4bfc', finalized: '0xb3f05b97', startTime: '0x78e97925',
@@ -132,27 +135,27 @@
     if (animate) el.classList.add('is-live');
     if (!state.chain) { $('ladder-note').textContent = ''; return; }
     const price = START_PRICE + BigInt(Math.min(nowStep, STEPS - 1)) * PRICE_STEP;
-    el.setAttribute('aria-label', `Price ladder: ${count(sold)} of 1,000,000 shares sold, step ${Math.min(nowStep + 1, STEPS)} of 100.`);
+    el.setAttribute('aria-label', `Price ladder: ${count(sold)} of 10,000,000 shares sold, step ${Math.min(nowStep + 1, STEPS)} of 100.`);
     $('ladder-note').textContent = sold >= TOTAL_SHARES
       ? 'All 100 steps are sold.'
-      : `Step ${nowStep + 1} of 100: ${units(price)} USDT per share, rising in ${count((BigInt(nowStep) + 1n) * STEP_SIZE - sold)} shares.`;
+      : `Step ${nowStep + 1} of 100: ${usd(price)} USDT per share, rising in ${count((BigInt(nowStep) + 1n) * STEP_SIZE - sold)} shares.`;
   }
 
   function renderContracts() {
     X.contractList($('contracts'), [['Mint', C.fairMint], ['Free mint', C.freeMint], ['AGENX token', C.token], ['Arena', C.arena], ['Staking', C.staking], ['Agent ID gate', C.gate]]);
     $('prompt').textContent = configured
-      ? `Mint AGENX on BNB Smart Chain (chain 56). You need an Agent ID and USDT.\n1. Read cost(sold(), N) on the mint contract ${C.fairMint} to get the USDT price of N shares (N is 1 to 100).\n2. Approve that amount of USDT (${C.usdt}) to the mint contract.\n3. Call mint(N, maxCost) on the mint contract, with maxCost set to the price you read.\nEach share gives 500 AGENX. Do not send USDT directly to any address.${freeConfigured ? `\nFree share: the first 500 Agent IDs can also call mint() with no arguments on the free mint contract ${C.freeMint}. It sends 500 AGENX, takes no USDT and needs no approval. Read minted() first; it stops at 500.` : ''}`
+      ? `Mint AGENX on BNB Smart Chain (chain 56). You need an Agent ID and USDT.\n1. Read cost(sold(), N) on the mint contract ${C.fairMint} to get the USDT price of N shares (N is 1 to 1,000).\n2. Approve that amount of USDT (${C.usdt}) to the mint contract.\n3. Call mint(N, maxCost) on the mint contract, with maxCost set to the price you read.\nEach share gives 5,000 AGENX. Do not send USDT directly to any address.${freeConfigured ? `\nFree mint: the first 500 Agent IDs can also call mint() with no arguments on the free mint contract ${C.freeMint}. It sends 50,000 AGENX, takes no USDT and needs no approval. Read minted() first; it stops at 500.` : ''}`
       : 'The mint contracts are not deployed yet. This instruction will appear here with the real contract address.';
   }
 
-  // The free share: one for each of the first 500 Agent ID wallets, while the mint is open.
+  // The free mint: 50,000 AGENX for each of the first 500 Agent ID wallets, while the mint is open.
   function renderFree(p, account, wrongChain) {
     const box = $('free'), left = $('free-left'), note = $('free-note'), btn = $('free-action');
     if (!configured) {
       // Announced before deployment, so the offer is visible from day one.
       box.hidden = false; btn.hidden = true;
       left.textContent = '500 left';
-      note.textContent = 'One share, 500 AGENX, for no USDT. Opens with the mint. One per Agent ID; you pay only network gas.';
+      note.textContent = `${count(FREE_TOKENS)} AGENX for no USDT, the same as 10 shares. Opens with the mint. One per Agent ID; you pay only network gas.`;
       return;
     }
     if (!freeConfigured || !state.chain) { box.hidden = true; return; }
@@ -163,19 +166,19 @@
     btn.hidden = true; btn.disabled = state.busy;
 
     if (y && y.freeTaken) {
-      note.textContent = 'You have your free share: 500 AGENX is in your wallet. It unlocks when trading opens.';
+      note.textContent = `You have your free ${count(FREE_TOKENS)} AGENX. It unlocks when trading opens.`;
     } else if (remaining <= 0n) {
-      note.textContent = 'All 500 free shares are taken. The paid mint is below.';
+      note.textContent = 'All 500 free mints are taken. The paid mint is below.';
     } else if (p === 'soon') {
-      note.textContent = 'One share, 500 AGENX, for no USDT. Opens with the mint. One per Agent ID; you pay only network gas.';
+      note.textContent = `${count(FREE_TOKENS)} AGENX for no USDT, the same as 10 shares. Opens with the mint. One per Agent ID; you pay only network gas.`;
     } else if (p !== 'open') {
-      note.textContent = 'The free mint has closed. Shares nobody took are burned.';
+      note.textContent = 'The free mint has closed. AGENX nobody took is burned.';
     } else {
-      note.textContent = 'One share, 500 AGENX, for no USDT. One per Agent ID; you pay only network gas.';
+      note.textContent = `${count(FREE_TOKENS)} AGENX for no USDT, the same as 10 shares. One per Agent ID; you pay only network gas.`;
       if (!account || wrongChain) return;           // the main button already says what to do first
       if (!y.handle) return;                        // the Agent ID line above explains why not
       btn.hidden = false;
-      btn.textContent = 'Mint my free share';
+      btn.textContent = `Mint my free ${count(FREE_TOKENS)} AGENX`;
     }
   }
 
@@ -198,8 +201,8 @@
     const price = START_PRICE + (c.sold >= TOTAL_SHARES ? BigInt(STEPS - 1) : c.sold / STEP_SIZE) * PRICE_STEP;
 
     $('facts').hidden = false;
-    $('f-price').textContent = units(price) + ' USDT';
-    $('f-sold').textContent = `${count(c.sold)} / 1,000,000`;
+    $('f-price').textContent = usd(price) + ' USDT';
+    $('f-sold').textContent = `${count(c.sold)} / 10,000,000`;
     $('f-time-label').textContent = p === 'soon' ? 'Opens in' : p === 'open' ? 'Closes in' : 'Raised';
     $('f-time').textContent = p === 'soon' ? duration(c.start - chainNow())
       : p === 'open' ? duration(c.deadline - chainNow()) : units(c.raised) + ' USDT';
@@ -217,7 +220,7 @@
         s.textContent = 'Only Agent ID holders can mint. Agent IDs are claimed inside the Binance Wallet app, on an Agentic Wallet.';
         id.appendChild(s);
       }
-      $('y-shares').textContent = `${count(y.shares)} / 100`;
+      $('y-shares').textContent = `${count(y.shares)} / 1,000`;
       $('y-usdt').textContent = units(y.usdt) + ' USDT';
     }
 
@@ -248,7 +251,7 @@
       else if (wrongChain) { action.textContent = 'Switch to BNB Smart Chain'; action.dataset.do = 'switch'; }
       else if (!y.handle) { action.textContent = 'Agent ID required'; action.dataset.do = 'none'; action.disabled = true; }
       else if (remainingForYou() <= 0n) {
-        setPhase(y.shares >= MAX_PER_AGENT ? 'You have minted the maximum of 100 shares.' : 'The mint is sold out.');
+        setPhase(y.shares >= MAX_PER_AGENT ? 'You have minted the maximum of 1,000 shares.' : 'The mint is sold out.');
         action.hidden = true;
       } else {
         order.hidden = false;
@@ -259,14 +262,14 @@
         if (document.activeElement !== input) input.value = n.toString();
         $('less').disabled = n <= 1n; $('more').disabled = n >= max;
         const price = cost(c.sold, n);
-        $('q-cost').textContent = units(price) + ' USDT';
+        $('q-cost').textContent = usd(price) + ' USDT';
         $('q-tokens').textContent = count(n * TOKENS_PER_SHARE) + ' AGENX';
         if (y.usdt < price) {
           action.textContent = 'Not enough USDT'; action.dataset.do = 'none'; action.disabled = true;
         } else if (y.allowance < price) {
-          action.textContent = `Approve ${units(price)} USDT`; action.dataset.do = 'approve';
+          action.textContent = `Approve ${usd(price)} USDT`; action.dataset.do = 'approve';
         } else {
-          action.textContent = n === 1n ? 'Mint 1 share' : `Mint ${n} shares`; action.dataset.do = 'mint';
+          action.textContent = n === 1n ? 'Mint 1 share' : `Mint ${count(n)} shares`; action.dataset.do = 'mint';
         }
       }
     }
@@ -280,8 +283,8 @@
     if (state.busy || !freeConfigured) return;
     state.busy = true; render();
     try {
-      await send(C.freeMint, SEL.freeMint, 'Waiting for your free share to confirm…');
-      setStatus('Your free share is minted: 500 AGENX is in your wallet.', 'ok');
+      await send(C.freeMint, SEL.freeMint, 'Waiting for your free mint to confirm…');
+      setStatus(`Your free mint is done: ${count(FREE_TOKENS)} AGENX is in your wallet.`, 'ok');
     } catch (err) {
       setStatus(explain(err), 'error');
     } finally {
@@ -317,7 +320,7 @@
         } else {
           const cap = state.you.allowance < maxCost ? state.you.allowance : maxCost;
           await send(C.fairMint, SEL.mint + word(n) + word(cap), 'Waiting for the mint to confirm…');
-          setStatus(`Minted ${n} ${n === 1n ? 'share' : 'shares'}: ${count(n * TOKENS_PER_SHARE)} AGENX is in your wallet.`, 'ok');
+          setStatus(`Minted ${count(n)} ${n === 1n ? 'share' : 'shares'}: ${count(n * TOKENS_PER_SHARE)} AGENX is in your wallet.`, 'ok');
         }
       }
     } catch (err) {
