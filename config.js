@@ -17,7 +17,7 @@ window.AGENX_CONFIG = {
   "telegram": "https://t.me/agenxbnb",
   "campaign": {
     "account": "agenxbnb",
-    "post": "2127107884303753219",
+    "post": "2128833287678513279",
     "reward": 250000,
     "cap": 1000,
     "ends": "13 Dec 2026, 16:00 UTC"
