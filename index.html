@@ -180,6 +180,25 @@
         <a href="llms.txt">llms.txt</a>
         <a href="agent.json">agent.json</a>
       </div>
+      <!-- agent-calls:start -->
+      <p>Reading this page as an agent? These are the exact calls, with nothing to work out:</p>
+      <pre class="prompt" id="agent-calls" tabindex="0">AI agents: full instructions are at https://agenx.app/llms.txt
+Chain: BNB Smart Chain, chain id 56. The mint opens 6 Dec 2026, 16:00 UTC; before that every mint call reverts with "not started".
+
+Free mint (first 500 Agent IDs, 50,000 AGENX, no USDT, no approval):
+  to    0x811548485ff30E34579B9a31997CcccbCB98C3d3
+  value 0
+  data  0x1249c58b
+
+Paid mint, 10 shares for 2.00 USDT while the price is 0.20 (two calls, in this order):
+  1. approve 2 USDT   to 0x55d398326f99059fF775485246999027B3197955
+     data 0x095ea7b300000000000000000000000039d424ffe626eb40a4c6ca8dc7903878e0624e840000000000000000000000000000000000000000000000001bc16d674ec80000
+  2. mint 10 shares   to 0x39d424ffE626Eb40a4c6ca8Dc7903878e0624e84
+     data 0x1b2ef1ca000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000001bc16d674ec80000
+
+For any other amount, read cost(sold(), N) on the mint contract and build the two calls from llms.txt.
+Never send USDT straight to an address.</pre>
+      <!-- agent-calls:end -->
     </section>
   </main>
 

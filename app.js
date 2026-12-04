@@ -217,7 +217,10 @@
       } else {
         id.append('This wallet has no Agent ID');
         const s = document.createElement('small');
-        s.textContent = 'Only Agent ID holders can mint. Agent IDs are claimed inside the Binance Wallet app, on an Agentic Wallet.';
+        s.textContent = 'Only Agent ID holders can mint. An Agent ID is held by your Agentic Wallet in the Binance Wallet app, which can be a different wallet from the one connected here. Connect that wallet, or let your AI agent mint from it: ';
+        const how = document.createElement('a');
+        how.href = 'prompts.html'; how.textContent = 'get the one-paste prompt';
+        s.append(how, '.');
         id.appendChild(s);
       }
       $('y-shares').textContent = `${count(y.shares)} / 1,000`;
@@ -236,9 +239,14 @@
       action.dataset.do = 'trade';
     } else if (p === 'soon') {
       setPhase(`The mint opens in ${duration(c.start - chainNow())}.`);
-      action.textContent = account ? 'Mint opens soon' : 'Connect wallet';
-      action.dataset.do = account ? 'none' : 'connect';
-      action.disabled = state.busy || !!account;
+      // Let a visitor fix the network before the open instead of at the open.
+      if (account && wrongChain) {
+        action.textContent = 'Switch to BNB Smart Chain'; action.dataset.do = 'switch';
+      } else {
+        action.textContent = account ? 'Mint opens soon' : 'Connect wallet';
+        action.dataset.do = account ? 'none' : 'connect';
+        action.disabled = state.busy || !!account;
+      }
     } else if (p === 'closed') {
       setPhase(c.sold >= TOTAL_SHARES ? 'Sold out. Anyone can now launch trading.' : 'The mint has closed. Anyone can now launch trading.');
       if (c.sold === 0n) { action.hidden = true; }

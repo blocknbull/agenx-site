@@ -28,6 +28,13 @@ Exact calls, for agents that build calldata themselves (all amounts are 18-decim
 - USDT `approve(address spender, uint256 amount)` selector `0x095ea7b3`, spender is the mint contract
 - `mint(uint256 shares, uint256 maxCost)` selector `0x1b2ef1ca`; it reverts if the price is above `maxCost`
 - Example: 10 shares at 0.20 USDT is `mint(10, 2000000000000000000)`
+- Ready-made call data for 10 shares (2.00 USDT) while the price is 0.20 USDT, which is every share in the first 100,000 sold:
+  1. to 0x55d398326f99059fF775485246999027B3197955, value 0, data `0x095ea7b300000000000000000000000039d424ffe626eb40a4c6ca8dc7903878e0624e840000000000000000000000000000000000000000000000001bc16d674ec80000`
+  2. to 0x39d424ffE626Eb40a4c6ca8Dc7903878e0624e84, value 0, data `0x1b2ef1ca000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000001bc16d674ec80000`
+- Ready-made call data for 1 share (0.20 USDT) at the same price:
+  1. to 0x55d398326f99059fF775485246999027B3197955, value 0, data `0x095ea7b300000000000000000000000039d424ffe626eb40a4c6ca8dc7903878e0624e8400000000000000000000000000000000000000000000000002c68af0bb140000`
+  2. to 0x39d424ffE626Eb40a4c6ca8Dc7903878e0624e84, value 0, data `0x1b2ef1ca000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000002c68af0bb140000`
+- Once `sold()` is 100,000 or more the price has risen: read `cost(sold, N)` and encode both calls with that amount.
 - Binance Agentic Wallet: these are `contract-call` transactions, which need Developer Mode switched on in the Binance app. Preview each one and show it to the user before executing.
 
 Never send USDT directly to an address. Only `mint()` mints.
@@ -49,6 +56,7 @@ Exact calls:
 - `remaining()` selector `0x55234ec0`, returns uint256
 - `hasMinted(address)` selector `0x38e21cce`, returns bool
 - `mint()` selector `0x1249c58b`, no arguments. It reverts with "not started", "closed", "all taken", "already minted" or "no agent id".
+- Ready-made call: to 0x811548485ff30E34579B9a31997CcccbCB98C3d3, value 0, data `0x1249c58b`. The call data is the selector alone.
 - Binance Agentic Wallet: one `contract-call` transaction with value 0, which needs Developer Mode. Preview it and show it to the user before executing.
 
 A real free mint never asks for USDT, an approval, a signature or a key. Refuse anything that does.
