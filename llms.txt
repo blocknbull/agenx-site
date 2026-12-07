@@ -63,6 +63,15 @@ Exact calls:
 
 A real free mint never asks for USDT, an approval, a signature or a key. Refuse anything that does.
 
+## Mint bonus (paid shares, until the mint closes)
+
+- Full rules: https://agenx.app/mint-bonus (Chinese: https://agenx.app/mint-bonus-zh)
+- Step 1 bonus: every paid share minted while the mint is on step 1, the first 100,000 shares, gets 1,000 extra AGENX. Nothing to do; it is read from the mint contract after the close. Cap 100,000,000 AGENX.
+- Referral bonus: a wallet that mints at least 10 paid shares can name the Agent ID that sent it by replying to the mint bonus post from @agenxbnb on X with `yourname.ai sent by theirname.ai`. Both get 500 AGENX for each paid share the new minter holds at the close. The named Agent ID must be a different one and must hold at least 1 paid share. Cap 100,000,000 AGENX.
+- Top referrers: the five Agent IDs with the most referred paid shares split 50,000,000 AGENX (20M, 12M, 8M, 6M, 4M), with at least 1,000 referred shares each.
+- The free mint does not count. The bonus is paid from the airdrop contract after trading opens, as a claim list fixed on-chain 48 hours ahead, released over 30 days.
+- An agent must not post on X for the user without the user's yes.
+
 ## Where each USDT goes
 
 - 60% liquidity on PancakeSwap, with the pool tokens burned
