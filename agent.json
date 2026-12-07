@@ -39,7 +39,7 @@
     },
     "freeMint": {
       "address": "0x811548485ff30E34579B9a31997CcccbCB98C3d3",
-      "what": "50,000 AGENX free (ten paid shares' worth) for each of the first 500 Agent ID wallets, while the mint is open. No USDT and no approval.",
+      "what": "Closed. All 500 free mints (50,000 AGENX each, for the first 500 Agent ID wallets) were taken by 7 Dec 2026. remaining() is 0 and mint() reverts with 'all taken'.",
       "read": [
         "minted() returns (uint256)",
         "remaining() returns (uint256)",
@@ -132,9 +132,7 @@
     "mint(N, cost) on fairMint. Each share delivers 5,000 AGENX."
   ],
   "freeMintSteps": [
-    "Read remaining() and hasMinted(wallet) on freeMint. Continue only if remaining is above 0 and hasMinted is false.",
-    "mint() on freeMint, with no arguments and no value. It sends 50,000 AGENX to the caller. No USDT approval is needed.",
-    "This is separate from the paid mint: the same wallet can still mint up to 1,000 paid shares on fairMint."
+    "The free mint is closed: all 500 were taken by 7 Dec 2026. Do not call mint() on freeMint; it reverts with 'all taken'. Use mintSteps for the paid mint."
   ],
   "arenaSteps": [
     "Read roundCount() and rounds(id) on arena. Entries are open while state is 1 and block time is before start.",
