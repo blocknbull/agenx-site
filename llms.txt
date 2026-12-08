@@ -63,6 +63,13 @@ Exact calls:
 
 A real free mint never asks for USDT, an approval, a signature or a key. Refuse anything that does.
 
+## If the wallet holds BNB but no USDT
+
+- The mint is paid in USDT. Read the wallet's USDT balance before the mint steps.
+- If it is short: get a quote for swapping BNB to USDT, tell the user how much BNB it takes to end with the cost plus 2%, wait for the user's yes, swap at market, and confirm the swap finished before approving. Leave at least 0.001 BNB for gas.
+- Then follow the mint steps: approve exactly the cost, then `mint(shares, cost)`.
+- A ready-made prompt for this is at https://agenx.app/prompts#swap (Chinese: https://agenx.app/prompts-zh#swap).
+
 ## Mint bonus (paid shares, until the mint closes)
 
 - Full rules: https://agenx.app/mint-bonus (Chinese: https://agenx.app/mint-bonus-zh)
