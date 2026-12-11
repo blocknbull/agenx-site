@@ -532,3 +532,15 @@ html.js [data-reveal].is-in .bar-xl .seg { transform: none; }
 .guide-toc ol { margin: 0; padding-left: 1.25rem; display: grid; gap: 0.4rem; color: var(--muted); }
 .guide-risk { color: var(--muted); font-size: 0.9375rem; border-top: 1px solid var(--rule); padding-top: 1.25rem; max-width: 66ch; }
 .guide-risk strong { color: var(--ink); }
+
+/* Referral reply writer on the mint bonus page */
+.ref-form { margin-top: 1.5rem; padding: 1.25rem; border: 1px solid var(--rule); border-radius: 0.9rem; background: var(--surface); display: grid; gap: 1rem; max-width: 62ch; }
+.ref-form p { margin: 0; color: var(--muted); }
+.ref-form label { display: grid; gap: 0.4rem; font-size: 0.9375rem; color: var(--muted); }
+.ref-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.75rem; }
+.ref-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+.ref-msg { color: var(--flare); font-size: 0.9375rem; }
+.ref-msg:empty { display: none; }
+.ref-note { font-size: 0.9375rem; }
+.ref-share { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.75rem; align-items: end; padding-top: 1rem; border-top: 1px solid var(--rule); }
+@media (max-width: 30rem) { .ref-share { grid-template-columns: 1fr; } }
