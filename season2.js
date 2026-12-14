@@ -182,9 +182,10 @@
     const running = p === 'open' || p === 'unfunded';
     $('f-round-row').hidden = !running;
     $('f-round').textContent = `${roundNow() + 1} of ${ROUNDS}, ends in ${duration(roundEnds() - chainNow())}`;
-    $('f-time-label').textContent = p === 'soon' ? 'Opens in' : running ? 'Season closes in' : 'Raised';
-    $('f-time').textContent = p === 'soon' ? duration(c.start - chainNow())
-      : running ? duration(c.deadline - chainNow()) : units(c.raised) + ' USDT';
+    // No sold or raised totals on the page, at any phase (owner's copy rule).
+    $('f-time-label').parentElement.hidden = p === 'closed';
+    $('f-time-label').textContent = p === 'soon' ? 'Opens in' : 'Season closes in';
+    $('f-time').textContent = p === 'closed' ? '' : duration((p === 'soon' ? c.start : c.deadline) - chainNow());
 
     $('you').hidden = !y;
     if (y) {
@@ -218,7 +219,7 @@
     if (!settleBtn.hidden) { settleBtn.textContent = `Settle round ${toSettle + 1} and lock its liquidity`; settleBtn.dataset.round = toSettle; }
     burnBtn.hidden = !(ready && p === 'closed' && c.unsettled === 0n && !c.closed);
     claimBtn.disabled = settleBtn.disabled = burnBtn.disabled = state.busy;
-    $('more').hidden = claimBtn.hidden && settleBtn.hidden && burnBtn.hidden;
+    $('more-actions').hidden = claimBtn.hidden && settleBtn.hidden && burnBtn.hidden;
 
     if (p === 'closed') {
       setPhase(c.sold >= TOTAL_SHARES ? 'Season 2 is sold out.' : 'Season 2 has closed.');
