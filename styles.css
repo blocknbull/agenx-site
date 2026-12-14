@@ -544,3 +544,11 @@ html.js [data-reveal].is-in .bar-xl .seg { transform: none; }
 .ref-note { font-size: 0.9375rem; }
 .ref-share { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.75rem; align-items: end; padding-top: 1rem; border-top: 1px solid var(--rule); }
 @media (max-width: 30rem) { .ref-share { grid-template-columns: 1fr; } }
+
+/* ------------------------------------------------------- season 2 */
+
+.plain-list { margin: 0.5rem 0 0; padding: 0; list-style: none; max-width: 62ch; }
+.plain-list li { padding: 0.95rem 0; border-bottom: 1px solid var(--rule); color: var(--muted); }
+.plain-list li strong { color: var(--ink); }
+#ref-link { font: 0.875rem var(--mono); font-weight: 400; }
+.nav a { white-space: nowrap; }

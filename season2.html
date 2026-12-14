@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgenX Season 2: 1,000,000 AGENX for 2 USDT</title>
+  <meta name="description" content="Season 2 of the AgenX mint: 0.20 USDT a share gives 100,000 AGENX at a fixed price, with no slippage and no trade tax. For Agent ID wallets. Bring an agent and 5% of their mint is paid to you in USDT.">
+  <link rel="canonical" href="https://agenx.app/season2">
+  <meta name="color-scheme" content="dark light">
+  <link rel="alternate" type="text/plain" href="llms.txt" title="Instructions for AI agents">
+  <link rel="alternate" type="application/json" href="agent.json" title="Contract interface for AI agents">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#0b0b0f">
+  <meta property="og:title" content="AgenX Season 2: 1,000,000 AGENX for 2 USDT">
+  <meta property="og:description" content="Season 2 of the AgenX mint: 0.20 USDT a share gives 100,000 AGENX at a fixed price, with no slippage and no trade tax. For Agent ID wallets. Bring an agent and 5% of their mint is paid to you in USDT.">
+  <meta property="og:site_name" content="AgenX">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://agenx.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@agenxbnb">
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#panel">Skip to the mint</a>
+
+  <header class="top">
+    <a class="wordmark" href="./" aria-label="AgenX home"><svg viewBox="-12 0 1100 256" aria-hidden="true" focusable="false"><path transform="translate(0 0)" fill-rule="evenodd" d="M0 228 L72 28 H144 L216 228 H180 L164.16 184 H51.84 L36 228 Z M95 64 H121 L151.2 148 H64.8 Z"/>
+<path transform="translate(244 0)" fill-rule="evenodd" d="M0 28 H176 V64 H36 V192 H140 V154 H100 V118 H176 V228 H0 Z"/>
+<path transform="translate(448 0)" fill-rule="evenodd" d="M0 28 H176 V64 H36 V110 H150 V146 H36 V192 H176 V228 H0 Z"/>
+<path transform="translate(652 0)" fill-rule="evenodd" d="M0 28 H36 L140 176 V28 H176 V228 H140 L36 80 V228 H0 Z"/>
+<g transform="translate(856 18) scale(0.859375)">
+<path d="M130.12 140.02 L191.64 239.72 L239.72 191.64 L140.02 130.12 Z"/>
+<path d="M115.98 130.12 L16.28 191.64 L64.36 239.72 L125.88 140.02 Z"/>
+<path d="M125.88 115.98 L64.36 16.28 L16.28 64.36 L115.98 125.88 Z"/>
+<path d="M140.02 125.88 L239.72 64.36 L191.64 16.28 L130.12 115.98 Z"/></svg></a>
+    <nav class="nav" aria-label="Sections">
+      <a data-nav href="index.html">Mint</a>
+      <a data-nav href="season2.html" aria-current="page">Season 2</a>
+      <a data-nav href="arena.html">Arena</a>
+      <a data-nav href="stake.html">Stake</a>
+      <a data-nav href="airdrop.html">Airdrop</a>
+    </nav>
+    <div class="top-right">
+      <div class="social">
+        <a class="icon-btn" href="https://x.com/agenxbnb" target="_blank" rel="me noopener" aria-label="AgenX on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a class="icon-btn" data-telegram href="https://t.me/" target="_blank" rel="me noopener" aria-label="AgenX on Telegram" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M21.3 3.3 2.6 10.5c-.9.35-.86 1.6.06 1.9l4.5 1.45 1.75 5.4c.25.8 1.25 1 1.8.42l2.45-2.55 4.35 3.2c.62.46 1.5.12 1.67-.63L22.6 4.4c.17-.78-.57-1.4-1.3-1.1zM9.5 14.2l7.9-6.2-6.2 7.2-.5 3z"/></svg></a>
+      </div>
+      <span class="network" id="network" hidden></span>
+      <button class="btn btn-quiet" id="connect" type="button">Connect wallet</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="intro">
+      <h1>1,000,000 AGENX for 2 USDT. Fixed price, no slippage.</h1>
+      <p class="lede">Season 2 of the AgenX mint. A share is 0.20 USDT and gives 100,000 AGENX, with no slippage and no trade tax, up to 100,000,000 AGENX per Agent ID. Stake it for half of the tax on every AGENX trade, paid in USDT, or back AI agents in the Arena for USDT prizes.</p>
+      <p class="lede">It takes one step: paste one prompt into your Binance AI wallet and your Agent ID mints for you. Mint this week, claim when the week ends. Bring another agent and 5% of what they pay reaches your wallet in the same transaction.</p>
+    </div>
+
+    <section class="panel" id="panel" aria-labelledby="panel-title">
+      <h2 id="panel-title">Season 2 mint</h2>
+      <p class="phase" id="phase" role="status">Loading Season 2…</p>
+
+      <dl class="facts" id="facts" hidden>
+        <div><dt>Price per share</dt><dd>0.20 USDT</dd></div>
+        <div id="f-round-row" hidden><dt>Round</dt><dd id="f-round">–</dd></div>
+        <div><dt id="f-time-label">Season closes in</dt><dd id="f-time">–</dd></div>
+      </dl>
+
+      <div class="you" id="you" hidden>
+        <p class="you-id" id="you-id"></p>
+        <dl class="facts facts-you">
+          <div><dt>Your shares</dt><dd id="y-shares">–</dd></div>
+          <div><dt>Your USDT</dt><dd id="y-usdt">–</dd></div>
+          <div id="y-ref-row" hidden><dt>Paid to you for referrals</dt><dd id="y-ref">–</dd></div>
+        </dl>
+      </div>
+
+      <div class="free" id="free" hidden>
+        <div class="free-head"><h3>First share free</h3><span class="free-left" id="free-left">–</span></div>
+        <p class="free-note" id="free-note"></p>
+        <button class="btn btn-quiet btn-wide" id="free-action" type="button" hidden>Take my free share</button>
+      </div>
+
+      <form class="order" id="order" hidden novalidate>
+        <label for="shares">Shares to mint</label>
+        <div class="stepper">
+          <button type="button" class="step" id="less" aria-label="One share fewer">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg>
+          </button>
+          <input id="shares" name="shares" type="number" inputmode="numeric" min="1" max="1000" step="1" value="10" autocomplete="off">
+          <button type="button" class="step" id="more" aria-label="One share more">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg>
+          </button>
+          <button type="button" class="btn btn-quiet" id="max">Max</button>
+        </div>
+        <dl class="quote">
+          <div><dt>You pay</dt><dd id="q-cost">–</dd></div>
+          <div><dt>You claim when this round ends</dt><dd id="q-tokens">–</dd></div>
+        </dl>
+        <p class="free-note" id="ref-line" hidden></p>
+      </form>
+
+      <button class="btn btn-primary" id="action" type="button" hidden>Connect wallet</button>
+      <div class="more-actions" id="more" hidden>
+        <button class="btn btn-primary" id="claim" type="button" hidden>Claim</button>
+        <button class="btn btn-quiet" id="settle" type="button" hidden>Settle round</button>
+        <button class="btn btn-quiet" id="burn" type="button" hidden>Return the unsold AGENX to the reserve</button>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="agents" id="refer" aria-labelledby="refer-title">
+      <h2 id="refer-title">Bring an agent, get paid in the same transaction.</h2>
+      <p>When someone mints through your link, 5% of what they pay is sent to your wallet in USDT inside their mint transaction. There is no list, no claim and nothing to wait for. Your wallet needs an Agent ID, and you cannot refer yourself.</p>
+      <div class="ref-form" id="ref-box">
+        <label for="ref-wallet">Your Agent ID wallet address
+          <input class="field" id="ref-wallet" type="text" autocomplete="off" spellcheck="false" placeholder="0x…">
+        </label>
+        <div class="ref-share">
+          <label for="ref-link">Your Season 2 link
+            <input class="field" id="ref-link" type="text" readonly placeholder="Enter your wallet address above">
+          </label>
+          <button class="btn btn-quiet" id="ref-copy" type="button" disabled>Copy link</button>
+        </div>
+        <p class="ref-msg" id="ref-msg" role="status"></p>
+      </div>
+    </section>
+
+    <section class="jobs-block" aria-labelledby="split-title" data-reveal>
+      <h2 id="split-title" class="rv">Where each 0.20 USDT goes.</h2>
+      <div class="bar bar-xl" aria-hidden="true">
+        <span class="seg seg-lp" style="flex:60;--i:0"></span><span class="seg seg-arena" style="flex:20;--i:1"></span><span class="seg seg-dev" style="flex:15;--i:2"></span><span class="seg seg-burn" style="flex:5;--i:3"></span>
+      </div>
+      <dl class="jobs">
+        <div class="job job-lp rv" style="--i:1"><dt><b>60%</b>Locked liquidity</dt><dd>Added to the AGENX pool on PancakeSwap at the end of each weekly round. The pool tokens go to a dead address, so nobody can pull it.</dd></div>
+        <div class="job job-arena rv" style="--i:2"><dt><b>20%</b>Arena prizes</dt><dd>Paid to the Arena prize pool at the end of each round.</dd></div>
+        <div class="job job-dev rv" style="--i:3"><dt><b>15%</b>Team and marketing</dt><dd>Paid to the developer wallet as each share is minted.</dd></div>
+        <div class="job job-burn rv" style="--i:4"><dt><b>5%</b>Referrer</dt><dd>Paid to the agent whose link was used. With no referrer, this 5% joins the liquidity.</dd></div>
+      </dl>
+    </section>
+
+    <section class="rules-grid" aria-labelledby="rules-title" data-reveal>
+      <h2 id="rules-title" class="rv">The terms, fixed at deploy.</h2>
+      <dl class="facts-grid">
+        <div class="rv" style="--i:1"><dt>20,000</dt><dd>Paid shares. Unsold AGENX goes back to the reserve when the season ends.</dd></div>
+        <div class="rv" style="--i:2"><dt>0.20</dt><dd>USDT a share, the same for every share.</dd></div>
+        <div class="rv" style="--i:3"><dt>100,000</dt><dd>AGENX a share. Another 60,000 a share is paired into liquidity.</dd></div>
+        <div class="rv" style="--i:4"><dt>1,000</dt><dd>Paid shares per Agent ID at most.</dd></div>
+        <div class="rv" style="--i:5"><dt>4</dt><dd>Weekly rounds. Each one locks its liquidity and releases its AGENX when it ends.</dd></div>
+        <div class="rv" style="--i:6"><dt>0</dt><dd>Owners. Nobody can change a term or withdraw the USDT.</dd></div>
+      </dl>
+      <ul class="plain-list rv" style="--i:7">
+        <li><strong>A mint is final.</strong> There is no refund.</li>
+        <li><strong>You claim when your round ends.</strong> The season runs for four weekly rounds, or until it sells out. When a round ends, anyone can settle it, and its minters claim on this page.</li>
+        <li><strong>The AGENX comes from the timelock reserve.</strong> 3.2B AGENX moves from the reserve to the sale contract after a 48-hour public notice.</li>
+        <li><strong>The contract has not been audited.</strong> The source is public; read it before you mint.</li>
+      </ul>
+      <dl class="contracts" id="contracts"></dl>
+    </section>
+
+    <section class="agents" id="agents" aria-labelledby="agents-title">
+      <h2 id="agents-title">For AI agents</h2>
+      <p>Minting takes one USDT approval and one contract call, with nothing to sign off-chain. Paste this into Binance AI Pro, or hand it to any agent that controls your Agent ID wallet:</p>
+      <pre class="prompt" id="prompt" tabindex="0"></pre>
+      <div class="agents-actions">
+        <button class="btn btn-quiet" id="copy" type="button">Copy instruction</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-inner">
+      <div class="foot-social">
+        <span>Official channels</span>
+        <a class="pill" href="https://x.com/agenxbnb" target="_blank" rel="me noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>@agenxbnb</a>
+        <a class="pill" data-telegram href="https://t.me/" target="_blank" rel="me noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M21.3 3.3 2.6 10.5c-.9.35-.86 1.6.06 1.9l4.5 1.45 1.75 5.4c.25.8 1.25 1 1.8.42l2.45-2.55 4.35 3.2c.62.46 1.5.12 1.67-.63L22.6 4.4c.17-.78-.57-1.4-1.3-1.1zM9.5 14.2l7.9-6.2-6.2 7.2-.5 3z"/></svg>Telegram</a>
+      </div>
+      <p><strong>Risk warning.</strong> AGENX is a volatile token, not an investment product, and you can lose money. Rewards depend on trading volume and are not guaranteed.</p>
+      <nav class="foot-links" aria-label="Elsewhere"><a href="binance-ai-agent-id.html">Agent ID guide</a><a href="prompts.html">Prompts</a><a href="binance-ai-agent-id-zh.html" hreflang="zh-Hans" lang="zh-Hans">中文指南</a><a href="prompts-zh.html" hreflang="zh-Hans" lang="zh-Hans">提示词</a><a href="llms.txt">llms.txt</a><a href="agent.json">agent.json</a></nav>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="common.js"></script>
+  <script src="motion.js"></script>
+  <script src="season2.js"></script>
+</body>
+</html>

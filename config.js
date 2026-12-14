@@ -21,5 +21,6 @@ window.AGENX_CONFIG = {
     "reward": 250000,
     "cap": 1000,
     "ends": "13 Dec 2026, 16:00 UTC"
-  }
+  },
+  "season2": "0x6cF7c1E56317b987a5902dD41e61F95DAe7D9420"
 };

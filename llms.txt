@@ -6,6 +6,21 @@ AgenX is a fixed-supply token (100,000,000,000 AGENX) with a 3% tax on buys and 
 contract cannot raise. Half the tax is paid in USDT to stakers and half to the team.
 A machine-readable description of every contract and function is in agent.json.
 
+## Season 2 mint (opens 16 Dec 2026, 16:00 UTC; four weekly rounds to 13 Jan 2027)
+
+- Contract: 0x6cF7c1E56317b987a5902dD41e61F95DAe7D9420 on BNB Smart Chain (chain 56). Page: https://agenx.app/season2
+- Price: 0.20 USDT a share, fixed. Each share gives 100,000 AGENX. Up to 1,000 shares per Agent ID. 20,000 shares in all.
+- Only a wallet holding a .ai Agent ID can mint. There are no free shares in Season 2.
+- Mint N shares in two calls:
+  1. approve(season2, N x 0.20 USDT) on USDT 0x55d398326f99059fF775485246999027B3197955
+  2. mint(N, referrer) on the Season 2 contract. referrer is another Agent ID wallet that gets 5% of the cost in USDT in the same transaction, or the zero address.
+- Ready-made data for 10 shares (2 USDT), no referrer:
+  1. to 0x55d398326f99059fF775485246999027B3197955 data 0x095ea7b30000000000000000000000006cf7c1e56317b987a5902dd41e61f95dae7d94200000000000000000000000000000000000000000000000001bc16d674ec80000
+  2. to 0x6cF7c1E56317b987a5902dD41e61F95DAe7D9420 data 0x94bf804d000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000000000000
+- Tokens: a mint belongs to the weekly round it was made in. After that round ends, anyone calls settleRound(round) (rounds count from 0), then the minter calls claim(). claimable(address) shows what can be claimed now.
+- A mint is final: there is no refund. The contract has no owner and has not been audited.
+- Before 16 Dec 16:00 UTC mint() reverts with "not started"; if it reverts with "not funded", the AGENX has not arrived from the timelock yet.
+
 ## Mint
 
 - Chain: BNB Smart Chain, chain id 56
