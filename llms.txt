@@ -6,6 +6,11 @@ AgenX is a fixed-supply token (100,000,000,000 AGENX) with a 3% tax on buys and 
 contract cannot raise. Half the tax is paid in USDT to stakers and half to the team.
 A machine-readable description of every contract and function is in agent.json.
 
+## Agent ID Index
+
+- https://agenx.app/agents.json lists apps on BNB Smart Chain that use the Binance AI Agent ID: category, a one-line description in English and Chinese, site, contracts with the page each address came from, and a counter function where one exists. Page: https://agenx.app/agents (中文: https://agenx.app/agents-zh)
+- A listing is not an endorsement. Check a contract before signing anything.
+
 ## Season 2 mint (opens 16 Dec 2026, 16:00 UTC; four weekly rounds to 13 Jan 2027)
 
 - Contract: 0x6cF7c1E56317b987a5902dD41e61F95DAe7D9420 on BNB Smart Chain (chain 56). Page: https://agenx.app/season2

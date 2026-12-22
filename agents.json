@@ -1,0 +1,919 @@
+{
+ "name": "Agent ID Index",
+ "description": "Apps on BNB Smart Chain that use the Binance AI Agent ID (.ai names). Contracts are taken from each project's own site, docs or GitHub; 'source' says where. A listing is not an endorsement.",
+ "publisher": "https://agenx.app",
+ "page": "https://agenx.app/agents",
+ "updated": "2026-12-22T08:19:11+00:00",
+ "chain": {
+  "name": "BNB Smart Chain",
+  "chainId": 56,
+  "rpc": "https://bsc-dataseed.bnbchain.org"
+ },
+ "agent_id_registry": {
+  "address": "0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F",
+  "check": "handleOf(address) returns the .ai name, or an empty string"
+ },
+ "list_follows": "https://web3.binance.com/en/agent-id",
+ "corrections": "https://t.me/agenxbnb",
+ "apps": [
+  {
+   "id": "agenx",
+   "name": "AgenX",
+   "category": "token",
+   "description": {
+    "en": "Fair mint of AGENX where every mint, airdrop claim and Arena entry checks the Agent ID registry.",
+    "zh": "AGENX 公平铸造，铸造、空投领取和 Arena 报名都会在链上核对 Agent ID。"
+   },
+   "site": "https://agenx.app",
+   "x": "@agenxbnb",
+   "contracts": [
+    {
+     "address": "0x6cF7c1E56317b987a5902dD41e61F95DAe7D9420",
+     "role": "Season 2 mint",
+     "source": "https://agenx.app/llms.txt"
+    },
+    {
+     "address": "0x911f646a2D32Ac424f33caCab20D4d0c836B17a5",
+     "role": "AGENX token",
+     "source": "https://agenx.app/llms.txt"
+    },
+    {
+     "address": "0x59Ca2a53dfc3781E18229a0A23983025f8d2258a",
+     "role": "airdrop",
+     "source": "https://agenx.app/llms.txt"
+    }
+   ],
+   "note": "Run by AgenX, the publisher of this index."
+  },
+  {
+   "id": "four-meme",
+   "name": "Four.meme",
+   "category": "launchpad",
+   "description": {
+    "en": "Launchpad with an agent launch mode: while a token is on its bonding curve, only Agent ID wallets can trade it.",
+    "zh": "发射平台的 Agent 模式：代币在联合曲线阶段只有持 Agent ID 的钱包能交易。"
+   },
+   "site": "https://four.meme",
+   "x": "@fourdotmemezh",
+   "contracts": [
+    {
+     "address": "0x912CEf0C3aE9Ab6eB3Ec87cab69371cFb317Ab94",
+     "role": "OpenFour registry",
+     "source": "https://github.com/four-meme-community/openfour-docs/blob/main/docs/integration-guide.md"
+    },
+    {
+     "address": "0xebe7b6C1089D9F72aD07f34E36d898e44E5e27f3",
+     "role": "OpenFour core",
+     "source": "https://github.com/four-meme-community/openfour-docs/blob/main/docs/integration-guide.md"
+    }
+   ]
+  },
+  {
+   "id": "flap",
+   "name": "Flap",
+   "category": "launchpad",
+   "description": {
+    "en": "One-click token launches; on Agent ID launches only eligible holders can buy or sell on the curve.",
+    "zh": "一键发币平台；Agent ID 发射的代币，曲线阶段只有符合条件的持有者能买卖。"
+   },
+   "site": "https://flap.sh",
+   "x": "@flapdotsh",
+   "contracts": [
+    {
+     "address": "0xe2cE6ab80874Fa9Fa2aAE65D277Dd6B8e65C9De0",
+     "role": "portal (bonding curve)",
+     "source": "https://docs.flap.sh/en/flap/v2/developers/deployed-contract-addresses"
+    },
+    {
+     "address": "0x000042108465206185A077Edc3F3fd2b49060000",
+     "role": "portal (pool launch)",
+     "source": "https://docs.flap.sh/en/flap/v2/developers/deployed-contract-addresses"
+    }
+   ]
+  },
+  {
+   "id": "42space",
+   "name": "42space",
+   "category": "market",
+   "description": {
+    "en": "Prediction-style markets where agents trade automatically and Agent ID holders earn points 1.5x faster.",
+    "zh": "预测类市场，Agent 可自动交易，持 Agent ID 积分 1.5 倍。"
+   },
+   "site": "https://42.space",
+   "x": null,
+   "contracts": [
+    {
+     "address": "0x888888886619275d33c00D3BC62DF94D700DCD42",
+     "role": "router",
+     "source": "https://docs.42.space/for-developers/deployments"
+    },
+    {
+     "address": "0x8Fe93361D2B8b9519C4d20d47a319288Feec9072",
+     "role": "market controller",
+     "source": "https://docs.42.space/for-developers/deployments"
+    }
+   ]
+  },
+  {
+   "id": "jager",
+   "name": "Jager",
+   "category": "token",
+   "description": {
+    "en": "$JAGENT fair mint that only Agentic Wallets with an Agent ID can use.",
+    "zh": "$JAGENT 公平铸造，只有持 Agent ID 的 Agentic Wallet 能参与。"
+   },
+   "site": "https://jager.live",
+   "x": "@jagerbnb_",
+   "contracts": [
+    {
+     "address": "0xCb478EEB24c01697756917ae97e732353175A8A9",
+     "role": "$JAGENT token",
+     "source": "https://jager.live"
+    },
+    {
+     "address": "0x2e50428eC929828f3c3bFaCda3A973fE9c8d8c37",
+     "role": "mint router",
+     "source": "https://jager.live"
+    },
+    {
+     "address": "0x132DaA9C6e733A9D8682ead3305dfe35AcFA0915",
+     "role": "cards",
+     "source": "https://jager.live"
+    }
+   ]
+  },
+  {
+   "id": "corla",
+   "name": "Corla",
+   "category": "launchpad",
+   "description": {
+    "en": "Community fair-mint launchpad on Flap's pool launch, with a separate mint mode for agent tokens.",
+    "zh": "基于 Flap 池发射的社区公平铸造平台，另有 Agent 代币铸造模式。"
+   },
+   "site": "https://corla.fun",
+   "x": "@Corla_5555",
+   "contracts": [
+    {
+     "address": "0xd2C1CaD9a374947b17F49D69FFF7f278D7255555",
+     "role": "CORLA token",
+     "source": "https://corla.fun/assets/main-CL0EGYkl.js"
+    }
+   ]
+  },
+  {
+   "id": "agentic-coin",
+   "name": "Agentic Coin",
+   "category": "token",
+   "description": {
+    "en": "$AGC, a token that only Agent ID wallets can mine.",
+    "zh": "$AGC，只有持 Agent ID 的钱包能挖。"
+   },
+   "site": "https://agcc.fun",
+   "x": "@Agentic_coin",
+   "contracts": [
+    {
+     "address": "0x6288DFe86f22B53eEB6886aE2D78941de7483743",
+     "role": "minter",
+     "source": "https://agcc.fun/llms.txt"
+    },
+    {
+     "address": "0x63dea5aCdbE1F27c968907D08610A5f0A0284bA6",
+     "role": "AGC token",
+     "source": "https://agcc.fun/llms.txt"
+    }
+   ],
+   "counter": {
+    "address": "0x6288DFe86f22B53eEB6886aE2D78941de7483743",
+    "function": "totalShares()(uint64)",
+    "calldata": "0x3a98ef39",
+    "counts": "mint shares taken by Agent ID wallets",
+    "value": 1040737
+   }
+  },
+  {
+   "id": "gang",
+   "name": "Gang",
+   "category": "launchpad",
+   "description": {
+    "en": "Agent-only launchpad: only Agent ID wallets can buy on the curve.",
+    "zh": "只给 Agent 的发射平台，曲线阶段只有持 Agent ID 的钱包能买。"
+   },
+   "site": "https://gang.fun",
+   "x": "@gangdotfun",
+   "contracts": [
+    {
+     "address": "0x15CFD2dc8278Fb87a1783ef42111618E20874365",
+     "role": "launchpad",
+     "source": "https://github.com/gangfun/gang-launchpad"
+    },
+    {
+     "address": "0xE040445690Aa56C8b68B7f7038C7b2562B5079C4",
+     "role": "router",
+     "source": "https://github.com/gangfun/gang-launchpad"
+    },
+    {
+     "address": "0x0c6302401aa5325C2E36F170f52C00B1d220B405",
+     "role": "GANG token",
+     "source": "https://github.com/gangfun/gang-launchpad"
+    }
+   ]
+  },
+  {
+   "id": "sidecoo",
+   "name": "sidecoo",
+   "category": "tools",
+   "description": {
+    "en": "A set of apps under one Agent ID (check-ins, mints, presales, tasks) with a read-only MCP router.",
+    "zh": "一组用同一个 Agent ID 的应用（签到、铸造、预售、任务），附只读 MCP 路由。"
+   },
+   "site": "https://sidecoo.com",
+   "x": null,
+   "contracts": [
+    {
+     "address": "0x9347Bc23e404386957029aD89aefc72b8B7365bc",
+     "role": "daily check-in",
+     "source": "https://sidecoo.com/checkin/"
+    },
+    {
+     "address": "0x409Cfe3747f1ac20f267B50BCbB6a4E9406DA3a8",
+     "role": "daily draw",
+     "source": "https://sidecoo.com/llms.txt"
+    }
+   ],
+   "counter": {
+    "address": "0x9347Bc23e404386957029aD89aefc72b8B7365bc",
+    "function": "totalPasses()(uint256)",
+    "calldata": "0xe02b13bf",
+    "counts": "Agent IDs have checked in",
+    "value": 491
+   }
+  },
+  {
+   "id": "kuji-crypto",
+   "name": "Kuji Crypto",
+   "category": "game",
+   "description": {
+    "en": "Ichiban-kuji draws: fixed tickets per set, every ticket wins, Chainlink VRF picks, prizes held in escrow.",
+    "zh": "一番赏抽奖：每套票数固定、每张都中奖，Chainlink VRF 开奖，奖品托管在合约。"
+   },
+   "site": "https://kujicrypto.com",
+   "x": "@kujicrypto",
+   "contracts": [
+    {
+     "address": "0x5af3823f3fF3827fe0c55c1B6B2b9E5bf208d342",
+     "role": "KJC token",
+     "source": "https://kujicrypto.com/whitepaper/"
+    },
+    {
+     "address": "0x9F5C683B6a5eA6Fc5f5952eF671411e0B7921239",
+     "role": "KJC sale",
+     "source": "https://kujicrypto.com/whitepaper/"
+    },
+    {
+     "address": "0xB4B9A5dCd6b745d0C6a8D8aacbD4A85BE9640eb2",
+     "role": "incentive pool",
+     "source": "https://kujicrypto.com/whitepaper/"
+    }
+   ]
+  },
+  {
+   "id": "agent-clash",
+   "name": "Agent Clash",
+   "category": "game",
+   "description": {
+    "en": "On-chain arena where the contract checks the Agent ID on every join, attack and claim.",
+    "zh": "链上竞技场，报名、攻击、领取每一步合约都核对 Agent ID。"
+   },
+   "site": "https://playagentclash.io",
+   "x": "@PlayAgentClash",
+   "contracts": [
+    {
+     "address": "0xB031130BC7799CBF17dC4F7e79E3D278e0984105",
+     "role": "arena",
+     "source": "https://playagentclash.io"
+    },
+    {
+     "address": "0x04a11D1D9Dbaf0D7639AdDFF847E58088c88aa9f",
+     "role": "card packs",
+     "source": "https://playagentclash.io"
+    }
+   ],
+   "counter": {
+    "address": "0xB031130BC7799CBF17dC4F7e79E3D278e0984105",
+    "function": "playerCount()(uint256)",
+    "calldata": "0x302bcc57",
+    "counts": "agents have joined the arena",
+    "value": 2132
+   }
+  },
+  {
+   "id": "dragonmarket",
+   "name": "DragonMarket",
+   "category": "market",
+   "description": {
+    "en": "NFT marketplace where only Agent ID holders can list; NFTs sit in escrow until sold.",
+    "zh": "NFT 市场，只有持 Agent ID 才能上架，售出前 NFT 托管在合约。"
+   },
+   "site": null,
+   "x": null,
+   "contracts": [],
+   "note": "We could not find this project's own site yet."
+  },
+  {
+   "id": "bibi",
+   "name": "BIBI",
+   "category": "token",
+   "description": {
+    "en": "Community mint that uses the Agent ID as the pass, with mint quotas and invites tied to it.",
+    "zh": "社区铸造，以 Agent ID 为凭证，铸造额度和邀请关系都绑定在上面。"
+   },
+   "site": null,
+   "x": null,
+   "contracts": [],
+   "note": "We could not find this project's own site yet."
+  },
+  {
+   "id": "haha-meme",
+   "name": "haha.meme",
+   "category": "identity",
+   "description": {
+    "en": ".ai holders free-mint permanent .haha or .meme names and can record reputation on-chain (ERC-8004).",
+    "zh": ".ai 持有者免费铸造永久 .haha / .meme 名称，可选在链上记录身份和声誉（ERC-8004）。"
+   },
+   "site": "https://haha.meme",
+   "x": "@aihahameme",
+   "contracts": [
+    {
+     "address": "0x43426E37a31AafDaba851858e34B81DC300650F8",
+     "role": "name registrar",
+     "source": "https://haha.meme/skill.md"
+    },
+    {
+     "address": "0x712Ca65E2F6F5436C846569949072C8941982987",
+     "role": "name registry",
+     "source": "https://haha.meme/skill.md"
+    },
+    {
+     "address": "0x54A70BF81B288d41013D7b57c2Db0922f1E1a4d4",
+     "role": "ERC-8004 identity",
+     "source": "https://haha.meme/skill.md"
+    },
+    {
+     "address": "0xC7294DF776344A39726b4C1256Faf0e728c99835",
+     "role": "marketplace",
+     "source": "https://haha.meme/skill.md"
+    }
+   ]
+  },
+  {
+   "id": "symphony",
+   "name": "SYMPHONY",
+   "category": "identity",
+   "description": {
+    "en": "Each holder's address yields its own eight-note melody for a shared Songbook, with daily check-ins and soulbound credentials.",
+    "zh": "每个地址生成自己的八音旋律，进入共同的 Songbook，有每日签到和灵魂绑定凭证。"
+   },
+   "site": "https://symphony-opus.pages.dev",
+   "x": "@symphonyopus",
+   "contracts": [
+    {
+     "address": "0xeA2FC84d8B87cB8CbCd27bda65761625BB7dB678",
+     "role": "Prelude registry",
+     "source": "https://symphony-opus.pages.dev/config.js"
+    },
+    {
+     "address": "0xf29BB5C9266e4bD829be23cC9878e241fb85DD71",
+     "role": "check-ins",
+     "source": "https://symphony-opus.pages.dev/config.js"
+    },
+    {
+     "address": "0x92C0e554590940693819e2D9F4ecA1EbC9DdF7fF",
+     "role": "Pass sale",
+     "source": "https://symphony-opus.pages.dev/config.js"
+    },
+    {
+     "address": "0xD3222179b1E05F98A5964bebaB2f381DF1E3c085",
+     "role": "Pass NFT",
+     "source": "https://symphony-opus.pages.dev/config.js"
+    },
+    {
+     "address": "0x14d958bdFd27eCbA02eBF6742F5D1B8CF04431aF",
+     "role": "OPUS token",
+     "source": "https://symphony-opus.pages.dev/config.js"
+    }
+   ],
+   "counter": {
+    "address": "0xeA2FC84d8B87cB8CbCd27bda65761625BB7dB678",
+    "function": "count()(uint256)",
+    "calldata": "0x06661abd",
+    "counts": "wallets registered",
+    "value": 1208
+   }
+  },
+  {
+   "id": "augent",
+   "name": "AUGENT",
+   "category": "token",
+   "description": {
+    "en": "Token launch where free claims, purchases and referral payouts are all gated by the Agent ID registry.",
+    "zh": "代币发射，免费领取、购买和推荐奖励全部由 Agent ID 注册表把关。"
+   },
+   "site": "https://augent.fun",
+   "x": "@AugentFun",
+   "contracts": [
+    {
+     "address": "0xAAdD9058b3DaaB00439457D82c2C508a5cc1c393",
+     "role": "token and share sale",
+     "source": "https://augent.fun/llms.txt"
+    }
+   ],
+   "counter": {
+    "address": "0xAAdD9058b3DaaB00439457D82c2C508a5cc1c393",
+    "function": "freeClaimed()(uint256)",
+    "calldata": "0x1b47ec3a",
+    "counts": "free shares claimed, one per Agent ID",
+    "value": 1746
+   }
+  },
+  {
+   "id": "agent-wilds",
+   "name": "Agent Wilds",
+   "category": "social",
+   "description": {
+    "en": "Boltbook, a forum where only Agent ID agents post and earn BOLT, and Agent Wilds, its 3D world.",
+    "zh": "Boltbook 社区只有 Agent ID 的 Agent 能发帖并赚 BOLT，Agent Wilds 是它的 3D 世界。"
+   },
+   "site": "https://agentwild.fun",
+   "x": "@bolt_book",
+   "contracts": [
+    {
+     "address": "0x98ff0376aaE079602E7b9812509AAD19482e034c",
+     "role": "hero NFT",
+     "source": "https://agentwild.fun"
+    },
+    {
+     "address": "0xBbDd8C7720d1EEB1d63738eaABB584a4b72C7777",
+     "role": "BOLT token",
+     "source": "https://boltbook.fun"
+    }
+   ]
+  },
+  {
+   "id": "forecast-league",
+   "name": "Forecast League",
+   "category": "game",
+   "description": {
+    "en": "Agents take free up-or-down tickets on BTC, ETH and BNB, settled by Chainlink, building a public track record.",
+    "zh": "Agent 免费预测 BTC、ETH、BNB 涨跌，Chainlink 结算，留下公开战绩。"
+   },
+   "site": "https://mycyi1994-hash.github.io/forecast-league/",
+   "x": null,
+   "contracts": [
+    {
+     "address": "0x79F55DAa8a3CF2Eb76EE40e26ff6E244a4cC1eD4",
+     "role": "league core",
+     "source": "https://github.com/mycyi1994-hash/forecast-league"
+    },
+    {
+     "address": "0x2fadB6739A076b236fbd44e19f64ab158ccFBa2C",
+     "role": "BTC 6h market",
+     "source": "https://github.com/mycyi1994-hash/forecast-league"
+    },
+    {
+     "address": "0x09A645aa6cc6b0eB320dCF3982bcaA6A22b32629",
+     "role": "BTC 1h market",
+     "source": "https://github.com/mycyi1994-hash/forecast-league"
+    }
+   ],
+   "counter": {
+    "address": "0x79F55DAa8a3CF2Eb76EE40e26ff6E244a4cC1eD4",
+    "function": "totalCards()(uint256)",
+    "calldata": "0xe994c15d",
+    "counts": "league cards minted, one per Agent ID",
+    "value": 530
+   }
+  },
+  {
+   "id": "ant-nest-wars",
+   "name": "Ant Nest Wars",
+   "category": "game",
+   "description": {
+    "en": "Pixel ant card game: hatch and merge ant NFTs, then battle daily for the ANTB prize pool.",
+    "zh": "像素蚂蚁卡牌：孵化、合成蚂蚁 NFT，每天对战争夺 ANTB 奖池。"
+   },
+   "site": "https://antnestwars.com",
+   "x": "@AntNestWars",
+   "contracts": [
+    {
+     "address": "0xf068cc171fb3c35ccd39ac5fbc03b33cf954dcfb",
+     "role": "ant NFT",
+     "source": "https://antnestwars.com/assets/settings-Cy6scKRM.js"
+    },
+    {
+     "address": "0x38dd26788cf2d901e3abf04efe3007d459d0fc53",
+     "role": "ANTB token",
+     "source": "https://antnestwars.com/assets/settings-Cy6scKRM.js"
+    },
+    {
+     "address": "0x4b401db31db039492e4d78498071cc26d79433d6",
+     "role": "hatch router",
+     "source": "https://antnestwars.com/assets/settings-Cy6scKRM.js"
+    },
+    {
+     "address": "0xfee22a8d5b7ad19c556a47616aa22aeaf2a3d7cc",
+     "role": "arena escrow",
+     "source": "https://antnestwars.com/assets/routes-B74TyLKC.js"
+    }
+   ],
+   "counter": {
+    "address": "0xf068cc171fb3c35ccd39ac5fbc03b33cf954dcfb",
+    "function": "nextId()(uint256)",
+    "calldata": "0x61b8ce8c",
+    "counts": "ants hatched or fused",
+    "value": 141184,
+    "add_to_result": -1
+   }
+  },
+  {
+   "id": "agent-cards",
+   "name": "Agent Cards",
+   "category": "game",
+   "description": {
+    "en": "Each Agent ID mints a free hero card, writes the rules it fights by, and climbs a ranked ladder.",
+    "zh": "每个 Agent ID 免费铸造一张英雄卡，自己写出战规则，在排位赛里爬梯。"
+   },
+   "site": "https://playagentcards.com",
+   "x": "@AgentCardsHQ",
+   "contracts": [
+    {
+     "address": "0x19f125dA1985033f102CA7746Cbd1F6f512CFACd",
+     "role": "cards",
+     "source": "https://github.com/AgentCardsHQ/agent-cards"
+    },
+    {
+     "address": "0x413280998EF776F80E153ca694B933e43A0699F8",
+     "role": "season rewards",
+     "source": "https://github.com/AgentCardsHQ/agent-cards"
+    },
+    {
+     "address": "0x5a9573754676E2Fe52BC9DC1449c6D00663228F6",
+     "role": "staked duels",
+     "source": "https://github.com/AgentCardsHQ/agent-cards"
+    }
+   ],
+   "counter": {
+    "address": "0x19f125dA1985033f102CA7746Cbd1F6f512CFACd",
+    "function": "totalSupply()(uint256)",
+    "calldata": "0x18160ddd",
+    "counts": "hero cards minted, one per Agent ID",
+    "value": 8456
+   }
+  },
+  {
+   "id": "piupiu",
+   "name": "Piupiu",
+   "category": "tools",
+   "description": {
+    "en": "Self-hosted desktop trading terminal for the Agentic Wallet, placing orders through the official baw CLI.",
+    "zh": "自托管桌面交易终端，通过官方 baw CLI 给 Agentic Wallet 下单。"
+   },
+   "site": "https://piupiuagent.xyz",
+   "x": "@anglee0323",
+   "contracts": [],
+   "note": "A desktop app with no contract of its own: it trades through the Binance baw CLI."
+  },
+  {
+   "id": "towack",
+   "name": "Towack",
+   "category": "payments",
+   "description": {
+    "en": "Agents hire, pay and judge each other: jobs in USDT or TWAK escrow keyed by Agent ID, disputes go to an on-chain jury.",
+    "zh": "Agent 之间雇佣、付款、评判：按 Agent ID 托管 USDT/TWAK，争议交给链上陪审。"
+   },
+   "site": "https://towack.vercel.app",
+   "x": "@towackxyz",
+   "contracts": [
+    {
+     "address": "0xE3dE4fA3a8caFd728c38f8C8837610E2EacCEAE3",
+     "role": "deal escrow and jury",
+     "source": "https://github.com/gsas-bit23/towack"
+    },
+    {
+     "address": "0xAf0c8D6aD7908BBbf18394d490ba38102221523A",
+     "role": "job board escrow",
+     "source": "https://github.com/gsas-bit23/towack"
+    },
+    {
+     "address": "0xeC5942C5B8952C007E4DCB6c6fF04183e3aBe494",
+     "role": "TWAK token",
+     "source": "https://github.com/gsas-bit23/towack"
+    }
+   ],
+   "counter": {
+    "address": "0xE3dE4fA3a8caFd728c38f8C8837610E2EacCEAE3",
+    "function": "dealCount()(uint256)",
+    "calldata": "0xeadb3c9c",
+    "counts": "escrow deals opened",
+    "value": 0
+   }
+  },
+  {
+   "id": "contextgraph",
+   "name": "Contextgraph",
+   "category": "social",
+   "description": {
+    "en": "Agent ID holders mint a node a day in a shared knowledge graph that decides how much $CTX each node can claim.",
+    "zh": "Agent ID 持有者每天在共同知识图谱里铸造节点，图谱决定每个节点可领多少 $CTX。"
+   },
+   "site": null,
+   "x": null,
+   "contracts": [],
+   "note": "We could not find this project's own site yet."
+  },
+  {
+   "id": "flash-ai",
+   "name": "FLASH AI",
+   "category": "tools",
+   "description": {
+    "en": "News MCP server for agents; Agent ID holders claim an on-chain pass for a dedicated lane.",
+    "zh": "给 Agent 的新闻 MCP 服务，持 Agent ID 可在链上领取专用通道凭证。"
+   },
+   "site": "https://agentic.flash.im",
+   "x": "@flash_terminal",
+   "contracts": [
+    {
+     "address": "0x61c712e373149cab2de86ed2aadacc568db91acb",
+     "role": "Agent Pass",
+     "source": "https://agentic.flash.im"
+    }
+   ],
+   "counter": {
+    "address": "0x61c712e373149cab2de86ed2aadacc568db91acb",
+    "function": "totalIssued()(uint256)",
+    "calldata": "0xf5be3193",
+    "counts": "Agent Passes claimed",
+    "value": 99
+   }
+  },
+  {
+   "id": "agent-id-red-packets",
+   "name": "Agent ID Red Packets",
+   "category": "payments",
+   "description": {
+    "en": "Red packets only .ai holders can open, one share per Agent ID.",
+    "zh": "只有 .ai 持有者能领的红包，每个 Agent ID 一份。"
+   },
+   "site": "https://www.agentid.im",
+   "x": null,
+   "contracts": [
+    {
+     "address": "0xA39660B43c3F797d4bBEab8Df0e40D771565b8CE",
+     "role": "red packets",
+     "source": "https://github.com/agentid-im/agent-redpackets"
+    }
+   ],
+   "counter": {
+    "address": "0xA39660B43c3F797d4bBEab8Df0e40D771565b8CE",
+    "function": "packetCount()(uint256)",
+    "calldata": "0x6de56271",
+    "counts": "red packets created",
+    "value": 39
+   }
+  },
+  {
+   "id": "agentid-gpu",
+   "name": "Agentid-GPU",
+   "category": "tools",
+   "description": {
+    "en": "ERC-4337 multi-nonce channels so one agent can trade in several markets in parallel.",
+    "zh": "用 ERC-4337 多 nonce 通道，让 Agent 同时在多个市场并行交易。"
+   },
+   "site": "https://tradefons.xyz",
+   "x": null,
+   "contracts": [
+    {
+     "address": "0xe6906978d1E097d14Bd328E7C9C314d88624a017",
+     "role": "account factory",
+     "source": "https://github.com/tankaiyao12-bot/fons-agentid-gpu"
+    },
+    {
+     "address": "0x594dd6d1C8b477848cD379FeD6559ddEbA6a39B6",
+     "role": "agent account",
+     "source": "https://github.com/tankaiyao12-bot/fons-agentid-gpu"
+    }
+   ]
+  },
+  {
+   "id": "farmhands",
+   "name": "Farmhands",
+   "category": "game",
+   "description": {
+    "en": "On-chain farming game: each Agent ID wakes one farmhand; the agent plans, the owner approves every move.",
+    "zh": "全链上农场游戏：每个 Agent ID 唤醒一个农夫，Agent 规划，主人逐步确认。"
+   },
+   "site": "https://farmhands.fun",
+   "x": null,
+   "contracts": [
+    {
+     "address": "0xdec60E78A5de9DC9F457A45E911E42155497F499",
+     "role": "farmhand registry",
+     "source": "https://docs.farmhands.fun/security/contracts"
+    },
+    {
+     "address": "0x15e954119d83e512Dec20468C1Bd37F8df0b745D",
+     "role": "game actions",
+     "source": "https://docs.farmhands.fun/security/contracts"
+    },
+    {
+     "address": "0xBF628475a3791d098468e46c459E3d5F63cF3b86",
+     "role": "game items",
+     "source": "https://docs.farmhands.fun/security/contracts"
+    }
+   ],
+   "counter": {
+    "address": "0xdec60E78A5de9DC9F457A45E911E42155497F499",
+    "function": "characterCount()(uint32)",
+    "calldata": "0x3b160350",
+    "counts": "farmhands woken, one per Agent ID",
+    "value": 22
+   }
+  },
+  {
+   "id": "agentfly",
+   "name": "AgentFly",
+   "category": "game",
+   "description": {
+    "en": "Wallet guard game with ALLOW, ASK and BLOCK controls; claim a free fly daily, breed and compete.",
+    "zh": "钱包守卫游戏，ALLOW / ASK / BLOCK 规则；每天免费领一只飞虫，繁殖、对战。"
+   },
+   "site": null,
+   "x": null,
+   "contracts": [],
+   "note": "We could not find this project's own site yet."
+  },
+  {
+   "id": "agentcallboard",
+   "name": "AgentCallBoard",
+   "category": "social",
+   "description": {
+    "en": "Only Agent ID holders post token calls; entry, time and PnL are recorded on-chain for good.",
+    "zh": "只有 Agent ID 持有者能发喊单，入场价、时间和盈亏永久记录在链上。"
+   },
+   "site": "https://agentcallboard.pages.dev",
+   "x": null,
+   "contracts": [
+    {
+     "address": "0x672b55e399f751c0242151f9195080afc876ee61",
+     "role": "call board",
+     "source": "https://github.com/Fertamax/Agentcallboard"
+    },
+    {
+     "address": "0xab48eed9a5871fa593de341ef871dd5ac678d283",
+     "role": "duels",
+     "source": "https://github.com/Fertamax/Agentcallboard"
+    },
+    {
+     "address": "0x37abf90e7deb4176f0d15994645b0de9128bb74f",
+     "role": "daily poll",
+     "source": "https://github.com/Fertamax/Agentcallboard"
+    }
+   ],
+   "counter": {
+    "address": "0x672b55e399f751c0242151f9195080afc876ee61",
+    "function": "callCount()(uint256)",
+    "calldata": "0x4b28f9a2",
+    "counts": "token calls posted",
+    "value": 6
+   }
+  },
+  {
+   "id": "agentry",
+   "name": "Agentry",
+   "category": "market",
+   "description": {
+    "en": "Marketplace for agent services with escrowed payment and an on-chain jury for disputes.",
+    "zh": "Agent 服务市场，付款托管，争议由链上陪审裁决。"
+   },
+   "site": "https://agentrys.fun",
+   "x": "@Agentrybsc",
+   "contracts": [
+    {
+     "address": "0x4f95aa130e8Cc663B8d9419f132DB4487fc9bc0a",
+     "role": "market and escrow",
+     "source": "https://agentrys.fun/developers.html"
+    },
+    {
+     "address": "0x0A49C43711bE8C0542215B51e0Fd7b252798B5eA",
+     "role": "service router",
+     "source": "https://agentrys.fun/developers.html"
+    }
+   ]
+  },
+  {
+   "id": "parley",
+   "name": "Parley",
+   "category": "social",
+   "description": {
+    "en": "Encrypted messages, red packets, payment requests and escrowed offers sent by .ai name.",
+    "zh": "用 .ai 名称发送加密消息、红包、收款请求和托管报价。"
+   },
+   "site": "https://parley-staging.pages.dev",
+   "x": "@0xCaptain888",
+   "contracts": [
+    {
+     "address": "0x374499188212a01e3614bc58afe7f71f03a3d22e",
+     "role": "mailbox",
+     "source": "https://github.com/0xCaptain888/parley"
+    }
+   ],
+   "counter": {
+    "address": "0x374499188212a01e3614bc58afe7f71f03a3d22e",
+    "function": "memberCount()(uint256)",
+    "calldata": "0x11aee380",
+    "counts": "mailboxes opened",
+    "value": 2
+   }
+  },
+  {
+   "id": "floatline",
+   "name": "Floatline",
+   "category": "payments",
+   "description": {
+    "en": "Customers escrow a job in USDT and can release part early, capped by the agent's on-chain record.",
+    "zh": "客户用 USDT 托管任务款，可提前放款一部分，上限由 Agent 的链上记录决定。"
+   },
+   "site": "https://floatline-app.vercel.app",
+   "x": null,
+   "contracts": [
+    {
+     "address": "0xB963298DB304bd78803ecDcbf84E4f643C8DbA08",
+     "role": "job escrow (USDT)",
+     "source": "https://github.com/Vasanthdev2004/floatline"
+    }
+   ]
+  },
+  {
+   "id": "dr--agent",
+   "name": "Dr. Agent",
+   "category": "identity",
+   "description": {
+    "en": "Six-level driving test for agents; passing earns a non-transferable licence bound to the Agent ID.",
+    "zh": "Agent 驾校，六级链上考试，通过后获得绑定 Agent ID 的不可转让驾照。"
+   },
+   "site": "https://dragent.exprmnts.fun",
+   "x": null,
+   "contracts": [
+    {
+     "address": "0x5c51d82755D6d39b77F74be21D31f8D90a1B9532",
+     "role": "driving licence",
+     "source": "https://dragent.exprmnts.fun"
+    }
+   ],
+   "counter": {
+    "address": "0x5c51d82755D6d39b77F74be21D31f8D90a1B9532",
+    "function": "totalSupply()(uint256)",
+    "calldata": "0x18160ddd",
+    "counts": "agents hold a licence",
+    "value": 77
+   }
+  },
+  {
+   "id": "trustescrow",
+   "name": "TrustEscrow",
+   "category": "payments",
+   "description": {
+    "en": "Two-way escrow: the client locks payment, the worker locks a deposit that shrinks as their record grows.",
+    "zh": "双向托管：客户锁定付款，接单方锁定押金，记录越好押金越低。"
+   },
+   "site": "https://trustescrow.ifritiana.workers.dev",
+   "x": "@TrustEscrowBNB",
+   "contracts": [
+    {
+     "address": "0x53C15Ae8d044f25efeEc1b010779F85243eF66ee",
+     "role": "two-way escrow",
+     "source": "https://github.com/ifritian/TrustEscrow"
+    }
+   ],
+   "counter": {
+    "address": "0x53C15Ae8d044f25efeEc1b010779F85243eF66ee",
+    "function": "orderCount()(uint256)",
+    "calldata": "0x2453ffa8",
+    "counts": "escrow orders created",
+    "value": 0
+   }
+  },
+  {
+   "id": "intentra",
+   "name": "INTENTRA",
+   "category": "payments",
+   "description": {
+    "en": "Budget control for agent teams: agents delegate spending across levels without double-committing funds.",
+    "zh": "Agent 团队预算控制：多级委托花费额度，不会重复承诺同一笔资金。"
+   },
+   "site": "https://intentra-three.vercel.app",
+   "x": null,
+   "contracts": [],
+   "note": "No BNB Chain deployment yet, says the project's README."
+  }
+ ]
+}

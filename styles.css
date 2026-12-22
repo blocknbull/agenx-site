@@ -105,7 +105,8 @@ p { margin: 0; }
 .nav a[aria-current="page"] { color: var(--ink); background: var(--raised); }
 @media (max-width: 34rem) {
   .top { flex-wrap: wrap; row-gap: 0.5rem; }
-  .nav { order: 3; }
+  .nav { order: 3; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .nav::-webkit-scrollbar { display: none; }
 }
 .network { font-size: 0.875rem; color: var(--warn); font-weight: 600; }
 .social { display: flex; align-items: center; gap: 0.375rem; }
@@ -552,3 +553,104 @@ html.js [data-reveal].is-in .bar-xl .seg { transform: none; }
 .plain-list li strong { color: var(--ink); }
 #ref-link { font: 0.875rem var(--mono); font-weight: 400; }
 .nav a { white-space: nowrap; }
+
+/* ------------------------------------------------------ Agent ID Index */
+
+/* Hero: the mark converges once, the live board counts up under it. */
+.ix-hero { padding-bottom: clamp(1.5rem, 4vw, 3rem); }
+.ix-hero h1 { max-width: 24ch; font-size: clamp(2.375rem, 1.2rem + 4.4vw, 4.5rem); }
+@media (max-width: 40rem) { .ix-hero h1 br { display: none; } }
+.ix-hero .guide-meta { position: relative; z-index: 1; }
+:lang(zh-Hans) .ix-hero h1 { font-size: clamp(2.125rem, 1rem + 4vw, 4rem); letter-spacing: -0.02em; }
+@media (min-width: 60rem) {
+  .ix-hero { grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem); grid-template-areas: "copy mark" "board board"; }
+  .ix-board { grid-area: board; }
+}
+.ix-board { position: relative; z-index: 1; display: grid; gap: 0.9rem; }
+.ix-board .ladder-head h2 { font-size: 1.0625rem; letter-spacing: 0; font-weight: 650; }
+.ix-board .hero-live { color: var(--ink); }
+.ix-board .hero-live i { background: var(--sold); box-shadow: 0 0 0 0 color-mix(in srgb, var(--sold) 50%, transparent); }
+.ix-tiles { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ix-tiles a {
+  display: grid; gap: 0.15rem; align-content: start; height: 100%; padding: 1rem 1.1rem 0.95rem;
+  border: 1px solid var(--rule); border-radius: var(--radius); background: var(--surface); color: var(--ink); text-decoration: none;
+  transition: border-color 200ms var(--ease), background-color 200ms var(--ease);
+}
+.ix-tiles a:hover { border-color: color-mix(in srgb, var(--ink) 35%, var(--rule)); background: var(--raised); }
+.ix-tiles strong { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; font-variant-numeric: tabular-nums; color: var(--sold); }
+.ix-bname { font-weight: 650; font-size: 0.9375rem; margin-top: 0.35rem; }
+.ix-blabel { color: var(--muted); font-size: 0.8125rem; line-height: 1.35; }
+@media (max-width: 44rem) { .ix-tiles { grid-template-columns: 1fr 1fr; gap: 0.5rem; } .ix-tiles a { padding: 0.8rem 0.85rem; } }
+
+/* Index body: wider than a guide so the cards sit three across. */
+.guide.ix { max-width: 76rem; padding-top: 0; grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; }
+.guide.ix > * { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.guide.ix .prompt { white-space: pre-wrap; overflow-wrap: anywhere; }
+.guide.ix section > p { max-width: 66ch; }
+
+/* The category bar sticks and follows the scroll. */
+.ix-toc { position: sticky; top: 0.5rem; z-index: 3; justify-self: start; max-width: 100%; }
+.ix-toc ol {
+  margin: 0; padding: 0.25rem; list-style: none; display: flex; gap: 0.125rem; overflow-x: auto; scrollbar-width: none;
+  border: 1px solid var(--rule); border-radius: 999px; background: color-mix(in srgb, var(--ground) 78%, transparent); backdrop-filter: blur(12px);
+}
+.ix-toc ol::-webkit-scrollbar { display: none; }
+.ix-toc li::before { content: none; }
+.ix-toc a {
+  display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap; min-height: 2.25rem; padding: 0.4rem 0.85rem; border-radius: 999px;
+  color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.9375rem;
+  transition: color 160ms var(--ease), background-color 160ms var(--ease);
+}
+.ix-toc a:hover { color: var(--ink); }
+.ix-toc a[aria-current] { color: var(--ink); background: var(--raised); }
+.ix-n { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 0.8125rem; font-weight: 600; }
+
+/* Each category: the heading's rule draws across, then the cards arrive in order. */
+.ix section > h2 { position: relative; padding-bottom: 0.9rem; margin-bottom: 0.5rem; }
+.ix section > h2 .ix-n { font-size: 1rem; vertical-align: 0.2em; margin-left: 0.25rem; }
+.ix section > h2::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--rule); }
+html.js .ix section[data-reveal] > h2::after { transform: scaleX(0); transform-origin: left; transition: transform 1s var(--ease) 150ms; }
+html.js .ix section[data-reveal].is-in > h2::after { transform: none; }
+.ix-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); }
+.ix-card {
+  position: relative; overflow: clip; min-width: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius);
+  padding: 1.25rem 1.25rem 1.1rem; display: grid; gap: 0.6rem; align-content: start;
+  transition: border-color 200ms var(--ease), background-color 200ms var(--ease);
+}
+.ix-card::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 300ms var(--ease);
+  background:
+    repeating-linear-gradient(45deg, transparent 0 23px, color-mix(in srgb, var(--ink) 8%, transparent) 23px 24px),
+    repeating-linear-gradient(-45deg, transparent 0 23px, color-mix(in srgb, var(--ink) 5%, transparent) 23px 24px);
+  -webkit-mask-image: radial-gradient(70% 90% at 100% 100%, #000 0, transparent 70%);
+  mask-image: radial-gradient(70% 90% at 100% 100%, #000 0, transparent 70%);
+}
+.ix-card:hover { border-color: color-mix(in srgb, var(--ink) 35%, var(--rule)); background: var(--raised); }
+.ix-card:hover::after { opacity: 1; }
+.ix-card { scroll-margin-top: 4.5rem; }
+.ix-card.is-hit { animation: ix-target 1.8s var(--ease) both; }
+@keyframes ix-target { 0%, 40% { border-color: var(--flare); box-shadow: 0 8px 32px -8px color-mix(in srgb, var(--flare) 55%, transparent); } 100% { border-color: var(--rule); box-shadow: 0 8px 32px -8px transparent; } }
+.ix-card > * { position: relative; z-index: 1; }
+html.js .ix-card[data-reveal] { opacity: 0; transform: translateY(18px); filter: blur(6px); transition: opacity 0.7s var(--ease), transform 0.9s var(--ease), filter 0.7s var(--ease), border-color 200ms var(--ease), background-color 200ms var(--ease); }
+html.js .ix-card[data-reveal].is-in { opacity: 1; transform: none; filter: none; transition-delay: calc(var(--i, 0) * 90ms), calc(var(--i, 0) * 90ms), calc(var(--i, 0) * 90ms), 0s, 0s; }
+.ix-card h3 { font-size: 1.125rem; letter-spacing: -0.01em; line-height: 1.2; }
+.ix-card h3 a { color: var(--ink); text-decoration: none; }
+.ix-card h3 a:hover { color: var(--link); }
+.ix-card > p { margin: 0; color: var(--muted); line-height: 1.5; }
+.ix-card .ix-count { color: var(--ink); }
+.ix-count strong { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; margin-right: 0.15rem; }
+.ix-live { display: inline-block; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; font-size: 0.6875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--sold); border: 1px solid currentColor; vertical-align: 0.15em; }
+.ix-contracts { list-style: none; margin: 0; padding: 0.6rem 0 0; border-top: 1px solid var(--rule); display: grid; gap: 0.35rem; font-size: 0.8125rem; }
+.ix-role { color: var(--muted); }
+.ix-addr { font-family: var(--mono); font-size: 0.75rem; overflow-wrap: anywhere; word-break: break-all; }
+.ix-src { color: var(--muted); font-size: 0.75rem; }
+.ix-card .ix-none { font-size: 0.8125rem; padding-top: 0.6rem; border-top: 1px solid var(--rule); }
+.ix-card .ix-ours { font-size: 0.8125rem; color: var(--ember); }
+
+/* How it is made: the facts table moves here. */
+.ix-facts { margin: 0.5rem 0 0; display: grid; border-top: 1px solid var(--rule); max-width: 66ch; }
+.ix-facts > div { display: grid; grid-template-columns: minmax(8rem, 14rem) 1fr; gap: 0.25rem 1.5rem; padding: 0.8rem 0; border-bottom: 1px solid var(--rule); }
+.ix-facts dt { color: var(--muted); font-size: 0.9375rem; }
+.ix-facts dd { margin: 0; font-weight: 600; }
+@media (max-width: 30rem) { .ix-facts > div { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .ix-card.is-hit { border-color: var(--flare); } }
