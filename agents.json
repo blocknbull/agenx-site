@@ -3,7 +3,7 @@
  "description": "Apps on BNB Smart Chain that use the Binance AI Agent ID (.ai names). Contracts are taken from each project's own site, docs or GitHub; 'source' says where. A listing is not an endorsement.",
  "publisher": "https://agenx.app",
  "page": "https://agenx.app/agents",
- "updated": "2026-12-22T08:53:03+00:00",
+ "updated": "2026-12-23T09:31:39+00:00",
  "chain": {
   "name": "BNB Smart Chain",
   "chainId": 56,
@@ -187,7 +187,7 @@
     "function": "totalShares()(uint64)",
     "calldata": "0x3a98ef39",
     "counts": "mint shares taken by Agent ID wallets",
-    "value": 1040884
+    "value": 1048621
    }
   },
   {
@@ -245,7 +245,7 @@
     "function": "totalPasses()(uint256)",
     "calldata": "0xe02b13bf",
     "counts": "Agent IDs have checked in",
-    "value": 491
+    "value": 492
    }
   },
   {
@@ -303,7 +303,7 @@
     "function": "playerCount()(uint256)",
     "calldata": "0x302bcc57",
     "counts": "agents have joined the arena",
-    "value": 2133
+    "value": 2146
    }
   },
   {
@@ -530,7 +530,7 @@
     "function": "nextId()(uint256)",
     "calldata": "0x61b8ce8c",
     "counts": "ants hatched or fused",
-    "value": 141204,
+    "value": 142072,
     "add_to_result": -1
    }
   },
