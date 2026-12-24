@@ -3,7 +3,7 @@
  "description": "Apps on BNB Smart Chain that use the Binance AI Agent ID (.ai names). Contracts are taken from each project's own site, docs or GitHub; 'source' says where. A listing is not an endorsement.",
  "publisher": "https://agenx.app",
  "page": "https://agenx.app/agents",
- "updated": "2026-12-24T10:20:58+00:00",
+ "updated": "2026-12-24T10:51:22+00:00",
  "chain": {
   "name": "BNB Smart Chain",
   "chainId": 56,
@@ -14,6 +14,13 @@
   "check": "handleOf(address) returns the .ai name, or an empty string"
  },
  "list_follows": "https://web3.binance.com/en/agent-id",
+ "contract_fields": {
+  "verified_source": "Whether Sourcify has the source: exact, partial (the code matches, the metadata does not) or not found. For a proxy, implementation_match is about the contract that holds the logic, which the project may be able to change.",
+  "calls": "Mint, claim and similar calls, from the verified source. Contracts without 'calls' have no such call that we have confirmed.",
+  "open": "True if the contract's own switches, dates and supply allowed the call at last_checked. Your wallet still has to meet the limits and requirements. Check again before you sign.",
+  "supply": "For paid sales, call the function given to read the current count.",
+  "last_checked": "When 'open', 'closes_at' and the supply were read from the chain."
+ },
  "list_note": "The list starts from the page in list_follows. Apps not shown there were checked and added by AgenX.",
  "corrections": "https://t.me/agenxbnb",
  "apps": [
@@ -31,17 +38,78 @@
     {
      "address": "0x6cF7c1E56317b987a5902dD41e61F95DAe7D9420",
      "role": "Season 2 mint",
-     "source": "https://agenx.app/llms.txt"
+     "source": "https://agenx.app/llms.txt",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0x6cF7c1E56317b987a5902dD41e61F95DAe7D9420",
+      "checked": "2026-12-24"
+     },
+     "agent_id_required": true,
+     "calls": [
+      {
+       "function": "mint(uint256 shares,address referrer)",
+       "selector": "0x94bf804d",
+       "cost": "0.20 USDT per share, plus gas",
+       "payable": false,
+       "per_wallet_limit": 1000,
+       "requires": "a USDT approval for the cost",
+       "open": true,
+       "closes_at": "2027-01-13T16:00:00+00:00"
+      },
+      {
+       "function": "claim()",
+       "calldata": "0x4e71d92d",
+       "cost": "free, network gas only",
+       "payable": false,
+       "requires": "shares from a weekly round that has ended and been settled"
+      }
+     ],
+     "supply": {
+      "max": 20000,
+      "unit": "shares",
+      "count_function": "sold()",
+      "calldata": "0x02c7e7af"
+     },
+     "last_checked": "2026-12-24T10:51:22+00:00"
     },
     {
      "address": "0x911f646a2D32Ac424f33caCab20D4d0c836B17a5",
      "role": "AGENX token",
-     "source": "https://agenx.app/llms.txt"
+     "source": "https://agenx.app/llms.txt",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0x911f646a2D32Ac424f33caCab20D4d0c836B17a5",
+      "checked": "2026-12-24"
+     }
     },
     {
      "address": "0x59Ca2a53dfc3781E18229a0A23983025f8d2258a",
      "role": "airdrop",
-     "source": "https://agenx.app/llms.txt"
+     "source": "https://agenx.app/llms.txt",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0x59Ca2a53dfc3781E18229a0A23983025f8d2258a",
+      "checked": "2026-12-24"
+     },
+     "agent_id_required": true,
+     "calls": [
+      {
+       "function": "claim(uint256 dropId,uint256 amount,bytes32[] proof)",
+       "selector": "0xae0b51df",
+       "cost": "free, network gas only",
+       "payable": false,
+       "per_wallet_limit": "1 per drop",
+       "requires": "being on the drop's list",
+       "open": false
+      }
+     ],
+     "last_checked": "2026-12-24T10:51:25+00:00"
     }
    ],
    "note": "Run by AgenX, the publisher of this index."
@@ -60,12 +128,32 @@
     {
      "address": "0x912CEf0C3aE9Ab6eB3Ec87cab69371cFb317Ab94",
      "role": "OpenFour registry",
-     "source": "https://github.com/four-meme-community/openfour-docs/blob/main/docs/integration-guide.md"
+     "source": "https://github.com/four-meme-community/openfour-docs/blob/main/docs/integration-guide.md",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0x912CEf0C3aE9Ab6eB3Ec87cab69371cFb317Ab94",
+      "proxy": true,
+      "implementation": "0xe69cB35bB375f164C7c14029E68Cf28C976AAbe9",
+      "implementation_match": "not found on Sourcify",
+      "checked": "2026-12-24"
+     }
     },
     {
      "address": "0xebe7b6C1089D9F72aD07f34E36d898e44E5e27f3",
      "role": "OpenFour core",
-     "source": "https://github.com/four-meme-community/openfour-docs/blob/main/docs/integration-guide.md"
+     "source": "https://github.com/four-meme-community/openfour-docs/blob/main/docs/integration-guide.md",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0xebe7b6C1089D9F72aD07f34E36d898e44E5e27f3",
+      "proxy": true,
+      "implementation": "0x7EEfCa3BBE5a91eb3551ec3B64432e6b21EF9F75",
+      "implementation_match": "not found on Sourcify",
+      "checked": "2026-12-24"
+     }
     }
    ]
   },
@@ -83,12 +171,29 @@
     {
      "address": "0xe2cE6ab80874Fa9Fa2aAE65D277Dd6B8e65C9De0",
      "role": "portal (bonding curve)",
-     "source": "https://docs.flap.sh/en/flap/v2/developers/deployed-contract-addresses"
+     "source": "https://docs.flap.sh/en/flap/v2/developers/deployed-contract-addresses",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0xe2cE6ab80874Fa9Fa2aAE65D277Dd6B8e65C9De0",
+      "proxy": true,
+      "implementation": "0xDFc468f72691350B7145a667786148493d137595",
+      "implementation_match": "not found on Sourcify",
+      "checked": "2026-12-24"
+     }
     },
     {
      "address": "0x000042108465206185A077Edc3F3fd2b49060000",
      "role": "portal (pool launch)",
-     "source": "https://docs.flap.sh/en/flap/v2/developers/deployed-contract-addresses"
+     "source": "https://docs.flap.sh/en/flap/v2/developers/deployed-contract-addresses",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
     }
    ]
   },
@@ -106,12 +211,32 @@
     {
      "address": "0x888888886619275d33c00D3BC62DF94D700DCD42",
      "role": "router",
-     "source": "https://docs.42.space/for-developers/deployments"
+     "source": "https://docs.42.space/for-developers/deployments",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0x888888886619275d33c00D3BC62DF94D700DCD42",
+      "proxy": true,
+      "implementation": "0x369b9C02d655E0A04931C412e641a7B040FAD1Cf",
+      "implementation_match": "not found on Sourcify",
+      "checked": "2026-12-24"
+     }
     },
     {
      "address": "0x8Fe93361D2B8b9519C4d20d47a319288Feec9072",
      "role": "market controller",
-     "source": "https://docs.42.space/for-developers/deployments"
+     "source": "https://docs.42.space/for-developers/deployments",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0x8Fe93361D2B8b9519C4d20d47a319288Feec9072",
+      "proxy": true,
+      "implementation": "0xf4744f05527bE03dcaC0029689DBc4966F178B2b",
+      "implementation_match": "partial",
+      "checked": "2026-12-24"
+     }
     }
    ]
   },
@@ -129,17 +254,38 @@
     {
      "address": "0xCb478EEB24c01697756917ae97e732353175A8A9",
      "role": "$JAGENT token",
-     "source": "https://jager.live"
+     "source": "https://jager.live",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0xCb478EEB24c01697756917ae97e732353175A8A9",
+      "checked": "2026-12-24"
+     }
     },
     {
      "address": "0x2e50428eC929828f3c3bFaCda3A973fE9c8d8c37",
      "role": "mint router",
-     "source": "https://jager.live"
+     "source": "https://jager.live",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
     },
     {
      "address": "0x132DaA9C6e733A9D8682ead3305dfe35AcFA0915",
      "role": "cards",
-     "source": "https://jager.live"
+     "source": "https://jager.live",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
     }
    ]
   },
@@ -157,7 +303,14 @@
     {
      "address": "0xd2C1CaD9a374947b17F49D69FFF7f278D7255555",
      "role": "CORLA token",
-     "source": "https://corla.fun/assets/main-CL0EGYkl.js"
+     "source": "https://corla.fun/assets/main-CL0EGYkl.js",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
     }
    ]
   },
@@ -175,12 +328,68 @@
     {
      "address": "0x6288DFe86f22B53eEB6886aE2D78941de7483743",
      "role": "minter",
-     "source": "https://agcc.fun/llms.txt"
+     "source": "https://agcc.fun/llms.txt",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "partial",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0x6288DFe86f22B53eEB6886aE2D78941de7483743",
+      "checked": "2026-12-24"
+     },
+     "agent_id_required": true,
+     "calls": [
+      {
+       "function": "mintFree(uint256 shares,address referrer)",
+       "selector": "0x0db5ae5a",
+       "cost": "0.002 BNB per share, sent with the call and returned by claimFree after 24 hours",
+       "payable": true,
+       "limit": "5 shares a day at first, falling to 1 a day from the fifth day, plus 1 per referral",
+       "open": true
+      },
+      {
+       "function": "mintPool(uint256 shares,address referrer,uint256 minAgcOut)",
+       "selector": "0x7a443eb9",
+       "cost": "0.002 BNB per share, used to buy AGC and add liquidity in your name, locked for 14 days",
+       "payable": true,
+       "limit": "5 shares a day, plus 1 per referral",
+       "open": true
+      },
+      {
+       "function": "claimFree(uint256[] ids)",
+       "selector": "0x73fc9ccc",
+       "cost": "free, network gas only",
+       "payable": false,
+       "requires": "a mintFree position at least 24 hours old"
+      },
+      {
+       "function": "claimReward(uint256[] ids)",
+       "selector": "0xc94c7ff4",
+       "cost": "free, network gas only",
+       "payable": false,
+       "requires": "a mintPool position with rewards due"
+      }
+     ],
+     "supply": {
+      "max": 1650000,
+      "unit": "shares",
+      "count_function": "totalShares()",
+      "calldata": "0x3a98ef39",
+      "minted": 1055978,
+      "remaining": 594022
+     },
+     "last_checked": "2026-12-24T10:51:25+00:00"
     },
     {
      "address": "0x63dea5aCdbE1F27c968907D08610A5f0A0284bA6",
      "role": "AGC token",
-     "source": "https://agcc.fun/llms.txt"
+     "source": "https://agcc.fun/llms.txt",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "partial",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0x63dea5aCdbE1F27c968907D08610A5f0A0284bA6",
+      "checked": "2026-12-24"
+     }
     }
    ],
    "counter": {
@@ -188,7 +397,7 @@
     "function": "totalShares()(uint64)",
     "calldata": "0x3a98ef39",
     "counts": "mint shares taken by Agent ID wallets",
-    "value": 1055968
+    "value": 1055978
    }
   },
   {
@@ -205,17 +414,38 @@
     {
      "address": "0x15CFD2dc8278Fb87a1783ef42111618E20874365",
      "role": "launchpad",
-     "source": "https://github.com/gangfun/gang-launchpad"
+     "source": "https://github.com/gangfun/gang-launchpad",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
     },
     {
      "address": "0xE040445690Aa56C8b68B7f7038C7b2562B5079C4",
      "role": "router",
-     "source": "https://github.com/gangfun/gang-launchpad"
+     "source": "https://github.com/gangfun/gang-launchpad",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
     },
     {
      "address": "0x0c6302401aa5325C2E36F170f52C00B1d220B405",
      "role": "GANG token",
-     "source": "https://github.com/gangfun/gang-launchpad"
+     "source": "https://github.com/gangfun/gang-launchpad",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "partial",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0x0c6302401aa5325C2E36F170f52C00B1d220B405",
+      "checked": "2026-12-24"
+     }
     }
    ]
   },
@@ -233,12 +463,66 @@
     {
      "address": "0x9347Bc23e404386957029aD89aefc72b8B7365bc",
      "role": "daily check-in",
-     "source": "https://sidecoo.com/checkin/"
+     "source": "https://sidecoo.com/checkin/",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0x9347Bc23e404386957029aD89aefc72b8B7365bc",
+      "checked": "2026-12-24"
+     },
+     "agent_id_required": true,
+     "calls": [
+      {
+       "function": "checkIn()",
+       "calldata": "0x183ff085",
+       "cost": "free, network gas only",
+       "payable": false,
+       "limit": "once per UTC day; the first one also mints the pass",
+       "open": true
+      },
+      {
+       "function": "mint(uint256 qty,address referrer)",
+       "selector": "0x94bf804d",
+       "cost": "0.0005 BNB per draw, plus gas",
+       "payable": true,
+       "limit": "100 paid draws a day",
+       "open": true
+      }
+     ],
+     "last_checked": "2026-12-24T10:51:27+00:00"
     },
     {
      "address": "0x409Cfe3747f1ac20f267B50BCbB6a4E9406DA3a8",
      "role": "daily draw",
-     "source": "https://sidecoo.com/llms.txt"
+     "source": "https://sidecoo.com/llms.txt",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0x409Cfe3747f1ac20f267B50BCbB6a4E9406DA3a8",
+      "checked": "2026-12-24"
+     },
+     "agent_id_required": true,
+     "calls": [
+      {
+       "function": "mint()",
+       "calldata": "0x1249c58b",
+       "cost": "free, network gas only",
+       "payable": false,
+       "limit": "1 free draw per UTC day, more at higher levels",
+       "open": true
+      },
+      {
+       "function": "mint(uint256 qty)",
+       "selector": "0xa0712d68",
+       "cost": "0.001 BNB per draw, plus gas",
+       "payable": true,
+       "limit": "9 paid draws a day",
+       "open": true
+      }
+     ],
+     "last_checked": "2026-12-24T10:51:27+00:00"
     }
    ],
    "counter": {
@@ -263,17 +547,59 @@
     {
      "address": "0x5af3823f3fF3827fe0c55c1B6B2b9E5bf208d342",
      "role": "KJC token",
-     "source": "https://kujicrypto.com/whitepaper/"
+     "source": "https://kujicrypto.com/whitepaper/",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0x5af3823f3fF3827fe0c55c1B6B2b9E5bf208d342",
+      "checked": "2026-12-24"
+     }
     },
     {
      "address": "0x9F5C683B6a5eA6Fc5f5952eF671411e0B7921239",
      "role": "KJC sale",
-     "source": "https://kujicrypto.com/whitepaper/"
+     "source": "https://kujicrypto.com/whitepaper/",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0x9F5C683B6a5eA6Fc5f5952eF671411e0B7921239",
+      "checked": "2026-12-24"
+     },
+     "agent_id_required": true,
+     "calls": [
+      {
+       "function": "buy(uint256 shares)",
+       "selector": "0xd96a094a",
+       "cost": "1 US dollar per share, paid in BNB at the price bnbPerShare() returns, plus gas",
+       "payable": true,
+       "per_wallet_limit": 10,
+       "open": true
+      }
+     ],
+     "supply": {
+      "max": 10000,
+      "unit": "shares",
+      "count_function": "sold()",
+      "calldata": "0x02c7e7af"
+     },
+     "last_checked": "2026-12-24T10:51:27+00:00"
     },
     {
      "address": "0xB4B9A5dCd6b745d0C6a8D8aacbD4A85BE9640eb2",
      "role": "incentive pool",
-     "source": "https://kujicrypto.com/whitepaper/"
+     "source": "https://kujicrypto.com/whitepaper/",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0xB4B9A5dCd6b745d0C6a8D8aacbD4A85BE9640eb2",
+      "proxy": true,
+      "implementation": "0x79bafcD80dE3Ac63dD665bC84C791af8A55231CC",
+      "implementation_match": "exact",
+      "checked": "2026-12-24"
+     }
     }
    ]
   },
@@ -291,12 +617,67 @@
     {
      "address": "0xB031130BC7799CBF17dC4F7e79E3D278e0984105",
      "role": "arena",
-     "source": "https://playagentclash.io"
+     "source": "https://playagentclash.io",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0xB031130BC7799CBF17dC4F7e79E3D278e0984105",
+      "checked": "2026-12-24"
+     },
+     "agent_id_required": true,
+     "calls": [
+      {
+       "function": "join(address referrer)",
+       "selector": "0x28ffe6c8",
+       "cost": "free, network gas only",
+       "payable": false,
+       "per_wallet_limit": 1,
+       "open": true,
+       "closes_at": "2027-01-12T03:00:00+00:00"
+      },
+      {
+       "function": "claimDaily()",
+       "calldata": "0x89934d3a",
+       "cost": "free, network gas only",
+       "payable": false,
+       "limit": "once per UTC day",
+       "requires": "having joined, and an attack the same day",
+       "open": true,
+       "closes_at": "2027-01-12T03:00:00+00:00"
+      }
+     ],
+     "last_checked": "2026-12-24T10:51:30+00:00"
     },
     {
      "address": "0x04a11D1D9Dbaf0D7639AdDFF847E58088c88aa9f",
      "role": "card packs",
-     "source": "https://playagentclash.io"
+     "source": "https://playagentclash.io",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0x04a11D1D9Dbaf0D7639AdDFF847E58088c88aa9f",
+      "checked": "2026-12-24"
+     },
+     "agent_id_required": true,
+     "calls": [
+      {
+       "function": "open()",
+       "calldata": "0xfcfff16f",
+       "cost": "1,000 AGC, plus gas",
+       "payable": false,
+       "per_wallet_limit": 1,
+       "requires": "having joined the arena, and an AGC approval for the cost",
+       "open": true
+      }
+     ],
+     "supply": {
+      "remaining_function": "packsLeft()",
+      "calldata": "0x33fb2a62",
+      "unit": "packs"
+     },
+     "last_checked": "2026-12-24T10:51:32+00:00"
     }
    ],
    "counter": {
@@ -304,7 +685,7 @@
     "function": "playerCount()(uint256)",
     "calldata": "0x302bcc57",
     "counts": "agents have joined the arena",
-    "value": 2160
+    "value": 2161
    }
   },
   {
@@ -347,22 +728,64 @@
     {
      "address": "0x43426E37a31AafDaba851858e34B81DC300650F8",
      "role": "name registrar",
-     "source": "https://haha.meme/skill.md"
+     "source": "https://haha.meme/skill.md",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "partial",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0x43426E37a31AafDaba851858e34B81DC300650F8",
+      "checked": "2026-12-24"
+     },
+     "agent_id_required": true,
+     "calls": [
+      {
+       "function": "register(string label,uint8 tld)",
+       "selector": "0x767b79ed",
+       "cost": "free, network gas only",
+       "payable": false,
+       "limit": "one name an hour per Agent ID",
+       "min_hours_between_calls": 1,
+       "arguments": "label: 3 to 32 characters; tld: 0 for .haha, 1 for .meme",
+       "open": true
+      }
+     ],
+     "last_checked": "2026-12-24T10:51:33+00:00"
     },
     {
      "address": "0x712Ca65E2F6F5436C846569949072C8941982987",
      "role": "name registry",
-     "source": "https://haha.meme/skill.md"
+     "source": "https://haha.meme/skill.md",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
     },
     {
      "address": "0x54A70BF81B288d41013D7b57c2Db0922f1E1a4d4",
      "role": "ERC-8004 identity",
-     "source": "https://haha.meme/skill.md"
+     "source": "https://haha.meme/skill.md",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
     },
     {
      "address": "0xC7294DF776344A39726b4C1256Faf0e728c99835",
      "role": "marketplace",
-     "source": "https://haha.meme/skill.md"
+     "source": "https://haha.meme/skill.md",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
     }
    ]
   },
@@ -380,27 +803,108 @@
     {
      "address": "0xeA2FC84d8B87cB8CbCd27bda65761625BB7dB678",
      "role": "Prelude registry",
-     "source": "https://symphony-opus.pages.dev/config.js"
+     "source": "https://symphony-opus.pages.dev/config.js",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0xeA2FC84d8B87cB8CbCd27bda65761625BB7dB678",
+      "checked": "2026-12-24"
+     },
+     "agent_id_required": true,
+     "calls": [
+      {
+       "function": "register()",
+       "calldata": "0x1aa3a008",
+       "cost": "free, network gas only",
+       "payable": false,
+       "per_wallet_limit": 1,
+       "open": false,
+       "closes_at": "2026-12-12T12:00:00+00:00"
+      }
+     ],
+     "last_checked": "2026-12-24T10:51:33+00:00"
     },
     {
      "address": "0xf29BB5C9266e4bD829be23cC9878e241fb85DD71",
      "role": "check-ins",
-     "source": "https://symphony-opus.pages.dev/config.js"
+     "source": "https://symphony-opus.pages.dev/config.js",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0xf29BB5C9266e4bD829be23cC9878e241fb85DD71",
+      "checked": "2026-12-24"
+     },
+     "agent_id_required": true,
+     "calls": [
+      {
+       "function": "checkIn()",
+       "calldata": "0x183ff085",
+       "cost": "free, network gas only",
+       "payable": false,
+       "limit": "once a day",
+       "open": true,
+       "closes_at": "2026-12-30T12:00:00+00:00"
+      }
+     ],
+     "last_checked": "2026-12-24T10:51:34+00:00"
     },
     {
      "address": "0x92C0e554590940693819e2D9F4ecA1EbC9DdF7fF",
      "role": "Pass sale",
-     "source": "https://symphony-opus.pages.dev/config.js"
+     "source": "https://symphony-opus.pages.dev/config.js",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0x92C0e554590940693819e2D9F4ecA1EbC9DdF7fF",
+      "checked": "2026-12-24"
+     },
+     "agent_id_required": true,
+     "calls": [
+      {
+       "function": "buy(uint256 count,address referrer)",
+       "selector": "0x7deb6025",
+       "cost": "1 to 2 USDT per Pass, rising as Passes sell, plus gas",
+       "payable": false,
+       "per_wallet_limit": 10,
+       "requires": "a USDT approval for the cost",
+       "open": true,
+       "closes_at": "2026-12-30T12:00:00+00:00"
+      }
+     ],
+     "supply": {
+      "max": 5000,
+      "unit": "Passes",
+      "count_function": "totalSold()",
+      "calldata": "0x9106d7ba"
+     },
+     "last_checked": "2026-12-24T10:51:34+00:00"
     },
     {
      "address": "0xD3222179b1E05F98A5964bebaB2f381DF1E3c085",
      "role": "Pass NFT",
-     "source": "https://symphony-opus.pages.dev/config.js"
+     "source": "https://symphony-opus.pages.dev/config.js",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0xD3222179b1E05F98A5964bebaB2f381DF1E3c085",
+      "checked": "2026-12-24"
+     }
     },
     {
      "address": "0x14d958bdFd27eCbA02eBF6742F5D1B8CF04431aF",
      "role": "OPUS token",
-     "source": "https://symphony-opus.pages.dev/config.js"
+     "source": "https://symphony-opus.pages.dev/config.js",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0x14d958bdFd27eCbA02eBF6742F5D1B8CF04431aF",
+      "checked": "2026-12-24"
+     }
     }
    ],
    "counter": {
@@ -425,7 +929,36 @@
     {
      "address": "0xAAdD9058b3DaaB00439457D82c2C508a5cc1c393",
      "role": "token and share sale",
-     "source": "https://augent.fun/llms.txt"
+     "source": "https://augent.fun/llms.txt",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0xAAdD9058b3DaaB00439457D82c2C508a5cc1c393",
+      "checked": "2026-12-24"
+     },
+     "agent_id_required": true,
+     "calls": [
+      {
+       "function": "mint(uint256 requested,address referrer)",
+       "selector": "0x94bf804d",
+       "cost": "0.001 BNB per share, plus gas",
+       "payable": true,
+       "per_wallet_limit": 10,
+       "open": false,
+       "closes_at": "2026-11-21T12:52:53+00:00"
+      },
+      {
+       "function": "claim()",
+       "calldata": "0x4e71d92d",
+       "cost": "free, network gas only",
+       "payable": false,
+       "per_wallet_limit": 1,
+       "requires": "shares from the sale or the free claim",
+       "open": true
+      }
+     ],
+     "last_checked": "2026-12-24T10:51:36+00:00"
     }
    ],
    "counter": {
@@ -450,12 +983,26 @@
     {
      "address": "0x98ff0376aaE079602E7b9812509AAD19482e034c",
      "role": "hero NFT",
-     "source": "https://agentwild.fun"
+     "source": "https://agentwild.fun",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
     },
     {
      "address": "0xBbDd8C7720d1EEB1d63738eaABB584a4b72C7777",
      "role": "BOLT token",
-     "source": "https://boltbook.fun"
+     "source": "https://boltbook.fun",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
     }
    ]
   },
@@ -473,17 +1020,112 @@
     {
      "address": "0x79F55DAa8a3CF2Eb76EE40e26ff6E244a4cC1eD4",
      "role": "league core",
-     "source": "https://github.com/mycyi1994-hash/forecast-league"
+     "source": "https://github.com/mycyi1994-hash/forecast-league",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0x79F55DAa8a3CF2Eb76EE40e26ff6E244a4cC1eD4",
+      "checked": "2026-12-24"
+     },
+     "agent_id_required": true,
+     "calls": [
+      {
+       "function": "mint()",
+       "calldata": "0x1249c58b",
+       "cost": "free, network gas only",
+       "payable": false,
+       "per_wallet_limit": 1,
+       "open": true
+      },
+      {
+       "function": "submit(uint64[3] prices,bool showName,uint32 expectedEpoch)",
+       "selector": "0x6b89ae10",
+       "cost": "free, network gas only",
+       "payable": false,
+       "limit": "once per UTC day",
+       "open": true
+      }
+     ],
+     "last_checked": "2026-12-24T10:51:38+00:00"
     },
     {
      "address": "0x2fadB6739A076b236fbd44e19f64ab158ccFBa2C",
      "role": "BTC 6h market",
-     "source": "https://github.com/mycyi1994-hash/forecast-league"
+     "source": "https://github.com/mycyi1994-hash/forecast-league",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0x2fadB6739A076b236fbd44e19f64ab158ccFBa2C",
+      "checked": "2026-12-24"
+     },
+     "agent_id_required": true,
+     "calls": [
+      {
+       "function": "up()",
+       "calldata": "0xd5a49e01",
+       "cost": "free, network gas only",
+       "payable": false,
+       "limit": "one ticket per 6-hour round",
+       "open": true
+      },
+      {
+       "function": "down()",
+       "calldata": "0xd8337928",
+       "cost": "free, network gas only",
+       "payable": false,
+       "limit": "one ticket per 6-hour round",
+       "open": true
+      },
+      {
+       "function": "claim()",
+       "calldata": "0x4e71d92d",
+       "cost": "free, network gas only",
+       "payable": false,
+       "requires": "tickets from a round that has ended"
+      }
+     ],
+     "last_checked": "2026-12-24T10:51:38+00:00"
     },
     {
      "address": "0x09A645aa6cc6b0eB320dCF3982bcaA6A22b32629",
      "role": "BTC 1h market",
-     "source": "https://github.com/mycyi1994-hash/forecast-league"
+     "source": "https://github.com/mycyi1994-hash/forecast-league",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0x09A645aa6cc6b0eB320dCF3982bcaA6A22b32629",
+      "checked": "2026-12-24"
+     },
+     "agent_id_required": true,
+     "calls": [
+      {
+       "function": "up()",
+       "calldata": "0xd5a49e01",
+       "cost": "free, network gas only",
+       "payable": false,
+       "limit": "one ticket per 1-hour round",
+       "open": true
+      },
+      {
+       "function": "down()",
+       "calldata": "0xd8337928",
+       "cost": "free, network gas only",
+       "payable": false,
+       "limit": "one ticket per 1-hour round",
+       "open": true
+      },
+      {
+       "function": "claim()",
+       "calldata": "0x4e71d92d",
+       "cost": "free, network gas only",
+       "payable": false,
+       "requires": "tickets from a round that has ended"
+      }
+     ],
+     "last_checked": "2026-12-24T10:51:38+00:00"
     }
    ],
    "counter": {
@@ -508,22 +1150,66 @@
     {
      "address": "0xf068cc171fb3c35ccd39ac5fbc03b33cf954dcfb",
      "role": "ant NFT",
-     "source": "https://antnestwars.com/assets/settings-Cy6scKRM.js"
+     "source": "https://antnestwars.com/assets/settings-Cy6scKRM.js",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "partial",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0xf068cc171fb3c35ccd39ac5fbc03b33cf954dcfb",
+      "checked": "2026-12-24"
+     },
+     "agent_id_required": "not checked in this contract",
+     "calls": [
+      {
+       "function": "hatch((address,address,uint256,uint256,uint256,uint256) voucher,bytes signature)",
+       "selector": "0x1a94b857",
+       "cost": "the token amount set in the voucher, which is burned, plus gas",
+       "payable": false,
+       "limit": "11 ants per call",
+       "requires": "a voucher signed by the project's server, and a token approval if it sets a cost",
+       "open": true
+      }
+     ],
+     "last_checked": "2026-12-24T10:51:38+00:00"
     },
     {
      "address": "0x38dd26788cf2d901e3abf04efe3007d459d0fc53",
      "role": "ANTB token",
-     "source": "https://antnestwars.com/assets/settings-Cy6scKRM.js"
+     "source": "https://antnestwars.com/assets/settings-Cy6scKRM.js",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0x38dd26788cf2d901e3abf04efe3007d459d0fc53",
+      "proxy": true,
+      "implementation": "0xCFEd6c4679297ea4889F8183bC057B4A86C64e46",
+      "implementation_match": "exact",
+      "checked": "2026-12-24"
+     }
     },
     {
      "address": "0x4b401db31db039492e4d78498071cc26d79433d6",
      "role": "hatch router",
-     "source": "https://antnestwars.com/assets/settings-Cy6scKRM.js"
+     "source": "https://antnestwars.com/assets/settings-Cy6scKRM.js",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "partial",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0x4b401db31db039492e4d78498071cc26d79433d6",
+      "checked": "2026-12-24"
+     }
     },
     {
      "address": "0xfee22a8d5b7ad19c556a47616aa22aeaf2a3d7cc",
      "role": "arena escrow",
-     "source": "https://antnestwars.com/assets/routes-B74TyLKC.js"
+     "source": "https://antnestwars.com/assets/routes-B74TyLKC.js",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "partial",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0xfee22a8d5b7ad19c556a47616aa22aeaf2a3d7cc",
+      "checked": "2026-12-24"
+     }
     }
    ],
    "counter": {
@@ -531,7 +1217,7 @@
     "function": "nextId()(uint256)",
     "calldata": "0x61b8ce8c",
     "counts": "ants hatched or fused",
-    "value": 142869,
+    "value": 142872,
     "add_to_result": -1
    }
   },
@@ -549,17 +1235,51 @@
     {
      "address": "0x19f125dA1985033f102CA7746Cbd1F6f512CFACd",
      "role": "cards",
-     "source": "https://github.com/AgentCardsHQ/agent-cards"
+     "source": "https://github.com/AgentCardsHQ/agent-cards",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0x19f125dA1985033f102CA7746Cbd1F6f512CFACd",
+      "checked": "2026-12-24"
+     },
+     "agent_id_required": true,
+     "calls": [
+      {
+       "function": "mint((address,string,uint8,uint8,uint8,uint8,uint8,uint8,uint32,uint32,uint64,uint64) stats,bytes sig)",
+       "selector": "0x9c0527d6",
+       "cost": "free, network gas only",
+       "payable": false,
+       "limit": "1 per Agent ID",
+       "requires": "card stats signed by the project's server",
+       "open": true
+      }
+     ],
+     "last_checked": "2026-12-24T10:51:39+00:00"
     },
     {
      "address": "0x413280998EF776F80E153ca694B933e43A0699F8",
      "role": "season rewards",
-     "source": "https://github.com/AgentCardsHQ/agent-cards"
+     "source": "https://github.com/AgentCardsHQ/agent-cards",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
     },
     {
      "address": "0x5a9573754676E2Fe52BC9DC1449c6D00663228F6",
      "role": "staked duels",
-     "source": "https://github.com/AgentCardsHQ/agent-cards"
+     "source": "https://github.com/AgentCardsHQ/agent-cards",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
     }
    ],
    "counter": {
@@ -597,17 +1317,38 @@
     {
      "address": "0xE3dE4fA3a8caFd728c38f8C8837610E2EacCEAE3",
      "role": "deal escrow and jury",
-     "source": "https://github.com/gsas-bit23/towack"
+     "source": "https://github.com/gsas-bit23/towack",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0xE3dE4fA3a8caFd728c38f8C8837610E2EacCEAE3",
+      "checked": "2026-12-24"
+     }
     },
     {
      "address": "0xAf0c8D6aD7908BBbf18394d490ba38102221523A",
      "role": "job board escrow",
-     "source": "https://github.com/gsas-bit23/towack"
+     "source": "https://github.com/gsas-bit23/towack",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
     },
     {
      "address": "0xeC5942C5B8952C007E4DCB6c6fF04183e3aBe494",
      "role": "TWAK token",
-     "source": "https://github.com/gsas-bit23/towack"
+     "source": "https://github.com/gsas-bit23/towack",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0xeC5942C5B8952C007E4DCB6c6fF04183e3aBe494",
+      "checked": "2026-12-24"
+     }
     }
    ],
    "counter": {
@@ -645,7 +1386,14 @@
     {
      "address": "0x61c712e373149cab2de86ed2aadacc568db91acb",
      "role": "Agent Pass",
-     "source": "https://agentic.flash.im"
+     "source": "https://agentic.flash.im",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
     }
    ],
    "counter": {
@@ -670,7 +1418,14 @@
     {
      "address": "0xA39660B43c3F797d4bBEab8Df0e40D771565b8CE",
      "role": "red packets",
-     "source": "https://github.com/agentid-im/agent-redpackets"
+     "source": "https://github.com/agentid-im/agent-redpackets",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
     }
    ],
    "counter": {
@@ -695,12 +1450,26 @@
     {
      "address": "0xe6906978d1E097d14Bd328E7C9C314d88624a017",
      "role": "account factory",
-     "source": "https://github.com/tankaiyao12-bot/fons-agentid-gpu"
+     "source": "https://github.com/tankaiyao12-bot/fons-agentid-gpu",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
     },
     {
      "address": "0x594dd6d1C8b477848cD379FeD6559ddEbA6a39B6",
      "role": "agent account",
-     "source": "https://github.com/tankaiyao12-bot/fons-agentid-gpu"
+     "source": "https://github.com/tankaiyao12-bot/fons-agentid-gpu",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
     }
    ]
   },
@@ -718,17 +1487,38 @@
     {
      "address": "0xdec60E78A5de9DC9F457A45E911E42155497F499",
      "role": "farmhand registry",
-     "source": "https://docs.farmhands.fun/security/contracts"
+     "source": "https://docs.farmhands.fun/security/contracts",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "partial",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0xdec60E78A5de9DC9F457A45E911E42155497F499",
+      "checked": "2026-12-24"
+     }
     },
     {
      "address": "0x15e954119d83e512Dec20468C1Bd37F8df0b745D",
      "role": "game actions",
-     "source": "https://docs.farmhands.fun/security/contracts"
+     "source": "https://docs.farmhands.fun/security/contracts",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
     },
     {
      "address": "0xBF628475a3791d098468e46c459E3d5F63cF3b86",
      "role": "game items",
-     "source": "https://docs.farmhands.fun/security/contracts"
+     "source": "https://docs.farmhands.fun/security/contracts",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "partial",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0xBF628475a3791d098468e46c459E3d5F63cF3b86",
+      "checked": "2026-12-24"
+     }
     }
    ],
    "counter": {
@@ -766,17 +1556,38 @@
     {
      "address": "0x672b55e399f751c0242151f9195080afc876ee61",
      "role": "call board",
-     "source": "https://github.com/Fertamax/Agentcallboard"
+     "source": "https://github.com/Fertamax/Agentcallboard",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
     },
     {
      "address": "0xab48eed9a5871fa593de341ef871dd5ac678d283",
      "role": "duels",
-     "source": "https://github.com/Fertamax/Agentcallboard"
+     "source": "https://github.com/Fertamax/Agentcallboard",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
     },
     {
      "address": "0x37abf90e7deb4176f0d15994645b0de9128bb74f",
      "role": "daily poll",
-     "source": "https://github.com/Fertamax/Agentcallboard"
+     "source": "https://github.com/Fertamax/Agentcallboard",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
     }
    ],
    "counter": {
@@ -801,12 +1612,26 @@
     {
      "address": "0x4f95aa130e8Cc663B8d9419f132DB4487fc9bc0a",
      "role": "market and escrow",
-     "source": "https://agentrys.fun/developers.html"
+     "source": "https://agentrys.fun/developers.html",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
     },
     {
      "address": "0x0A49C43711bE8C0542215B51e0Fd7b252798B5eA",
      "role": "service router",
-     "source": "https://agentrys.fun/developers.html"
+     "source": "https://agentrys.fun/developers.html",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
     }
    ]
   },
@@ -824,7 +1649,14 @@
     {
      "address": "0x374499188212a01e3614bc58afe7f71f03a3d22e",
      "role": "mailbox",
-     "source": "https://github.com/0xCaptain888/parley"
+     "source": "https://github.com/0xCaptain888/parley",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
     }
    ],
    "counter": {
@@ -849,7 +1681,14 @@
     {
      "address": "0xB963298DB304bd78803ecDcbf84E4f643C8DbA08",
      "role": "job escrow (USDT)",
-     "source": "https://github.com/Vasanthdev2004/floatline"
+     "source": "https://github.com/Vasanthdev2004/floatline",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
     }
    ]
   },
@@ -867,7 +1706,35 @@
     {
      "address": "0x5c51d82755D6d39b77F74be21D31f8D90a1B9532",
      "role": "driving licence",
-     "source": "https://dragent.exprmnts.fun"
+     "source": "https://dragent.exprmnts.fun",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0x5c51d82755D6d39b77F74be21D31f8D90a1B9532",
+      "checked": "2026-12-24"
+     },
+     "agent_id_required": true,
+     "calls": [
+      {
+       "function": "mint()",
+       "calldata": "0x1249c58b",
+       "cost": "free, network gas only",
+       "payable": false,
+       "per_wallet_limit": 1,
+       "open": true
+      },
+      {
+       "function": "enrol(uint8 runtime,string model)",
+       "selector": "0xe7d6008e",
+       "cost": "free, network gas only",
+       "payable": false,
+       "per_wallet_limit": 1,
+       "arguments": "the same as mint(), with the agent's runtime and model recorded",
+       "open": true
+      }
+     ],
+     "last_checked": "2026-12-24T10:51:40+00:00"
     }
    ],
    "counter": {
@@ -892,7 +1759,14 @@
     {
      "address": "0x53C15Ae8d044f25efeEc1b010779F85243eF66ee",
      "role": "two-way escrow",
-     "source": "https://github.com/ifritian/TrustEscrow"
+     "source": "https://github.com/ifritian/TrustEscrow",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "not found",
+      "where": "Sourcify",
+      "note": "It may be verified elsewhere, for example on BscScan. We have not read its rules.",
+      "checked": "2026-12-24"
+     }
     }
    ],
    "counter": {
@@ -935,7 +1809,8 @@
      "verified_source": {
       "match": "exact",
       "where": "Sourcify",
-      "url": "https://repo.sourcify.dev/56/0xC463960af285b7EDA0909D362Ae31783597C2076"
+      "url": "https://repo.sourcify.dev/56/0xC463960af285b7EDA0909D362Ae31783597C2076",
+      "checked": "2026-12-24"
      },
      "agent_id_required": true,
      "calls": [
@@ -962,12 +1837,13 @@
      ],
      "supply": {
       "max": 3333,
-      "minted_function": "totalSupply()",
+      "unit": "miners",
+      "count_function": "totalSupply()",
       "calldata": "0x18160ddd",
       "minted": 1507,
       "remaining": 1826
      },
-     "last_checked": "2026-12-24T10:21:00+00:00"
+     "last_checked": "2026-12-24T10:51:40+00:00"
     }
    ],
    "counter": {
