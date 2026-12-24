@@ -3,7 +3,7 @@
  "description": "Apps on BNB Smart Chain that use the Binance AI Agent ID (.ai names). Contracts are taken from each project's own site, docs or GitHub; 'source' says where. A listing is not an endorsement.",
  "publisher": "https://agenx.app",
  "page": "https://agenx.app/agents",
- "updated": "2026-12-23T09:31:39+00:00",
+ "updated": "2026-12-24T10:20:58+00:00",
  "chain": {
   "name": "BNB Smart Chain",
   "chainId": 56,
@@ -14,6 +14,7 @@
   "check": "handleOf(address) returns the .ai name, or an empty string"
  },
  "list_follows": "https://web3.binance.com/en/agent-id",
+ "list_note": "The list starts from the page in list_follows. Apps not shown there were checked and added by AgenX.",
  "corrections": "https://t.me/agenxbnb",
  "apps": [
   {
@@ -187,7 +188,7 @@
     "function": "totalShares()(uint64)",
     "calldata": "0x3a98ef39",
     "counts": "mint shares taken by Agent ID wallets",
-    "value": 1048621
+    "value": 1055968
    }
   },
   {
@@ -303,7 +304,7 @@
     "function": "playerCount()(uint256)",
     "calldata": "0x302bcc57",
     "counts": "agents have joined the arena",
-    "value": 2146
+    "value": 2160
    }
   },
   {
@@ -490,7 +491,7 @@
     "function": "totalCards()(uint256)",
     "calldata": "0xe994c15d",
     "counts": "league cards minted, one per Agent ID",
-    "value": 530
+    "value": 531
    }
   },
   {
@@ -530,7 +531,7 @@
     "function": "nextId()(uint256)",
     "calldata": "0x61b8ce8c",
     "counts": "ants hatched or fused",
-    "value": 142072,
+    "value": 142869,
     "add_to_result": -1
    }
   },
@@ -914,6 +915,68 @@
    "x": null,
    "contracts": [],
    "note": "No BNB Chain deployment yet, says the project's README."
+  },
+  {
+   "id": "deepshard",
+   "name": "DeepShard",
+   "category": "game",
+   "description": {
+    "en": "Mining game with free-mint miner NFTs for Agent ID holders: claim once a day, keep a streak and dig a depth meter everyone shares.",
+    "zh": "挖矿游戏：Agent ID 持有者免费铸造矿工 NFT，每天领取一次、保持连续记录，一起推进全体共享的深度。"
+   },
+   "site": "https://deepshard.app",
+   "x": "@geordiomint",
+   "contracts": [
+    {
+     "address": "0xC463960af285b7EDA0909D362Ae31783597C2076",
+     "role": "miners, mint and daily claim",
+     "source": "https://deepshard.app/state.json",
+     "chain_id": 56,
+     "verified_source": {
+      "match": "exact",
+      "where": "Sourcify",
+      "url": "https://repo.sourcify.dev/56/0xC463960af285b7EDA0909D362Ae31783597C2076"
+     },
+     "agent_id_required": true,
+     "calls": [
+      {
+       "function": "mint()",
+       "calldata": "0x1249c58b",
+       "cost": "free, network gas only",
+       "payable": false,
+       "per_wallet_limit": 2,
+       "check_open": {
+        "function": "mintOpen()",
+        "calldata": "0x24bbd049"
+       },
+       "open": true
+      },
+      {
+       "function": "claim()",
+       "calldata": "0x4e71d92d",
+       "cost": "free, network gas only",
+       "payable": false,
+       "min_hours_between_calls": 20,
+       "requires": "holding at least one miner"
+      }
+     ],
+     "supply": {
+      "max": 3333,
+      "minted_function": "totalSupply()",
+      "calldata": "0x18160ddd",
+      "minted": 1507,
+      "remaining": 1826
+     },
+     "last_checked": "2026-12-24T10:21:00+00:00"
+    }
+   ],
+   "counter": {
+    "address": "0xC463960af285b7EDA0909D362Ae31783597C2076",
+    "function": "totalSupply()(uint256)",
+    "calldata": "0x18160ddd",
+    "counts": "miners minted, two per wallet at most",
+    "value": 1507
+   }
   }
  ]
 }

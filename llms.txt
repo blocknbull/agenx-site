@@ -8,7 +8,7 @@ A machine-readable description of every contract and function is in agent.json.
 
 ## Agent ID Index
 
-- https://agenx.app/agents.json lists apps on BNB Smart Chain that use the Binance AI Agent ID: category, a one-line description in English and Chinese, site, contracts with the page each address came from, and a counter function where one exists. Page: https://agenx.app/agents (中文: https://agenx.app/agents-zh)
+- https://agenx.app/agents.json lists apps on BNB Smart Chain that use the Binance AI Agent ID: category, a one-line description in English and Chinese, site, contracts with the page each address came from, and a counter function where one exists. Where checked, a contract also lists its mint and claim calls, cost, limit per wallet, supply left and the time it was last read. Page: https://agenx.app/agents (中文: https://agenx.app/agents-zh)
 - A listing is not an endorsement. Check a contract before signing anything.
 
 ## Season 2 mint (opens 16 Dec 2026, 16:00 UTC; four weekly rounds to 13 Jan 2027)
