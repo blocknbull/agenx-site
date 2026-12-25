@@ -13,7 +13,6 @@
   const START_PRICE = E18 / 5n;          // 0.20 USDT
   const PRICE_STEP = E18 / 1000n;       // 0.001 USDT
   const STEP_SIZE = 100_000n;
-  const STEPS = 100;
   // Free mint constants, mirrored from FreeMint.sol.
   const FREE_AGENTS = 500n;
   const FREE_TOKENS = 50_000n;
@@ -110,35 +109,7 @@
   function setPhase(text, warn) {
     const el = $('phase');
     el.textContent = text;
-    el.className = 'phase' + (warn ? ' is-warn' : '');    // The hero repeats the live state once the contracts exist; before that it carries the announced date.
-    const live = $('hero-status');
-    if (live && configured) live.textContent = text;
-  }
-
-  function renderLadder(animate) {
-    const el = $('ladder');
-    const sold = state.chain ? state.chain.sold : 0n;
-    const nowStep = Number(sold / STEP_SIZE);
-    if (!el.children.length) {
-      const frag = document.createDocumentFragment();
-      for (let i = 0; i < STEPS; i++) frag.appendChild(document.createElement('i'));
-      el.appendChild(frag);
-    }
-    [...el.children].forEach((cell, i) => {
-      const filled = sold - BigInt(i) * STEP_SIZE;
-      const pct = filled <= 0n ? 0 : filled >= STEP_SIZE ? 100 : Number((filled * 100n) / STEP_SIZE);
-      cell.style.setProperty('--fill', pct + '%');
-      cell.style.setProperty('--i', i);
-      cell.classList.toggle('is-sold', pct > 0);
-      cell.classList.toggle('is-now', state.chain && i === nowStep && sold < TOTAL_SHARES);
-    });
-    if (animate) el.classList.add('is-live');
-    if (!state.chain) { $('ladder-note').textContent = ''; return; }
-    const price = START_PRICE + BigInt(Math.min(nowStep, STEPS - 1)) * PRICE_STEP;
-    el.setAttribute('aria-label', `Price ladder: ${count(sold)} of 10,000,000 shares sold, step ${Math.min(nowStep + 1, STEPS)} of 100.`);
-    $('ladder-note').textContent = sold >= TOTAL_SHARES
-      ? 'All 100 steps are sold.'
-      : `Step ${nowStep + 1} of 100: ${usd(price)} USDT per share, rising in ${count((BigInt(nowStep) + 1n) * STEP_SIZE - sold)} shares.`;
+    el.className = 'phase' + (warn ? ' is-warn' : '');
   }
 
   function renderContracts() {
@@ -161,7 +132,7 @@
     if (!freeConfigured || !state.chain) { box.hidden = true; return; }
     const y = state.you;
     const remaining = FREE_AGENTS - state.chain.freeMinted;
-    box.hidden = false;
+    box.hidden = p === 'launched';
     left.textContent = remaining > 0n ? `${count(remaining)} left` : 'All taken';
     btn.hidden = true; btn.disabled = state.busy;
 
@@ -187,7 +158,6 @@
     const connectBtn = $('connect');
     if (!configured) {
       setPhase('The mint is not live yet. Contract addresses will appear here once they are deployed.');
-      renderLadder(false);
       renderFree();
       connectBtn.hidden = true;
       return;
@@ -198,15 +168,6 @@
     // Until the wallet's own data has loaded, treat the visitor as not connected.
     const account = y ? W.account : null;
     const wrongChain = X.renderHeader(account, y && y.handle);
-    const price = START_PRICE + (c.sold >= TOTAL_SHARES ? BigInt(STEPS - 1) : c.sold / STEP_SIZE) * PRICE_STEP;
-
-    $('facts').hidden = false;
-    $('f-price').textContent = usd(price) + ' USDT';
-    $('f-sold').textContent = `${count(c.sold)} / 10,000,000`;
-    $('f-time-label').textContent = p === 'soon' ? 'Opens in' : p === 'open' ? 'Closes in' : 'Raised';
-    $('f-time').textContent = p === 'soon' ? duration(c.start - chainNow())
-      : p === 'open' ? duration(c.deadline - chainNow()) : units(c.raised) + ' USDT';
-
     $('you').hidden = !y;
     if (y) {
       const id = $('you-id');
@@ -234,7 +195,7 @@
     order.hidden = true;
 
     if (p === 'launched') {
-      setPhase('The mint is finished and AGENX is trading.');
+      setPhase('Season 1 has ended and AGENX is trading.');
       action.textContent = 'Trade AGENX on PancakeSwap';
       action.dataset.do = 'trade';
     } else if (p === 'soon') {
@@ -282,7 +243,6 @@
       }
     }
     renderFree(p, account, wrongChain);
-    renderLadder(true);
   }
 
   // ------------------------------------------------------------ actions
